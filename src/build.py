@@ -2,32 +2,20 @@
 """零依赖静态站生成器。
 
 用法：
-  python3 site/build.py             # 用 site/data/products.json 生成 site/dist/
-  python3 site/build.py --refresh-data  # 先从讨论包重新拷贝 products.json 再生成
+  python3 src/build.py    # 用 data/products.json 生成根 dist/
 """
-import argparse
+import hashlib
 import html
 import json
 import shutil
 import sys
 from pathlib import Path
 
-SITE = Path(__file__).resolve().parent
-ROOT = SITE.parent
-PACK_DATA = ROOT / "skincare-discussion-pack-2026-11-24" / "data" / "products.json"
-
-
-def resolve_data():
-    """定位数据源：装配仓库用 repo 根 data/，studio 工作区用 site/data/。"""
-    for candidate in (ROOT / "data" / "products.json", SITE / "data" / "products.json"):
-        if candidate.exists():
-            return candidate
-    return SITE / "data" / "products.json"
-
-
-DATA_OUT = resolve_data()
-DIST = SITE / "dist"
-SRC = SITE / "src"
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data" / "products.json"
+DIST = ROOT / "dist"
+SRC = ROOT / "src"
+WEB = SRC / "web"
 
 
 def h(value):
@@ -111,13 +99,13 @@ def build_index(products, config):
 <body data-page="index">
 <header class="topbar">
   <a class="brand" href="index.html">{h(name)}</a>
-  <span class="topbar-link">共 {total} 条 · 先选用途再看条目</span>
+  <span class="topbar-link">共 {total} 条 · 先选用途，再看条目</span>
 </header>
 <main>
   <section class="hero">
     <h1>{h(name)}</h1>
     <p class="tagline">{h(config['siteTagline'])}</p>
-    <p class="lede" id="lede">先选用途，再选品类，然后看单个条目。不做跨品类总分排名。</p>
+    <p class="lede" id="lede">先选用途，再选品类，点进条目看细节。不做跨品类的总分排名。</p>
     <ul class="stats">
       <li><strong>{total}</strong><span>条目</span></li>
       <li><strong>{daily}</strong><span>日常</span></li>
@@ -128,16 +116,16 @@ def build_index(products, config):
   </section>
 
   <section class="howto" aria-labelledby="howto-title">
-    <h2 id="howto-title">三个数字，各看一件事</h2>
+    <h2 id="howto-title">三个数字，各管一件事</h2>
     <dl>
       <dt><span class="chip chip-e">E · 证据有多硬</span></dt>
-      <dd>公开研究里，能核对到的人体证据有多确定。数字高说明研究做得实、能查到出处；但证据硬不等于效果更大。</dd>
+      <dd>看公开研究里能核对到的人体证据有多确定。数字越高，说明研究做得越扎实、出处查得到；但证据硬，不代表效果就更大。</dd>
       <dt><span class="chip chip-p">P · 日常值不值得选</span></dt>
-      <dd>日常买得值不值。看已核对的配方线索、用途是否对得上、风险和使用限制。目前只评了一部分；没评的写「未完成实用评估」，这不是差评。</dd>
+      <dd>看平时值不值得选。参考已核对的配方线索、用途对不对得上、风险和限制。目前只评了一部分，没评的写「未完成实用评估」，那不是差评。</dd>
       <dt><span class="chip chip-d">D · 有没有新信号</span></dt>
-      <dd>有没有别人没有的研究点，比如特定人群、特殊剂型或新机制线索。有小研究也不代表比基础款更好。</dd>
+      <dd>看有没有别处没有的研究点，比如特定人群、特殊剂型或新机制线索。有几项小研究，也不表示比基础款更好。</dd>
     </dl>
-    <p class="note">页面只整理公开证据与购买线索，供你核对；不下单、不代付款，也不替代医生诊断。</p>
+    <p class="note">页面只整理公开证据和购买线索，供你核对；不下单、不代付款，也不替代医生诊断。</p>
   </section>
 
   <div id="app" aria-live="polite">
@@ -146,7 +134,7 @@ def build_index(products, config):
 </main>
 <footer>
   <p>{h(config['footerNote'])}</p>
-  <p class="small">数据来自讨论包 2026-11-24（r44 快照，476 条）。购买链接「{h(config['purchaseLabel'])}」，下单前请再核对包装、店铺身份与实时价。</p>
+  <p class="small">数据来自讨论包 2026-11-24（r44 快照，476 条）。购买链接标「{h(config['purchaseLabel'])}」，下单前请再核对包装、店铺身份和实时价。</p>
 </footer>
 <script src="assets/app.js" defer></script>
 </body>
@@ -172,7 +160,7 @@ def build_detail(rec, config):
         )
         buy_html = f'<ul class="buylist">{buy_html}</ul>'
     else:
-        buy_html = '<p class="unknown">购买线索：未知／待核（本轮未核到可用链接）</p>'
+        buy_html = '<p class="unknown">购买线索：未知／待核（这一轮没核到可用链接）</p>'
 
     buy_note = buy.get("buyNote")
     note_html = f'<p class="note">{h(buy_note)}</p>' if buy_note else ""
@@ -222,13 +210,13 @@ def build_detail(rec, config):
     <div class="chip chip-p"><span class="num">{h(p_label(rec))}</span><span class="sub">P 选购档</span></div>
     <div class="chip chip-d"><span class="num">{h(d_label(rec))}</span><span class="sub">D 差异层</span></div>
   </div>
-  <p class="note">E 说明证据有多确定，S 是 v4.2 旧评分（满分 13），P 说明日常值不值得选，D 说明有没有独特研究点。三者互不等价。</p>
+  <p class="note">E 看证据有多确定，S 是 v4.2 的老评分（满分 13），P 看日常值不值得选，D 看有没有独特的研究点。这几项各说各的，不能互相替代。</p>
 
   <section class="panel">
     <h2>旧门判定</h2>
     <p>{h(legacy.get('verdict_label') or '未知／待核')} · parts: <span class="mono">{h(legacy.get('parts') or '未知')}</span></p>
     <p class="note">{h(legacy.get('grade') or '评分说明：未知／待核')}</p>
-    <p class="note">旧门标签只说明证据确定性，不等于更值得买。</p>
+    <p class="note">旧门只看证据确定性，不代表更值得买。</p>
   </section>
 
   <section class="panel">
@@ -252,16 +240,13 @@ def build_detail(rec, config):
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--refresh-data", action="store_true", help="从讨论包重新拷贝 products.json")
-    args = parser.parse_args()
+    if not DATA.is_file():
+        sys.exit(f"缺少权威产品数据：{DATA}")
 
-    if args.refresh_data or not DATA_OUT.exists():
-        DATA_OUT.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(PACK_DATA, DATA_OUT)
-
-    config = load_json(SITE / "config.json")
-    products = load_json(DATA_OUT)
+    config = load_json(SRC / "config.json")
+    products = load_json(DATA)
+    if not isinstance(products, list):
+        sys.exit("数据顶层结构异常：应为数组")
     if len(products) != 476:
         sys.exit(f"数据条数异常：{len(products)}（应为 476）")
     ids = [r["id"] for r in products]
@@ -273,13 +258,24 @@ def main():
     (DIST / "assets").mkdir(parents=True)
     (DIST / "data").mkdir(parents=True)
 
-    shutil.copyfile(DATA_OUT, DIST / "data" / "products.json")
+    data_bytes = DATA.read_bytes()
+    shutil.copyfile(DATA, DIST / "data" / "products.json")
     (DIST / "data" / "meta.json").write_text(
-        json.dumps({"siteName": config["siteName"], "count": len(products)}, ensure_ascii=False, indent=2),
+        json.dumps(
+            {
+                "siteName": config["siteName"],
+                "count": len(products),
+                "productsSha256": hashlib.sha256(data_bytes).hexdigest(),
+                "generatedBy": "src/build.py",
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+        + "\n",
         encoding="utf-8",
     )
-    shutil.copyfile(SRC / "style.css", DIST / "assets" / "style.css")
-    shutil.copyfile(SRC / "app.js", DIST / "assets" / "app.js")
+    shutil.copyfile(WEB / "style.css", DIST / "assets" / "style.css")
+    shutil.copyfile(WEB / "app.js", DIST / "assets" / "app.js")
 
     build_index(products, config)
     for rec in products:

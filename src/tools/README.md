@@ -1,20 +1,20 @@
-# tools/ — 产品检索与购买链核验工具
+# src/tools/ — 产品检索与购买链核验工具
 
-本目录是「个护有据」的检索/核验工具链，只做小样本冒烟，不做全表核验（全表属 t3）。
+本目录是「个护有据」的检索/核验工具链，用来做小样本冒烟和按需复核，不改写权威产品数据。
 
 | 文件 | 作用 |
 |---|---|
-| `haina_mcp.py` | 值得买 MCP（streamable-HTTP）命令行/可导入封装，覆盖 8 个工具 |
+| `haina_mcp.py` | 值得买 MCP（streamable-HTTP）的命令行/可导入封装，覆盖 8 个工具 |
 | `check_links.py` | 购买链可达性检查器（限速/重试/断点续跑/反爬标记） |
 | `smoke/` | 真实冒烟证据：`mcp-tools-list.json`、`mcp-search-sample.json`、`link-smoke.jsonl` |
 
-只依赖 Python3 标准库（`urllib`/`json`/`concurrent.futures` 等），不需要 `pip install`，因此不附 `requirements.txt`。
+只依赖 Python3 标准库（`urllib`/`json`/`concurrent.futures` 等），不用 `pip install`，所以不带 `requirements.txt`。
 
 ---
 
 ## 1. 环境准备与密钥注入
 
-两个变量，**只从运行时读取，绝不写入任何被提交的文件**：
+两个变量，**只在运行时读取，绝不写进任何提交的文件**：
 
 | 变量 | 含义 |
 |---|---|
@@ -24,10 +24,10 @@
 读取顺序：
 
 1. 进程环境变量 `HAINA_MCP_HTTP` / `HAINA_MCP_KEY`；
-2. 否则从脚本位置**向上查找仓库根 `.env`**（默认静默发现）；
+2. 没有的话，从脚本位置**向上找仓库根的 `.env`**（默认静默发现）；
 3. 或用 `--env-file <path>` 显式指定 `.env`。
 
-`.env` 已被 `.gitignore` 忽略，不进版本库。脚本内无任何硬编码密钥；缺少配置时以退出码 `2` 明确报错（不带出密钥值）。
+`.env` 已被 `.gitignore` 忽略，不进版本库。脚本里没有硬编码密钥；配置缺失时以退出码 `2` 明确报错（不会带出密钥值）。
 
 ```bash
 # 方式 A：环境变量（CI/临时会话）
@@ -40,7 +40,7 @@ export HAINA_MCP_KEY="<key>"
 #   HAINA_MCP_KEY=xxxxx
 ```
 
-出口网络走当前环境已配置的 `HTTP(S)_PROXY`（`urllib` 默认读取该变量），实测经代理可连通 MCP 与大部分购买链。
+出口网络走当前环境已配好的 `HTTP(S)_PROXY`（`urllib` 默认会读这个变量），实测经代理能连通 MCP 和大部分购买链。
 
 ---
 
@@ -50,43 +50,43 @@ export HAINA_MCP_KEY="<key>"
 
 ```bash
 # 列出工具（tools/list）
-python3 tools/haina_mcp.py list
+python3 src/tools/haina_mcp.py list
 
 # 商品搜索（product_search_pro）：可按品牌/类目/价格/商城过滤
-python3 tools/haina_mcp.py product-search --query "适乐肤 CeraVe 保湿洁面乳" \
+python3 src/tools/haina_mcp.py product-search --query "适乐肤 CeraVe 保湿洁面乳" \
     --brand "CeraVe/适乐肤" --price-min 20 --price-max 300 --mall 247 --limit 10
 
 # 网页/资讯检索（universal_content_search）：支持时间范围
-python3 tools/haina_mcp.py content-search --query "薇姿 Minéral 89 成分" \
+python3 src/tools/haina_mcp.py content-search --query "薇姿 Minéral 89 成分" \
     --time-range OneYear --limit 5
 
-# 好价折扣（discount_search）：在售与价格信号
-python3 tools/haina_mcp.py discount --query "防晒霜" --limit 10
+# 好价折扣（discount_search）：看在售和价格信号
+python3 src/tools/haina_mcp.py discount --query "防晒霜" --limit 10
 
 # 商品基础信息 / 核心参数 / 评价 / SKU 在售链接（v3 新增能力）
-python3 tools/haina_mcp.py product-basic --query "Aveeno Eczema Therapy Moisturizing Cream" --categories "个护化妆"
-python3 tools/haina_mcp.py product-parameter --query "Eucerin UreaRepair Face Cream 5%" --categories "个护化妆"
-python3 tools/haina_mcp.py product-comment --query "珂润 润浸保湿 泡沫沐浴露" --categories "个护化妆" --comment-limit 3
-python3 tools/haina_mcp.py product-sku --query "优色林 UreaRepair 5% 面霜" --categories "个护化妆"
+python3 src/tools/haina_mcp.py product-basic --query "Aveeno Eczema Therapy Moisturizing Cream" --categories "个护化妆"
+python3 src/tools/haina_mcp.py product-parameter --query "Eucerin UreaRepair Face Cream 5%" --categories "个护化妆"
+python3 src/tools/haina_mcp.py product-comment --query "珂润 润浸保湿 泡沫沐浴露" --categories "个护化妆" --comment-limit 3
+python3 src/tools/haina_mcp.py product-sku --query "优色林 UreaRepair 5% 面霜" --categories "个护化妆"
 
 # 图搜（image_search）
-python3 tools/haina_mcp.py image-search --img-url "https://example.com/a.jpg" --auto-cate
+python3 src/tools/haina_mcp.py image-search --img-url "https://example.com/a.jpg" --auto-cate
 
-# 也可直接传 tools/call arguments JSON（原样转发，适合新参数）
-python3 tools/haina_mcp.py product-search --args '{"product_query":"面膜","size":5}'
+# 也可以直接传 tools/call arguments JSON（原样转发，适合新参数）
+python3 src/tools/haina_mcp.py product-search --args '{"product_query":"面膜","size":5}'
 
-# 显式指定 .env / 调整超时 / 查看原始 MCP 结构（全局参数须放在子命令前）
-python3 tools/haina_mcp.py --env-file /path/to/.env --timeout 60 --raw list
+# 显式指定 .env / 调超时 / 看原始 MCP 结构（全局参数要放在子命令前面）
+python3 src/tools/haina_mcp.py --env-file /path/to/.env --timeout 60 --raw list
 ```
 
 工具名 → 子命令：`product-search`=`product_search_pro`，`content-search`=`universal_content_search`，`discount`=`discount_search`，`image-search`=`image_search`，`product-basic`=`product_basic_search`，`product-parameter`=`product_parameter_search`，`product-comment`=`product_comment_search`，`product-sku`=`product_sku_search`（也可直接用工具名作子命令；完整参数可用 `--args` 原样转发）。
 
 退出码：`0` 成功；`2` 配置缺失；`3`/`4` HTTP 或协议错误；`5` 超时；`6` 参数不足。
 
-### 已知 MCP 参数坑
+### 已知的 MCP 参数坑
 
-- `discount_search` 的 `question_id` 若为空字符串会返回 `data:null`；本封装默认填非空会话 id，可直接使用。
-- `product_search_pro` 的品牌/类目/价格/商城字段名分别为 `brand_name`/`category_name`/`min_price`,`max_price`/`mall_id`。
+- `discount_search` 的 `question_id` 如果是空字符串，会返回 `data:null`；本封装默认填非空会话 id，可以直接用。
+- `product_search_pro` 的品牌/类目/价格/商城字段名分别是 `brand_name`/`category_name`/`min_price`,`max_price`/`mall_id`。
 
 ---
 
@@ -94,19 +94,22 @@ python3 tools/haina_mcp.py --env-file /path/to/.env --timeout 60 --raw list
 
 ```bash
 # 从自定义 JSONL 输入（每行 {"id","url","field"}）
-python3 tools/check_links.py \
+python3 src/tools/check_links.py \
     --input links.jsonl \
-    --output tools/smoke/link-smoke.jsonl \
+    --output src/tools/smoke/link-smoke.jsonl \
     --domain-interval 2.0 --concurrency 4 --timeout 20 --retries 2
 
-# 直接从 products.jsonl 抽取全部购买链（buyHref/jdHref/tmallHref/channels[].href，按 URL 去重）
-python3 tools/check_links.py \
-    --from-products skincare-discussion-pack-2026-11-24/data/products.jsonl \
+# 先生成逐行副本（已在 gitignore 里，别手改）
+python3 src/pipeline/export_products_jsonl.py
+
+# 再从 products.jsonl 抽出全部购买链（buyHref/jdHref/tmallHref/channels[].href，按 URL 去重）
+python3 src/tools/check_links.py \
+    --from-products data/products.jsonl \
     --output verification/links.jsonl
 
-# 只抽取不请求；或忽略已有输出全部重查
-python3 tools/check_links.py --from-products ... --extract-only
-python3 tools/check_links.py --input links.jsonl --output out.jsonl --no-resume
+# 只抽取不发请求；或不管已有输出全部重查
+python3 src/tools/check_links.py --from-products ... --extract-only
+python3 src/tools/check_links.py --input links.jsonl --output out.jsonl --no-resume
 ```
 
 参数：
@@ -134,15 +137,15 @@ python3 tools/check_links.py --input links.jsonl --output out.jsonl --no-resume
 
 - `redirect_chain`：完整跳转链 `[{"status":302,"url":"..."}]`。
 - `markers`：`http-403`/`http-429`、`challenge-page`、`login-wall`、`js-redirect-shell`、`tiny-body`、`retry-N@Xs`、`timeout`、`dns-error`、`tls-error`、`conn-error`、`retry-after`、`total-timeout-skip`。
-- **断点续跑**：启动时读已有 `--output`，URL 在则跳过（`--no-resume` 关闭）。
+- **断点续跑**：启动时读已有的 `--output`，URL 在里面就跳过（`--no-resume` 关掉这个行为）。
 
-重试/退避：对 `429/5xx/403` 及连接/超时错误做指数退避（`2s,4s,…` 上限 30s），命中 `Retry-After` 则优先按其值等待。
+重试/退避：对 `429/5xx/403` 和连接/超时错误做指数退避（`2s,4s,…` 上限 30s），命中 `Retry-After` 就优先按它的值等。
 
 ---
 
 ## 4. 判定规则（`judge()`，README 与代码一致）
 
-三层判定，**HTTP 200 不等于可达**（已实测 `mall.jd.com` 200 但落到 `error.aspx`；`tmall.com` 200 但落到 `noshop.htm`；`s.click.taobao.com` 200 但正文是 JS 跳转壳）。按优先级：
+三层判定，**HTTP 200 不等于可达**（实测过 `mall.jd.com` 返回 200 却落到 `error.aspx`；`tmall.com` 返回 200 却落到 `noshop.htm`；`s.click.taobao.com` 返回 200 但正文是 JS 跳转壳）。按优先级：
 
 | 优先级 | 条件 | verdict |
 |---|---|---|
@@ -158,27 +161,27 @@ python3 tools/check_links.py --input links.jsonl --output out.jsonl --no-resume
 
 标记语义：
 
-- `onsale`：可达且有在售迹象。
-- `dead`：可达但失效/下架（含 200 假阳性落到 error/noshop 的情况）。
+- `onsale`：可达，且有在售迹象。
+- `dead`：可达，但已失效/下架（包括 200 假阳性、实际落到 error/noshop 的情况）。
 - `blocked`：反爬/登录墙，**待人工核**（不是不可达）。
 - `domain-error`：域名/DNS/TLS/连接异常。
-- `unknown`：跳转壳、正文不足或无在售特征，无法判定。
+- `unknown`：跳转壳、正文不足或没在售特征，判不出来。
 
-> 反爬特征只在“小页面”里认定，避免把正常大站脚本里的 `recaptcha` 或导航「请登录」误判成 blocked。
+> 反爬特征只在小页面里认，免得把正常大站脚本里的 `recaptcha` 或导航里的「请登录」误判成 blocked。
 
 ---
 
 ## 5. 已知限制
 
-- 不执行 JS：`s.click.taobao.com`/`union-click.jd.com` 这类跳转壳只能记 `unknown`，需人工点开核验。
-- 不绕登录墙/验证码：命中即 `blocked`，不做绕过。
-- 部分海外品牌站对数据中心 IP 返回 403（如 `laroche-posay.us`、`vichyusa.com`），记 `blocked` 而非不可达。
-- 代理为出口；直连可能失败。MCP 与链接检查均走环境已有的 `HTTP(S)_PROXY`。
-- 时间戳为 UTC（`checked_at`），与限速无关；限速只约束同域名的请求发起间隔。
+- 不执行 JS：`s.click.taobao.com`/`union-click.jd.com` 这类跳转壳只能记 `unknown`，得人工点开看。
+- 不绕登录墙/验证码：命中就记 `blocked`，不做绕过。
+- 部分海外品牌站对数据中心 IP 返回 403（比如 `laroche-posay.us`、`vichyusa.com`），记 `blocked`，不算不可达。
+- 代理是出口，直连可能失败。MCP 和链接检查都走环境里已有的 `HTTP(S)_PROXY`。
+- 时间戳用 UTC（`checked_at`），跟限速无关；限速只约束同一域名的请求发起间隔。
 
 ---
 
-## 6. 冒烟证据（`tools/smoke/`）
+## 6. 冒烟证据（`src/tools/smoke/`）
 
 - `mcp-tools-list.json`：真实 `tools/list` 输出，含 `product_search_pro`/`universal_content_search`/`discount_search`/`image_search` 与 v3 新增的 `product_basic_search`/`product_parameter_search`/`product_comment_search`/`product_sku_search`。
 - `mcp-search-sample.json`：最初开通的四个工具各 1 次真实返回（`product_search_pro` 适乐肤 CeraVe 保湿洁面乳、`discount_search` 防晒霜、`universal_content_search` 薇姿 Minéral 89 成分、`image_search` 用商品主图），密钥字段已脱敏。

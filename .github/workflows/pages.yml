@@ -35,15 +35,21 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
-      # 复用 t4 的零依赖构建命令（见 site/README.md），产物输出到 site/dist
-      # 构建只读仓库内数据，不需要任何密钥或 .env
+      # JSONL 是本地/CI 生成副本，不提交；这一步同时覆盖生成路径。
+      # 构建与验证只读仓库内权威数据，不需要任何密钥或 .env。
+      - name: Generate JSONL copy
+        run: python3 src/pipeline/export_products_jsonl.py
+
       - name: Build site
-        run: python3 site/build.py
+        run: python3 src/build.py
+
+      - name: Verify site
+        run: python3 src/verify.py
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site/dist
+          path: dist
 
   deploy:
     needs: build

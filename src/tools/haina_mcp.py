@@ -7,7 +7,7 @@
 
 密钥值永不打印、永不落盘；错误信息只报“缺少配置”，不带值。
 
-用法示例见 tools/README.md。
+用法示例见 src/tools/README.md。
 """
 
 from __future__ import annotations

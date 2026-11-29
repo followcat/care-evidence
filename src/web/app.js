@@ -175,7 +175,7 @@
       (state.board
         ? '<section class="step"><h2>2 · 再选品类</h2><div class="choices">' +
           catHtml + catAll + "</div></section>"
-        : '<p class="note">选好用途后出现品类。</p>');
+        : '<p class="note">选好用途后，这里出现品类。</p>');
   }
 
   function renderToolbar() {
@@ -224,8 +224,8 @@
     if (!state.cat || state.cat === "__all__") {
       var groups = {};
       filtered.forEach(function (r) { (groups[r.cat] = groups[r.cat] || []).push(r); });
-      if (!filtered.length) return head + '</p><p class="empty">没有符合条件的条目，试试清空筛选。</p>';
-      var html = head + "（按品类分组，品类之间不排名）</p>";
+      if (!filtered.length) return head + '</p><p class="empty">没有符合条件的条目，换个筛选或清空试试。</p>';
+      var html = head + "（品类顺序固定，组内按当前排序排列）</p>";
       CAT_ORDER.forEach(function (c) {
         var list = groups[c];
         if (!list || !list.length) return;
@@ -235,13 +235,13 @@
       });
       return html;
     }
-    if (!filtered.length) return head + '</p><p class="empty">没有符合条件的条目，试试清空筛选。</p>';
+    if (!filtered.length) return head + '</p><p class="empty">没有符合条件的条目，换个筛选或清空试试。</p>';
     return head + "</p><ul class=\"list\">" + filtered.map(cardHtml).join("") + "</ul>";
   }
 
   function render() {
     if (!state.board) {
-      lede.textContent = "先选用途，再选品类，然后看单个条目。不做跨品类总分排名。";
+      lede.textContent = "先选用途，再选品类，点进条目看细节。不做跨品类的总分排名。";
       app.innerHTML = renderChoices();
       return;
     }
@@ -309,7 +309,7 @@
       bind();
     })
     .catch(function (err) {
-      app.innerHTML = '<p class="empty">数据载入失败（' + esc(err.message) +
-        "）。请通过本地服务器打开：python3 -m http.server -d site/dist 8000</p>";
+      app.innerHTML = '<p class="empty">数据没载进来（' + esc(err.message) +
+        "）。用本地服务器打开试试：python3 -m http.server -d dist 8000</p>";
     });
 })();
