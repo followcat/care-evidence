@@ -1311,22 +1311,26 @@
     "buy": {
       "buyLabel": "官网跨境",
       "buyHref": "https://www.avene.co.uk/",
-      "buyNote": "地区官方40ml；国行备案需核；购买前复核版本与实时价 · 2026-11-06 Asia/Shanghai；本轮未核到京东／天猫 · 2026-11-10 Asia/Shanghai",
-      "jdHref": null,
-      "jdLabel": null,
+      "buyNote": "地区官方40ml；国行备案需核；购买前复核版本与实时价 · 2026-11-06 Asia/Shanghai；本轮未核到京东／天猫 · 2026-11-10 Asia/Shanghai；2026-11-30 购买链证据更新：补入京东自营渠道，证据见本站方法说明",
+      "jdHref": "https://union-click.jd.com/jdc?e=&p=JF8BAUUJK1olXwQAVlZYCUoWAF8IGloUWgEHVF5fCksnRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoWBGgNG1sXXwYdDRsBVUVTXDdWRCdBCF5SMQ4LBEh5AgEIKxxWIVpLSgUHaEpfehhvbzN3IkV9Jz5RBHsTBWwOH1oUXAUyVF9cCUoeC2YAGWsRW2gDOl5UDSUeAjxfHltBWw4EXF1VXx9CM28JKw17XQcDVV9cDk8WAQFKQgJCDjYDZF5bAEwWAW8BHFwdVAcyVFZZOJy-rbmEvY-s99Gw1m5tOEgnM18IK1glA2gDU1pfWEkVVgFUUlkXXAZGXDBVCkseC2oOHGsXXAcAVm5tODBeCh92ayUdCAMBVy5ZUSpnQQh0GCsRX3BLLTgkASUVXDNMTzhcOlpAJi42dk9EBgw4G2sVXwYFZF9t",
+      "jdLabel": "京东自营",
       "tmallHref": null,
       "tmallLabel": null,
       "channels": [
         {
           "href": "https://www.avene.co.uk/",
           "label": "官网跨境"
+        },
+        {
+          "href": "https://union-click.jd.com/jdc?e=&p=JF8BAUUJK1olXwQAVlZYCUoWAF8IGloUWgEHVF5fCksnRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoWBGgNG1sXXwYdDRsBVUVTXDdWRCdBCF5SMQ4LBEh5AgEIKxxWIVpLSgUHaEpfehhvbzN3IkV9Jz5RBHsTBWwOH1oUXAUyVF9cCUoeC2YAGWsRW2gDOl5UDSUeAjxfHltBWw4EXF1VXx9CM28JKw17XQcDVV9cDk8WAQFKQgJCDjYDZF5bAEwWAW8BHFwdVAcyVFZZOJy-rbmEvY-s99Gw1m5tOEgnM18IK1glA2gDU1pfWEkVVgFUUlkXXAZGXDBVCkseC2oOHGsXXAcAVm5tODBeCh92ayUdCAMBVy5ZUSpnQQh0GCsRX3BLLTgkASUVXDNMTzhcOlpAJi42dk9EBgw4G2sVXwYFZF9t",
+          "label": "京东自营"
         }
       ],
-      "has_jd": false,
+      "has_jd": true,
       "has_tmall": false,
       "has_both_jd_tmall": false,
       "has_buyHref": true,
-      "missing_jd": true,
+      "missing_jd": false,
       "missing_tmall": true
     },
     "source": {
@@ -3233,9 +3237,9 @@
     "buy": {
       "buyLabel": "官网",
       "buyHref": "https://www.lamer.com.cn/",
-      "buyNote": "成分与56人测试见香港官方产品页；无可靠国行单品直链 · 2026-11-06；本轮未核到京东／天猫 · 2026-11-10 Asia/Shanghai；2026-11-26 购买链证据更新：补链候选已加入天猫渠道，证据见本站方法说明",
-      "jdHref": null,
-      "jdLabel": null,
+      "buyNote": "成分与56人测试见香港官方产品页；无可靠国行单品直链 · 2026-11-06；本轮未核到京东／天猫 · 2026-11-10 Asia/Shanghai；2026-11-26 购买链证据更新：补链候选已加入天猫渠道，证据见本站方法说明；2026-11-30 购买链证据更新：补入京东自营渠道，证据见本站方法说明",
+      "jdHref": "https://union-click.jd.com/jdc?e=&p=JF8BARUJK1olXDYCVV9cC0gUB2oPHVslGVlaCgFtUQ5SQi0DBUVNGFJeSwUIFxlJX3EIGloUXgUBUFtaDksIWipURmtwJnlWBCFZcytpWy9gGhpmAltGAjcLBEcnB2kLHV8UXAcBZF5cCUoWCmcBE1klWQBsVTBdAU55AWwJHwsRWlEEVVhYDx4TU18IGmteMwcyVW5dDkMQAm0LGlMdXQALZF5VDHvAqsHel_3B5KzV5txtOHsUM184G2sWbVhsVVlbCxgTU2ZmRxIXXwICVVgzAEkUBmkKH1slXwcDVlxtOHtjfzgMbTtsDVJCChc9SiliQmhSchJ1JwdYCxYiCS55AWoJRAUTPWV6PBg9eggRYhNbK1slbQcy",
+      "jdLabel": "京东自营",
       "tmallHref": "https://uland.taobao.com/item/edetail?id=oZqBoexhrtK9ekJavzuMoCKCN-jbN2YaCdnO4aeMetzy",
       "tmallLabel": "天猫国际自营",
       "channels": [
@@ -3246,13 +3250,17 @@
         {
           "href": "https://uland.taobao.com/item/edetail?id=oZqBoexhrtK9ekJavzuMoCKCN-jbN2YaCdnO4aeMetzy",
           "label": "天猫国际自营"
+        },
+        {
+          "href": "https://union-click.jd.com/jdc?e=&p=JF8BARUJK1olXDYCVV9cC0gUB2oPHVslGVlaCgFtUQ5SQi0DBUVNGFJeSwUIFxlJX3EIGloUXgUBUFtaDksIWipURmtwJnlWBCFZcytpWy9gGhpmAltGAjcLBEcnB2kLHV8UXAcBZF5cCUoWCmcBE1klWQBsVTBdAU55AWwJHwsRWlEEVVhYDx4TU18IGmteMwcyVW5dDkMQAm0LGlMdXQALZF5VDHvAqsHel_3B5KzV5txtOHsUM184G2sWbVhsVVlbCxgTU2ZmRxIXXwICVVgzAEkUBmkKH1slXwcDVlxtOHtjfzgMbTtsDVJCChc9SiliQmhSchJ1JwdYCxYiCS55AWoJRAUTPWV6PBg9eggRYhNbK1slbQcy",
+          "label": "京东自营"
         }
       ],
-      "has_jd": false,
+      "has_jd": true,
       "has_tmall": true,
-      "has_both_jd_tmall": false,
+      "has_both_jd_tmall": true,
       "has_buyHref": true,
-      "missing_jd": true,
+      "missing_jd": false,
       "missing_tmall": false
     },
     "source": {
@@ -4093,9 +4101,9 @@
     "buy": {
       "buyLabel": "官网",
       "buyHref": "https://www.sulwhasoo.com.cn/products/concentrated-ginseng-rejuvenating-cream-rich.html",
-      "buyNote": "丰盈版官方页；乳霜另有SKU · 2026-11-06；本轮未核到京东／天猫 · 2026-11-10 Asia/Shanghai；2026-11-26 购买链证据更新：补链候选已加入其他官方/自营渠道，证据见本站方法说明",
-      "jdHref": null,
-      "jdLabel": null,
+      "buyNote": "丰盈版官方页；乳霜另有SKU · 2026-11-06；本轮未核到京东／天猫 · 2026-11-10 Asia/Shanghai；2026-11-26 购买链证据更新：补链候选已加入其他官方/自营渠道，证据见本站方法说明；2026-11-30 购买链证据更新：补入京东自营渠道，证据见本站方法说明",
+      "jdHref": "https://union-click.jd.com/jdc?e=&p=JF8BAUsJK1olXwQLUF9ZAU0SAV8IGloVXQIBVl1dCkMnRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoXA2sLGVgVXw4dDRsBVUVTXDdWRCdBCF5SMQ4LBEh5AgEIKyN2ARh3JjsPaDJ1cBFzGiNsD31BJwhRBHsTBWwOH1oUXAUyVF9cCUoeC2YAGWsRW2gDOl5UDSVABW9bSAkRDwUHBwkJC0sUM28JKxl7i7-CjePl0fSv28WTwuCVi5CzV19eCHsWM28OE1wUXwYLXF1cAUInA2cMK4y889CO8orkopylgV84K1glbTYCZF1tViUWBGpcGQ4WCGheHVxfCRYRQgEAGVgWWg8AUm5fCUoVAV84Kz1IWAV2LAIaCwhHVBdTUAwXWmBKAyYGfE5sYylJHjUXPWBXDBUmWy4WSxcJQCcSOwYyVG5dCksQM244",
+      "jdLabel": "京东自营",
       "tmallHref": null,
       "tmallLabel": null,
       "channels": [
@@ -4106,13 +4114,17 @@
         {
           "href": "https://t.vip.com/redirect.php?url=eyJzY2hlbWVjb2RlIjoibWlnX2NvZGUiLCJzaGFyZUNvZGUiOiI0a2JnMTgwMDAwZzVwYWlsIiwibW9uaXRvclNwb3RDb2RlIjoiQzAxVjRrYmcxOHk4bXlkciIsIm1vbml0b3JTcG90S2V5IjoiVU5JT05fQVBJX0NIQU5ORUwiLCJhd2FrZSI6InRydWUiLCJ1Y29kZSI6ImFheXBseHFhIiwibWFyayI6IjJBcywyNVgscHpxRiIsImRlc3R1cmwiOiJodHRwczpcL1wvd3d3LnZpcC5jb21cL2RldGFpbC0wMDAwMDAwMDAwLTY5MjEyNjM5NzQ5OTQ0MzUyMjQuaHRtbCM2OTIxMjYzOTc0OTk0NDQ3NTEyIiwidmVuZG9yQ29kZSI6Imo5a3FmYyJ9&chanTag=default_pid&openId=bdffa54bb7ad95c3",
           "label": "唯品自营"
+        },
+        {
+          "href": "https://union-click.jd.com/jdc?e=&p=JF8BAUsJK1olXwQLUF9ZAU0SAV8IGloVXQIBVl1dCkMnRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoXA2sLGVgVXw4dDRsBVUVTXDdWRCdBCF5SMQ4LBEh5AgEIKyN2ARh3JjsPaDJ1cBFzGiNsD31BJwhRBHsTBWwOH1oUXAUyVF9cCUoeC2YAGWsRW2gDOl5UDSVABW9bSAkRDwUHBwkJC0sUM28JKxl7i7-CjePl0fSv28WTwuCVi5CzV19eCHsWM28OE1wUXwYLXF1cAUInA2cMK4y889CO8orkopylgV84K1glbTYCZF1tViUWBGpcGQ4WCGheHVxfCRYRQgEAGVgWWg8AUm5fCUoVAV84Kz1IWAV2LAIaCwhHVBdTUAwXWmBKAyYGfE5sYylJHjUXPWBXDBUmWy4WSxcJQCcSOwYyVG5dCksQM244",
+          "label": "京东自营"
         }
       ],
-      "has_jd": false,
+      "has_jd": true,
       "has_tmall": false,
       "has_both_jd_tmall": false,
       "has_buyHref": true,
-      "missing_jd": true,
+      "missing_jd": false,
       "missing_tmall": true
     },
     "source": {
@@ -8105,22 +8117,26 @@
     "buy": {
       "buyLabel": "官方/自营在售碧柔水活防晒凝蜜",
       "buyHref": "https://uland.taobao.com/item/edetail?id=exgdjD0uDtdJ8mq0rnfdbiVC0-y9QAVyS6K04k5yOUg&skuId=5302091827569",
-      "buyNote": "花王碧柔京东自营旗舰搜「水活防晒水润凝蜜」；避开临期第三方 · 2026-11-02；本轮未核到天猫 · 2026-11-10 Asia/Shanghai；2026-11-26 购买链证据更新：失效主链已按本轮核验结果替换，证据 DLE-0069",
-      "jdHref": null,
-      "jdLabel": null,
+      "buyNote": "花王碧柔京东自营旗舰搜「水活防晒水润凝蜜」；避开临期第三方 · 2026-11-02；本轮未核到天猫 · 2026-11-10 Asia/Shanghai；2026-11-26 购买链证据更新：失效主链已按本轮核验结果替换，证据 DLE-0069；2026-11-30 购买链证据更新：补入京东旗舰渠道，证据见本站方法说明",
+      "jdHref": "https://union-click.jd.com/jdc?e=&p=JF8BAS0JK1olXwMCVVpbD08fBF8IGlodXAAHVVlYAEseCl9MRANLAjZbERscSkAJHTdNTwcKBlMdBgABFksWAmcJHV4UWgMKVFdUFxJSXzI4QhpvPFtENAU-TA8WRB9vTQ9xR1YHElJROE8RAGkMGloUXjYCVV9cCUIfCmcKK18TMwdsVFdYZk8WBWsPSV4XWA9XU1pVWxwnA244WjUVWAMCU1deDXsWM28OE1wUXwUCUFhVD08nA2cMK4y889CO8orkopylgV84K1glbTYCZF1tViUWBGkIGwhCVGheHVxfDxtCAQEAGVgdWwQKXW5fCUoVAV84KwBTPUZHFCUnUDdcai9BUw9sJHl0PR4UDBYfdSpLezUXKWVyKgkcSx1qZQgIZz9eLn8yVG5dCksQM244",
+      "jdLabel": "京东旗舰",
       "tmallHref": "https://uland.taobao.com/item/edetail?id=exgdjD0uDtdJ8mq0rnfdbiVC0-y9QAVyS6K04k5yOUg&skuId=5302091827569",
       "tmallLabel": "官方/自营在售碧柔水活防晒凝蜜",
       "channels": [
         {
           "href": "https://uland.taobao.com/item/edetail?id=exgdjD0uDtdJ8mq0rnfdbiVC0-y9QAVyS6K04k5yOUg&skuId=5302091827569",
           "label": "官方/自营在售碧柔水活防晒凝蜜"
+        },
+        {
+          "href": "https://union-click.jd.com/jdc?e=&p=JF8BAS0JK1olXwMCVVpbD08fBF8IGlodXAAHVVlYAEseCl9MRANLAjZbERscSkAJHTdNTwcKBlMdBgABFksWAmcJHV4UWgMKVFdUFxJSXzI4QhpvPFtENAU-TA8WRB9vTQ9xR1YHElJROE8RAGkMGloUXjYCVV9cCUIfCmcKK18TMwdsVFdYZk8WBWsPSV4XWA9XU1pVWxwnA244WjUVWAMCU1deDXsWM28OE1wUXwUCUFhVD08nA2cMK4y889CO8orkopylgV84K1glbTYCZF1tViUWBGkIGwhCVGheHVxfDxtCAQEAGVgdWwQKXW5fCUoVAV84KwBTPUZHFCUnUDdcai9BUw9sJHl0PR4UDBYfdSpLezUXKWVyKgkcSx1qZQgIZz9eLn8yVG5dCksQM244",
+          "label": "京东旗舰"
         }
       ],
-      "has_jd": false,
+      "has_jd": true,
       "has_tmall": true,
-      "has_both_jd_tmall": false,
+      "has_both_jd_tmall": true,
       "has_buyHref": true,
-      "missing_jd": true,
+      "missing_jd": false,
       "missing_tmall": false
     },
     "source": {
@@ -16336,22 +16352,26 @@
     "buy": {
       "buyLabel": "天猫旗舰",
       "buyHref": "https://uland.taobao.com/item/edetail?id=qkZ75xD2C2t4OvZd6zqteKFJC0-3yPAb4fX6A2yJ9dsRy&skuId=6306422026695",
-      "buyNote": "天猫修丽可官方旗舰有舒缓泡沫洁面；暂无稳定单品链 · 2026-11-02；本轮未核到京东／天猫 · 2026-11-10 Asia/Shanghai；2026-11-26 购买链证据更新：补链候选已提升为主购买链，证据见本站方法说明",
-      "jdHref": null,
-      "jdLabel": null,
+      "buyNote": "天猫修丽可官方旗舰有舒缓泡沫洁面；暂无稳定单品链 · 2026-11-02；本轮未核到京东／天猫 · 2026-11-10 Asia/Shanghai；2026-11-26 购买链证据更新：补链候选已提升为主购买链，证据见本站方法说明；2026-11-30 购买链证据更新：补入京东自营渠道，证据见本站方法说明",
+      "jdHref": "https://union-click.jd.com/jdc?e=&p=JF8BAT8JK1olXwQAVF9fCUsXC18IGloUWQUFUV5dDkgnRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoWB2wPHlsVWwUdDRsBVUVTXDdWRCdBCF5SMQ4LBEh5AgEIKyN-AE1AH1kCaytfXTtcXRNtKnpFPRhRBHsTBWwOH1oUXAUyVF9cCUoeC2YAGWsRW2gDOl5UDSUeAWcBGwxFVFRQXAlUCB4VM28JKwh7H1xQOldUAUIeCl8JK1sTVQEDVl5VAU4UAG84G1MRbdGr-ojRrp-uqbi6mWslbQUyZG5dOEgnXQEJHF8RWAJRATABQUkVADVYUzUdXwYGV1ZcDXsVAm4KGWslbUdbUQhbXj98WzwIZA1nOU5iACUvdx1laBJXQwxHWGgAUlw2ADYUBDpOZA1oLQ8BNT1tCHsXAW8PK1ol",
+      "jdLabel": "京东自营",
       "tmallHref": "https://uland.taobao.com/item/edetail?id=qkZ75xD2C2t4OvZd6zqteKFJC0-3yPAb4fX6A2yJ9dsRy&skuId=6306422026695",
       "tmallLabel": "天猫旗舰",
       "channels": [
         {
           "href": "https://uland.taobao.com/item/edetail?id=qkZ75xD2C2t4OvZd6zqteKFJC0-3yPAb4fX6A2yJ9dsRy&skuId=6306422026695",
           "label": "天猫旗舰"
+        },
+        {
+          "href": "https://union-click.jd.com/jdc?e=&p=JF8BAT8JK1olXwQAVF9fCUsXC18IGloUWQUFUV5dDkgnRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoWB2wPHlsVWwUdDRsBVUVTXDdWRCdBCF5SMQ4LBEh5AgEIKyN-AE1AH1kCaytfXTtcXRNtKnpFPRhRBHsTBWwOH1oUXAUyVF9cCUoeC2YAGWsRW2gDOl5UDSUeAWcBGwxFVFRQXAlUCB4VM28JKwh7H1xQOldUAUIeCl8JK1sTVQEDVl5VAU4UAG84G1MRbdGr-ojRrp-uqbi6mWslbQUyZG5dOEgnXQEJHF8RWAJRATABQUkVADVYUzUdXwYGV1ZcDXsVAm4KGWslbUdbUQhbXj98WzwIZA1nOU5iACUvdx1laBJXQwxHWGgAUlw2ADYUBDpOZA1oLQ8BNT1tCHsXAW8PK1ol",
+          "label": "京东自营"
         }
       ],
-      "has_jd": false,
+      "has_jd": true,
       "has_tmall": true,
-      "has_both_jd_tmall": false,
+      "has_both_jd_tmall": true,
       "has_buyHref": true,
-      "missing_jd": true,
+      "missing_jd": false,
       "missing_tmall": false
     },
     "source": {
@@ -32006,9 +32026,9 @@
     "buy": {
       "buyLabel": "京东",
       "buyHref": "https://www.smzdm.com/ju/spvmvx7/",
-      "buyNote": "什么值得买润肤油／可悠然公开榜→核京东可悠然大黄瓶 · 2026-11-09；本轮未核到京东／天猫 · 2026-11-10 Asia/Shanghai；2026-11-26 购买链证据更新：补链候选已加入天猫渠道，证据见本站方法说明",
-      "jdHref": null,
-      "jdLabel": null,
+      "buyNote": "什么值得买润肤油／可悠然公开榜→核京东可悠然大黄瓶 · 2026-11-09；本轮未核到京东／天猫 · 2026-11-10 Asia/Shanghai；2026-11-26 购买链证据更新：补链候选已加入天猫渠道，证据见本站方法说明；2026-11-30 购买链证据更新：补入京东自营渠道，证据见本站方法说明",
+      "jdHref": "https://union-click.jd.com/jdc?e=&p=JF8BASIJK1olXwIGU1ZYAU8RCl8LHVsUWQcAZBoCUBVIMzZNXhpXVhgcDBsJVFRMVnBaRQcLXgACVVpcClRORjNVK150CA59IyIbak9XHRV1TBoXIn1cPQhRBHsTBWwOH1oUXAUyVF9cCUoeC2YAGWsRW2gDOl5UDSUeBm8PHFhHDQFQAF8NAUweM28JKw17XQcDVV9cCk8VAV8JK1sTVQEDVl1cCkoWBGY4G1MRbdGr-ojRrp-uqbi6mWslbQUyZG5dOEgnXQEJHF9BWQNQBzABQUkVATRWTTUdXwYEVFhaAXsVAm4KGWslbUByNCsOfTkRaAl6XS51In4KDgogTj53RAdzXTMdPWgADAAhCzlXBCh7by9ADUFrHTxtCHsXBGkMGmsUbQ",
+      "jdLabel": "京东自营",
       "tmallHref": "https://uland.taobao.com/item/edetail?id=0R5gKpGt7t8bg56P0ztvBhZC6-WgvWyauQr8293RguZ&skuId=6060848208227",
       "tmallLabel": "天猫超市",
       "channels": [
@@ -32019,13 +32039,17 @@
         {
           "href": "https://uland.taobao.com/item/edetail?id=0R5gKpGt7t8bg56P0ztvBhZC6-WgvWyauQr8293RguZ&skuId=6060848208227",
           "label": "天猫超市"
+        },
+        {
+          "href": "https://union-click.jd.com/jdc?e=&p=JF8BASIJK1olXwIGU1ZYAU8RCl8LHVsUWQcAZBoCUBVIMzZNXhpXVhgcDBsJVFRMVnBaRQcLXgACVVpcClRORjNVK150CA59IyIbak9XHRV1TBoXIn1cPQhRBHsTBWwOH1oUXAUyVF9cCUoeC2YAGWsRW2gDOl5UDSUeBm8PHFhHDQFQAF8NAUweM28JKw17XQcDVV9cCk8VAV8JK1sTVQEDVl1cCkoWBGY4G1MRbdGr-ojRrp-uqbi6mWslbQUyZG5dOEgnXQEJHF9BWQNQBzABQUkVATRWTTUdXwYEVFhaAXsVAm4KGWslbUByNCsOfTkRaAl6XS51In4KDgogTj53RAdzXTMdPWgADAAhCzlXBCh7by9ADUFrHTxtCHsXBGkMGmsUbQ",
+          "label": "京东自营"
         }
       ],
-      "has_jd": false,
+      "has_jd": true,
       "has_tmall": true,
-      "has_both_jd_tmall": false,
+      "has_both_jd_tmall": true,
       "has_buyHref": true,
-      "missing_jd": true,
+      "missing_jd": false,
       "missing_tmall": false
     },
     "source": {
@@ -32920,22 +32944,26 @@
     "buy": {
       "buyLabel": "天猫旗舰",
       "buyHref": "https://s.click.taobao.com/AQIJpqh",
-      "buyNote": "compare_price 润本官方旗舰约¥14.90 · 2026-11-09 Asia/Shanghai；本轮未核到京东 · 2026-11-10 Asia/Shanghai",
-      "jdHref": null,
-      "jdLabel": null,
+      "buyNote": "compare_price 润本官方旗舰约¥14.90 · 2026-11-09 Asia/Shanghai；本轮未核到京东 · 2026-11-10 Asia/Shanghai；2026-11-30 购买链证据更新：补入京东自营渠道，证据见本站方法说明",
+      "jdHref": "https://union-click.jd.com/jdc?e=&p=JF8BAS8JK1olXQUEVVZcDU0VBF8LGlkRWQ8LZBoCUBVIMzZNXhpXVhgcDBsJVFRMVnBaRQcLXgcAUFpUAVRORjNVKyhyKW9dUAkcawpXfhkSci1DBlV1NBhRBHsTBWwOH1oUXAUyVF9cCUoeC2YAGWsRW2gDOl5UDSUXBGxfEl8UDQBWVgxeWk0RM28JKxl7ioGVg_PA0OuN1eGtwt6ciq-ggvbR0fCVM244G10dWgcAV19YD00fA18IE18liq-sgtL73PK91N2KK2slXjYyZF5tC3tJbW4PH1gSVQMEOgIUCkkVRTIJdVMXXgIHVltfOEkWAm0KK2slJUcHPx82SDIQahhocCVpDnJZJA09YzVDVDtUcBAQMwR9KF5ZWx0WXxkOHTBiPUdaCG5dOEsVA2c4Gms",
+      "jdLabel": "京东自营",
       "tmallHref": "https://s.click.taobao.com/AQIJpqh",
       "tmallLabel": "天猫旗舰",
       "channels": [
         {
           "href": "https://s.click.taobao.com/AQIJpqh",
           "label": "天猫旗舰"
+        },
+        {
+          "href": "https://union-click.jd.com/jdc?e=&p=JF8BAS8JK1olXQUEVVZcDU0VBF8LGlkRWQ8LZBoCUBVIMzZNXhpXVhgcDBsJVFRMVnBaRQcLXgcAUFpUAVRORjNVKyhyKW9dUAkcawpXfhkSci1DBlV1NBhRBHsTBWwOH1oUXAUyVF9cCUoeC2YAGWsRW2gDOl5UDSUXBGxfEl8UDQBWVgxeWk0RM28JKxl7ioGVg_PA0OuN1eGtwt6ciq-ggvbR0fCVM244G10dWgcAV19YD00fA18IE18liq-sgtL73PK91N2KK2slXjYyZF5tC3tJbW4PH1gSVQMEOgIUCkkVRTIJdVMXXgIHVltfOEkWAm0KK2slJUcHPx82SDIQahhocCVpDnJZJA09YzVDVDtUcBAQMwR9KF5ZWx0WXxkOHTBiPUdaCG5dOEsVA2c4Gms",
+          "label": "京东自营"
         }
       ],
-      "has_jd": false,
+      "has_jd": true,
       "has_tmall": true,
-      "has_both_jd_tmall": false,
+      "has_both_jd_tmall": true,
       "has_buyHref": true,
-      "missing_jd": true,
+      "missing_jd": false,
       "missing_tmall": false
     },
     "source": {
@@ -33002,22 +33030,26 @@
     "buy": {
       "buyLabel": "天猫超市",
       "buyHref": "https://s.click.taobao.com/0dGXIyh",
-      "buyNote": "compare_price 天猫超市润本儿童沐浴油约¥9.41线索 · 2026-11-09 Asia/Shanghai；本轮未核到京东 · 2026-11-10 Asia/Shanghai",
-      "jdHref": null,
-      "jdLabel": null,
+      "buyNote": "compare_price 天猫超市润本儿童沐浴油约¥9.41线索 · 2026-11-09 Asia/Shanghai；本轮未核到京东 · 2026-11-10 Asia/Shanghai；2026-11-30 购买链证据更新：补入京东自营渠道，证据见本站方法说明",
+      "jdHref": "https://union-click.jd.com/jdc?e=&p=JF8BATkJK1olXQUEVVZcDU0VBF8IGloUWwICVVdfCU8nRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoWBWsIGlIXXAIdDRsBVXtBQglvHlxsCWN0Ux8cSTxLfxBPcD1TUQoyUFheDk8WAm4LK1sUXAcDXVZUAEknB2lmGjUVVANsBw0JCxwRB29aElkdXFEAUm5dCXtVbbiPjIy4wN6izojTrZKSirihuY290d-51m5cOEsRC2gJGVgUWA8EUldtCEMTM7ihtY2Z-9K7_onvinsnM2w4K2sVbQUyCjBcD09DB2paSDVJFAQAVhZYWCUfAW8OGVIXWjYAVV9fCnsnMztTeztBWAYDNwAlCU5sa2gJSRlOXAN5P10YCExAYwEKXAhwCH1gDSxaY05VUW5-cFIlXTYCVl5VOEon",
+      "jdLabel": "京东自营",
       "tmallHref": "https://s.click.taobao.com/0dGXIyh",
       "tmallLabel": "天猫超市",
       "channels": [
         {
           "href": "https://s.click.taobao.com/0dGXIyh",
           "label": "天猫超市"
+        },
+        {
+          "href": "https://union-click.jd.com/jdc?e=&p=JF8BATkJK1olXQUEVVZcDU0VBF8IGloUWwICVVdfCU8nRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoWBWsIGlIXXAIdDRsBVXtBQglvHlxsCWN0Ux8cSTxLfxBPcD1TUQoyUFheDk8WAm4LK1sUXAcDXVZUAEknB2lmGjUVVANsBw0JCxwRB29aElkdXFEAUm5dCXtVbbiPjIy4wN6izojTrZKSirihuY290d-51m5cOEsRC2gJGVgUWA8EUldtCEMTM7ihtY2Z-9K7_onvinsnM2w4K2sVbQUyCjBcD09DB2paSDVJFAQAVhZYWCUfAW8OGVIXWjYAVV9fCnsnMztTeztBWAYDNwAlCU5sa2gJSRlOXAN5P10YCExAYwEKXAhwCH1gDSxaY05VUW5-cFIlXTYCVl5VOEon",
+          "label": "京东自营"
         }
       ],
-      "has_jd": false,
+      "has_jd": true,
       "has_tmall": true,
-      "has_both_jd_tmall": false,
+      "has_both_jd_tmall": true,
       "has_buyHref": true,
-      "missing_jd": true,
+      "missing_jd": false,
       "missing_tmall": false
     },
     "source": {
@@ -33576,22 +33608,26 @@
     "buy": {
       "buyLabel": "天猫专卖",
       "buyHref": "https://s.click.taobao.com/VkRGpqh",
-      "buyNote": "compare_price 启初婴儿洗发沐浴露约¥24.90 · 2026-11-09 Asia/Shanghai；本轮未核到京东 · 2026-11-10 Asia/Shanghai",
-      "jdHref": null,
-      "jdLabel": null,
+      "buyNote": "compare_price 启初婴儿洗发沐浴露约¥24.90 · 2026-11-09 Asia/Shanghai；本轮未核到京东 · 2026-11-10 Asia/Shanghai；2026-11-30 购买链证据更新：补入京东旗舰渠道，证据见本站方法说明",
+      "jdHref": "https://union-click.jd.com/jdc?e=&p=JF8BAS0JK1olXgEFXVtUAU0UAl8IGlodWQQHV1xaAE4VBF9MRANLAjZbERscSkAJHTdNTwcKBlMdBgABFksWAmcMGV4WXwEKUVxaFxJSXzI4RAlJPm56FwI-YDFqdzpMRy5CA1NgAlJROE8RAGkMGloUXjYCVV9cCUIfCmcKK18TMwdsVFdYZkkfAWcLSw8QWARXUVlUAEInA244WjUVXA4BUVlfCXsWM28OE1wUXwUDUVxUCEMnA2cMK4y889CO8orkopylgV84K1glbTYCZF1tViUWBGpcGQ4WD2heHVxfCg9HWAEAGVgTXQYDV25fCUoVAV84KyIQHlsKL1YocjxxATQMQz5qXHRiVgUGezwWXw4MWDUSHUALVDVYbDBHUwlgeghjFWMyVG5dCksfM244",
+      "jdLabel": "京东旗舰",
       "tmallHref": "https://s.click.taobao.com/VkRGpqh",
       "tmallLabel": "天猫专卖",
       "channels": [
         {
           "href": "https://s.click.taobao.com/VkRGpqh",
           "label": "天猫专卖"
+        },
+        {
+          "href": "https://union-click.jd.com/jdc?e=&p=JF8BAS0JK1olXgEFXVtUAU0UAl8IGlodWQQHV1xaAE4VBF9MRANLAjZbERscSkAJHTdNTwcKBlMdBgABFksWAmcMGV4WXwEKUVxaFxJSXzI4RAlJPm56FwI-YDFqdzpMRy5CA1NgAlJROE8RAGkMGloUXjYCVV9cCUIfCmcKK18TMwdsVFdYZkkfAWcLSw8QWARXUVlUAEInA244WjUVXA4BUVlfCXsWM28OE1wUXwUDUVxUCEMnA2cMK4y889CO8orkopylgV84K1glbTYCZF1tViUWBGpcGQ4WD2heHVxfCg9HWAEAGVgTXQYDV25fCUoVAV84KyIQHlsKL1YocjxxATQMQz5qXHRiVgUGezwWXw4MWDUSHUALVDVYbDBHUwlgeghjFWMyVG5dCksfM244",
+          "label": "京东旗舰"
         }
       ],
-      "has_jd": false,
+      "has_jd": true,
       "has_tmall": true,
-      "has_both_jd_tmall": false,
+      "has_both_jd_tmall": true,
       "has_buyHref": true,
-      "missing_jd": true,
+      "missing_jd": false,
       "missing_tmall": false
     },
     "source": {
@@ -33986,22 +34022,26 @@
     "buy": {
       "buyLabel": "天猫超市",
       "buyHref": "https://s.click.taobao.com/zVUCGyh",
-      "buyNote": "compare_price 天猫超市惠润590ml约¥37.05线索；核沐浴非洗发 · 2026-11-09 Asia/Shanghai；本轮未核到京东 · 2026-11-10 Asia/Shanghai",
-      "jdHref": null,
-      "jdLabel": null,
+      "buyNote": "compare_price 天猫超市惠润590ml约¥37.05线索；核沐浴非洗发 · 2026-11-09 Asia/Shanghai；本轮未核到京东 · 2026-11-10 Asia/Shanghai；2026-11-30 购买链证据更新：补入京东自营渠道，证据见本站方法说明",
+      "jdHref": "https://union-click.jd.com/jdc?e=&p=JF8BAUAJK1olXwIGUlxVAEISAF8IGloWXA8CVl9dAEsnRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoUAmYIGVoVVQYdDRsBVUVTXDdWRCdBCF5SMQ4LBEh5AgEIKzt2CmJkLQcGbRwQC20AU11mPQJnNAhRBHsTBWwOH1oUXAUyVF9cCUoeC2YAGWsRW2gDOl5UDSUVA20KTggVClFWVFkNDhgTM28JKw17XQcDVVtfDkkUBl8JK1sTVQEDVl1cDE0fC2Y4G1MRbdGr-ojRrp-uqbi6mWslbQUyZG5dOEgnXQEJHAtBWQYFXDABQUkVBmsBTjUdXwYLUVpfDXsVAm4KGWslbQJyXRoqTEoSBWdrch9tO15XFA0uYQ9vXGxffDhtVGgAUF1ZbBxNcGhQfB9DJEF8MihtCHsXBGkMGmsUbQ",
+      "jdLabel": "京东自营",
       "tmallHref": "https://s.click.taobao.com/zVUCGyh",
       "tmallLabel": "天猫超市",
       "channels": [
         {
           "href": "https://s.click.taobao.com/zVUCGyh",
           "label": "天猫超市"
+        },
+        {
+          "href": "https://union-click.jd.com/jdc?e=&p=JF8BAUAJK1olXwIGUlxVAEISAF8IGloWXA8CVl9dAEsnRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoUAmYIGVoVVQYdDRsBVUVTXDdWRCdBCF5SMQ4LBEh5AgEIKzt2CmJkLQcGbRwQC20AU11mPQJnNAhRBHsTBWwOH1oUXAUyVF9cCUoeC2YAGWsRW2gDOl5UDSUVA20KTggVClFWVFkNDhgTM28JKw17XQcDVVtfDkkUBl8JK1sTVQEDVl1cDE0fC2Y4G1MRbdGr-ojRrp-uqbi6mWslbQUyZG5dOEgnXQEJHAtBWQYFXDABQUkVBmsBTjUdXwYLUVpfDXsVAm4KGWslbQJyXRoqTEoSBWdrch9tO15XFA0uYQ9vXGxffDhtVGgAUF1ZbBxNcGhQfB9DJEF8MihtCHsXBGkMGmsUbQ",
+          "label": "京东自营"
         }
       ],
-      "has_jd": false,
+      "has_jd": true,
       "has_tmall": true,
-      "has_both_jd_tmall": false,
+      "has_both_jd_tmall": true,
       "has_buyHref": true,
-      "missing_jd": true,
+      "missing_jd": false,
       "missing_tmall": false
     },
     "source": {
@@ -34806,22 +34846,26 @@
     "buy": {
       "buyLabel": "RNW 官方/自营氨基酸洁面",
       "buyHref": "https://s.click.taobao.com/t?e=m%3D2%26s%3DtWtGonSJyv9w4vFB6t2Z2ueEDrYVVa64yK8Cckff7TVRAdhuF14FMeGPzP8N8V0ht4hWD5k2kjObBjBh3LodcDtMDMUFdHxs9v39cUD26lHuh7mWVLR%2B8oVwhIsr1DlAgb9ZeSZXs4rQ5thPdhAOVCBwVgRkuBSKvM1SVPGStQCMHuv7RoNv0Q0jFsbsQ7KWFwfZLNiuVXXchNiK3qENytUHHbv7JlfkU6u6yotQ2X5DJtU598WadKbKE%2BAVrfnT%2FufIeaShmLtX8odRoZDLJj%2BOtV81bjlO3hnPqWVTpTJ9rDM3WbA9QDqwDkTcCtaAz7kIoLgQmZQhhQs2DjqgEA%3D%3D&union_lens=lensId:TAPI@1795635303@2104ad37_13eb_1a21434552b_5891@01",
-      "buyNote": "haina 京东自营双支约¥79.9线索；店内搜氨基酸洁面核规格 · 2026-11-09 Asia/Shanghai；本轮未核到天猫 · 2026-11-10 Asia/Shanghai；2026-11-26 购买链证据更新：失效主链已按本轮核验结果替换，证据 DLE-0178",
-      "jdHref": null,
-      "jdLabel": null,
+      "buyNote": "haina 京东自营双支约¥79.9线索；店内搜氨基酸洁面核规格 · 2026-11-09 Asia/Shanghai；本轮未核到天猫 · 2026-11-10 Asia/Shanghai；2026-11-26 购买链证据更新：失效主链已按本轮核验结果替换，证据 DLE-0178；2026-11-30 购买链证据更新：补入京东旗舰渠道，证据见本站方法说明",
+      "jdHref": "https://union-click.jd.com/jdc?e=&p=JF8BAUEJK1olWAQFXFZbCE0UBF8IGlgWXQEGVVxdD08XBl9MRANLAjZbERscSkAJHTdNTwcKBlMdBgABFksWAGwIHF8UXwYFUF5YFxJSXzIGXwRNA1l-AAsFWC5HVWMLdVp7XTZLDCpeVz9iSwpjeTodAW1SBD4tYB5nD2M4H10WWwIDVV9eOEsWAm4JElMcVQQyUFgzCSUXCmpmHAgRXA8FVl0IDUtHBW4NGmsVXDZDOl5cDEoWAW4NK1olXQAKU19fCEMeAGoIH2sVVQIyg_fz3sex19aizOmXbTYyV25tOEsnAF9WdVsSXQMBBlYIZhdeAW0LQx1SMw4AV1ZeDksRM20JGlkXbTYyIQc9Xz4UVgtdHBNlXlNRIAIlbCNnADR-UAVBKQRiOlwNSkJiYwsPZBJIDwVXMCcWe3sXM28KG1wlXDY",
+      "jdLabel": "京东旗舰",
       "tmallHref": "https://s.click.taobao.com/t?e=m%3D2%26s%3DtWtGonSJyv9w4vFB6t2Z2ueEDrYVVa64yK8Cckff7TVRAdhuF14FMeGPzP8N8V0ht4hWD5k2kjObBjBh3LodcDtMDMUFdHxs9v39cUD26lHuh7mWVLR%2B8oVwhIsr1DlAgb9ZeSZXs4rQ5thPdhAOVCBwVgRkuBSKvM1SVPGStQCMHuv7RoNv0Q0jFsbsQ7KWFwfZLNiuVXXchNiK3qENytUHHbv7JlfkU6u6yotQ2X5DJtU598WadKbKE%2BAVrfnT%2FufIeaShmLtX8odRoZDLJj%2BOtV81bjlO3hnPqWVTpTJ9rDM3WbA9QDqwDkTcCtaAz7kIoLgQmZQhhQs2DjqgEA%3D%3D&union_lens=lensId:TAPI@1795635303@2104ad37_13eb_1a21434552b_5891@01",
       "tmallLabel": "RNW 官方/自营氨基酸洁面",
       "channels": [
         {
           "href": "https://s.click.taobao.com/t?e=m%3D2%26s%3DtWtGonSJyv9w4vFB6t2Z2ueEDrYVVa64yK8Cckff7TVRAdhuF14FMeGPzP8N8V0ht4hWD5k2kjObBjBh3LodcDtMDMUFdHxs9v39cUD26lHuh7mWVLR%2B8oVwhIsr1DlAgb9ZeSZXs4rQ5thPdhAOVCBwVgRkuBSKvM1SVPGStQCMHuv7RoNv0Q0jFsbsQ7KWFwfZLNiuVXXchNiK3qENytUHHbv7JlfkU6u6yotQ2X5DJtU598WadKbKE%2BAVrfnT%2FufIeaShmLtX8odRoZDLJj%2BOtV81bjlO3hnPqWVTpTJ9rDM3WbA9QDqwDkTcCtaAz7kIoLgQmZQhhQs2DjqgEA%3D%3D&union_lens=lensId:TAPI@1795635303@2104ad37_13eb_1a21434552b_5891@01",
           "label": "RNW 官方/自营氨基酸洁面"
+        },
+        {
+          "href": "https://union-click.jd.com/jdc?e=&p=JF8BAUEJK1olWAQFXFZbCE0UBF8IGlgWXQEGVVxdD08XBl9MRANLAjZbERscSkAJHTdNTwcKBlMdBgABFksWAGwIHF8UXwYFUF5YFxJSXzIGXwRNA1l-AAsFWC5HVWMLdVp7XTZLDCpeVz9iSwpjeTodAW1SBD4tYB5nD2M4H10WWwIDVV9eOEsWAm4JElMcVQQyUFgzCSUXCmpmHAgRXA8FVl0IDUtHBW4NGmsVXDZDOl5cDEoWAW4NK1olXQAKU19fCEMeAGoIH2sVVQIyg_fz3sex19aizOmXbTYyV25tOEsnAF9WdVsSXQMBBlYIZhdeAW0LQx1SMw4AV1ZeDksRM20JGlkXbTYyIQc9Xz4UVgtdHBNlXlNRIAIlbCNnADR-UAVBKQRiOlwNSkJiYwsPZBJIDwVXMCcWe3sXM28KG1wlXDY",
+          "label": "京东旗舰"
         }
       ],
-      "has_jd": false,
+      "has_jd": true,
       "has_tmall": true,
-      "has_both_jd_tmall": false,
+      "has_both_jd_tmall": true,
       "has_buyHref": true,
-      "missing_jd": true,
+      "missing_jd": false,
       "missing_tmall": false
     },
     "source": {
@@ -35052,22 +35096,26 @@
     "buy": {
       "buyLabel": "天猫旗舰",
       "buyHref": "https://s.click.taobao.com/q0MYDyh",
-      "buyNote": "compare_price 自然堂官方旗舰约¥75.05 · 2026-11-09 Asia/Shanghai；本轮未核到京东 · 2026-11-10 Asia/Shanghai",
-      "jdHref": null,
-      "jdLabel": null,
+      "buyNote": "compare_price 自然堂官方旗舰约¥75.05 · 2026-11-09 Asia/Shanghai；本轮未核到京东 · 2026-11-10 Asia/Shanghai；2026-11-30 购买链证据更新：补入京东旗舰渠道，证据见本站方法说明",
+      "jdHref": "https://union-click.jd.com/jdc?e=&p=JF8BAS0JK1olWAcDUVtdCU4fB18IGlgVWQQHVVpdDk0fBF9MRANLAjZbERscSkAJHTdNTwcKBlMdBgABFksWAG8MGV4UWQYEUlZaFxJSXzI4EztLNlNDCwQ4Xx90cTxYZzkRKH1cJFJROE8RAGkMGloUXjYCVV9cCUIfCmcKK18TMwdsVFdYZhgRVDhcEwlFCA8DA1xZXEgnA244WjUWXgQBVl9cDnsWM28OE1wUXwYKU1heC0gnA2cMK4y889CO8orkopylgV84K1glbTYCZF1tViUWBGsLG15HDmheHVxfC00QQwEAGVgRVAEKV25fCUoVAV84Ky5wPXtfKSMJCCp0VhJefjtBVHVBASMLcSxKS2p2ezUXOnVrXSE4XAJjUy9uXyRxWl0yVG5dCksQM244",
+      "jdLabel": "京东旗舰",
       "tmallHref": "https://s.click.taobao.com/q0MYDyh",
       "tmallLabel": "天猫旗舰",
       "channels": [
         {
           "href": "https://s.click.taobao.com/q0MYDyh",
           "label": "天猫旗舰"
+        },
+        {
+          "href": "https://union-click.jd.com/jdc?e=&p=JF8BAS0JK1olWAcDUVtdCU4fB18IGlgVWQQHVVpdDk0fBF9MRANLAjZbERscSkAJHTdNTwcKBlMdBgABFksWAG8MGV4UWQYEUlZaFxJSXzI4EztLNlNDCwQ4Xx90cTxYZzkRKH1cJFJROE8RAGkMGloUXjYCVV9cCUIfCmcKK18TMwdsVFdYZhgRVDhcEwlFCA8DA1xZXEgnA244WjUWXgQBVl9cDnsWM28OE1wUXwYKU1heC0gnA2cMK4y889CO8orkopylgV84K1glbTYCZF1tViUWBGsLG15HDmheHVxfC00QQwEAGVgRVAEKV25fCUoVAV84Ky5wPXtfKSMJCCp0VhJefjtBVHVBASMLcSxKS2p2ezUXOnVrXSE4XAJjUy9uXyRxWl0yVG5dCksQM244",
+          "label": "京东旗舰"
         }
       ],
-      "has_jd": false,
+      "has_jd": true,
       "has_tmall": true,
-      "has_both_jd_tmall": false,
+      "has_both_jd_tmall": true,
       "has_buyHref": true,
-      "missing_jd": true,
+      "missing_jd": false,
       "missing_tmall": false
     },
     "source": {
@@ -35134,22 +35182,26 @@
     "buy": {
       "buyLabel": "天猫专卖",
       "buyHref": "https://s.click.taobao.com/la3Hkqh",
-      "buyNote": "compare_price 专卖店正装线索约¥34；避开15g小样当主力 · 2026-11-09 Asia/Shanghai；本轮未核到京东 · 2026-11-10 Asia/Shanghai",
-      "jdHref": null,
-      "jdLabel": null,
+      "buyNote": "compare_price 专卖店正装线索约¥34；避开15g小样当主力 · 2026-11-09 Asia/Shanghai；本轮未核到京东 · 2026-11-10 Asia/Shanghai；2026-11-30 购买链证据更新：补入京东自营渠道，证据见本站方法说明",
+      "jdHref": "https://union-click.jd.com/jdc?e=&p=JF8BAS4JK1olXQ8FV15dCU4QA18IGloUXgYKUVhcD0wnRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoWAG8AHl0UWgEdDRsBVXsUcAhWXBlVAGNkLkQpdzYfBjZhH15TUQoyUFheDk8WAm4LK1sUXAcDXVZUAEknB2lmGjUVVANsVA4PXR9CVz0KH1sVCA8ABm5dCXtVbTNQWR5NAlLb4sWEqd8nAl8IHVMSXAQCXFhfAUkWM28AH2vC9KjU2PiJseHAse04K2sWbTYyVG5eOBV5AmhYT18VWgBsCBdfCkhFUz9mE1kVWgQEXFhtCkoWAW04K2sWI2Z7VQkJVzQWAglfcBhhBngEPzgKY0phfhdMfzt7X395Fl8kbhFTUDJfbTlpNVlwZF5tCEkXBF8JKw",
+      "jdLabel": "京东自营",
       "tmallHref": "https://s.click.taobao.com/la3Hkqh",
       "tmallLabel": "天猫专卖",
       "channels": [
         {
           "href": "https://s.click.taobao.com/la3Hkqh",
           "label": "天猫专卖"
+        },
+        {
+          "href": "https://union-click.jd.com/jdc?e=&p=JF8BAS4JK1olXQ8FV15dCU4QA18IGloUXgYKUVhcD0wnRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoWAG8AHl0UWgEdDRsBVXsUcAhWXBlVAGNkLkQpdzYfBjZhH15TUQoyUFheDk8WAm4LK1sUXAcDXVZUAEknB2lmGjUVVANsVA4PXR9CVz0KH1sVCA8ABm5dCXtVbTNQWR5NAlLb4sWEqd8nAl8IHVMSXAQCXFhfAUkWM28AH2vC9KjU2PiJseHAse04K2sWbTYyVG5eOBV5AmhYT18VWgBsCBdfCkhFUz9mE1kVWgQEXFhtCkoWAW04K2sWI2Z7VQkJVzQWAglfcBhhBngEPzgKY0phfhdMfzt7X395Fl8kbhFTUDJfbTlpNVlwZF5tCEkXBF8JKw",
+          "label": "京东自营"
         }
       ],
-      "has_jd": false,
+      "has_jd": true,
       "has_tmall": true,
-      "has_both_jd_tmall": false,
+      "has_both_jd_tmall": true,
       "has_buyHref": true,
-      "missing_jd": true,
+      "missing_jd": false,
       "missing_tmall": false
     },
     "source": {
@@ -37716,9 +37768,9 @@
     "buy": {
       "buyLabel": "检索旗舰",
       "buyHref": "https://www.smzdm.com/",
-      "buyNote": "本轮haina仅见第三方约¥31；请到瑷尔博士官方旗舰核洁颜蜜正装 · 2026-11-10 Asia/Shanghai；本轮未核到京东／天猫 · 2026-11-10 Asia/Shanghai；2026-11-26 购买链证据更新：补链候选已加入天猫渠道，证据见本站方法说明",
-      "jdHref": null,
-      "jdLabel": null,
+      "buyNote": "本轮haina仅见第三方约¥31；请到瑷尔博士官方旗舰核洁颜蜜正装 · 2026-11-10 Asia/Shanghai；本轮未核到京东／天猫 · 2026-11-10 Asia/Shanghai；2026-11-26 购买链证据更新：补链候选已加入天猫渠道，证据见本站方法说明；2026-11-30 购买链证据更新：补入京东旗舰渠道，证据见本站方法说明",
+      "jdHref": "https://union-click.jd.com/jdc?e=&p=JF8BAUEJK1olWAMBV1tUDE8XBV8IGlsdXgcAVV5fAEIUC19MRANLAjZbERscSkAJHTdNTwcKBlMdBgABFksWA2cLGlkUXQQKXV1VFxJSXzIGXwRNA1l-AAsFWC5HVWMLdVp7XTYGUgktX1FDdA1yaVgRFgAFDgcdchN3D2M4H10WWwIDVV9eOEsWAm4JElMcVQQyUFgzCSUXCmpmEw5CXA4DBFtdCh8RUWpdGGsVXDZDOl5cCkwSC2gLK1olXQAKU19fCEMTBWoAEmsVVQIyg_fz3sex19aizOmXbTYyV25tOEsnAF9WdVoSWQIBAAoIZhdeAW0IUAVLMw4AVFlfCEMWM20JGlkXbTYyUjc4URVOWitzRhlABHMGXSE2WhVCWhpacjNuHgJnOlwGUkMXQAYORx5KVHl6Py0CAHsXM28KG1wlXDY",
+      "jdLabel": "京东旗舰",
       "tmallHref": "https://uland.taobao.com/item/edetail?id=nkeQ73jTMt3jxQyDAyUMXhyCP-dJvQngUnWzNY6ypS3",
       "tmallLabel": "天猫超市",
       "channels": [
@@ -37729,13 +37781,17 @@
         {
           "href": "https://uland.taobao.com/item/edetail?id=nkeQ73jTMt3jxQyDAyUMXhyCP-dJvQngUnWzNY6ypS3",
           "label": "天猫超市"
+        },
+        {
+          "href": "https://union-click.jd.com/jdc?e=&p=JF8BAUEJK1olWAMBV1tUDE8XBV8IGlsdXgcAVV5fAEIUC19MRANLAjZbERscSkAJHTdNTwcKBlMdBgABFksWA2cLGlkUXQQKXV1VFxJSXzIGXwRNA1l-AAsFWC5HVWMLdVp7XTYGUgktX1FDdA1yaVgRFgAFDgcdchN3D2M4H10WWwIDVV9eOEsWAm4JElMcVQQyUFgzCSUXCmpmEw5CXA4DBFtdCh8RUWpdGGsVXDZDOl5cCkwSC2gLK1olXQAKU19fCEMTBWoAEmsVVQIyg_fz3sex19aizOmXbTYyV25tOEsnAF9WdVoSWQIBAAoIZhdeAW0IUAVLMw4AVFlfCEMWM20JGlkXbTYyUjc4URVOWitzRhlABHMGXSE2WhVCWhpacjNuHgJnOlwGUkMXQAYORx5KVHl6Py0CAHsXM28KG1wlXDY",
+          "label": "京东旗舰"
         }
       ],
-      "has_jd": false,
+      "has_jd": true,
       "has_tmall": true,
-      "has_both_jd_tmall": false,
+      "has_both_jd_tmall": true,
       "has_buyHref": true,
-      "missing_jd": true,
+      "missing_jd": false,
       "missing_tmall": false
     },
     "source": {
@@ -38060,23 +38116,27 @@
     "buy": {
       "buyLabel": "屈臣氏旗舰",
       "buyHref": "https://union-click.jd.com/jdc?e=&p=JF8BATgJK1olXwALUVxfDEwVAl8PHFoSXg8DVl9VDHtTXDdWRGtMGENDFlVDFhNSVzMXQA4KD1heSllaCUwUCm4KGlMRQl9HCANTTBRPXTB0Tw5NDWNSAlJeZkp5A19oGlMPCAN9KTsbVCsRRWpTWl9RWmdEWFJtDE0UBWsJGloWbQYDVV9cAUMeC204H117XGgCXVszXBsQBGpYHFsQVVEBXF9ZDXsXAl9JdV4XWgYHZF9tCE0fBmwOHFgXWAYGU25dAE8n1Mamzdezib-og-zfOHsnAF84K1slXjZcOl9aWB5HAm4AdQdTDQZCFBkYZk4UC2YKE14WbQQDVVxfOHsnAC9oHyFJHm95PQBaVBJlfBVNTB8SAX1rU1cITRl3bW0Ie1xvGlxjUC4JVBVLXBtrZGsVbQYAVFltCXs",
-      "buyNote": "haina 屈臣氏官方旗舰店珂润化妆水Ⅰ号150ml约¥94.67 · 2026-11-10 Asia/Shanghai；本轮未核到天猫 · 2026-11-10 Asia/Shanghai",
+      "buyNote": "haina 屈臣氏官方旗舰店珂润化妆水Ⅰ号150ml约¥94.67 · 2026-11-10 Asia/Shanghai；本轮未核到天猫 · 2026-11-10 Asia/Shanghai；2026-11-30 购买链证据更新：补入天猫旗舰渠道，证据见本站方法说明",
       "jdHref": "https://union-click.jd.com/jdc?e=&p=JF8BATgJK1olXwALUVxfDEwVAl8PHFoSXg8DVl9VDHtTXDdWRGtMGENDFlVDFhNSVzMXQA4KD1heSllaCUwUCm4KGlMRQl9HCANTTBRPXTB0Tw5NDWNSAlJeZkp5A19oGlMPCAN9KTsbVCsRRWpTWl9RWmdEWFJtDE0UBWsJGloWbQYDVV9cAUMeC204H117XGgCXVszXBsQBGpYHFsQVVEBXF9ZDXsXAl9JdV4XWgYHZF9tCE0fBmwOHFgXWAYGU25dAE8n1Mamzdezib-og-zfOHsnAF84K1slXjZcOl9aWB5HAm4AdQdTDQZCFBkYZk4UC2YKE14WbQQDVVxfOHsnAC9oHyFJHm95PQBaVBJlfBVNTB8SAX1rU1cITRl3bW0Ie1xvGlxjUC4JVBVLXBtrZGsVbQYAVFltCXs",
       "jdLabel": "京东旗舰",
-      "tmallHref": null,
-      "tmallLabel": null,
+      "tmallHref": "https://s.click.taobao.com/t?e=m%3D2%26s%3DOMqb%2Fo3Ef%2FJw4vFB6t2Z2ueEDrYVVa64yK8Cckff7TVRAdhuF14FMYGCMWqvI%2BVr79%2FTFaMDK6SbBjBh3LodcDtMDMUFdHxs9v39cUD26lHuh7mWVLR%2B8oVwhIsr1DlAgb9ZeSZXs4oIwUeunIaF%2F8q5DYop5kIiOemaFM5tHHYxZyjQcbVDheesoYp3R6EYHsr1ccgorn6FGzHjyFkLmmij%2FkLEe6LgzJMc07ICxCGg7ztCH0pAhjc9QDmLVfW5BW5yyBx7HAmq9cGXHsX5nz1LtHJQ2VdeUxmJ1ACq%2B34GTgWZpCNkoxTAoyy9aPtpE4aERQYdZnw%3D&union_lens=lensId:TAPI@1796031969@21055d7c_1475_1a22bd8f7ea_3809@01&skuId=5114377410801",
+      "tmallLabel": "天猫旗舰",
       "channels": [
         {
           "href": "https://union-click.jd.com/jdc?e=&p=JF8BATgJK1olXwALUVxfDEwVAl8PHFoSXg8DVl9VDHtTXDdWRGtMGENDFlVDFhNSVzMXQA4KD1heSllaCUwUCm4KGlMRQl9HCANTTBRPXTB0Tw5NDWNSAlJeZkp5A19oGlMPCAN9KTsbVCsRRWpTWl9RWmdEWFJtDE0UBWsJGloWbQYDVV9cAUMeC204H117XGgCXVszXBsQBGpYHFsQVVEBXF9ZDXsXAl9JdV4XWgYHZF9tCE0fBmwOHFgXWAYGU25dAE8n1Mamzdezib-og-zfOHsnAF84K1slXjZcOl9aWB5HAm4AdQdTDQZCFBkYZk4UC2YKE14WbQQDVVxfOHsnAC9oHyFJHm95PQBaVBJlfBVNTB8SAX1rU1cITRl3bW0Ie1xvGlxjUC4JVBVLXBtrZGsVbQYAVFltCXs",
           "label": "京东旗舰"
+        },
+        {
+          "href": "https://s.click.taobao.com/t?e=m%3D2%26s%3DOMqb%2Fo3Ef%2FJw4vFB6t2Z2ueEDrYVVa64yK8Cckff7TVRAdhuF14FMYGCMWqvI%2BVr79%2FTFaMDK6SbBjBh3LodcDtMDMUFdHxs9v39cUD26lHuh7mWVLR%2B8oVwhIsr1DlAgb9ZeSZXs4oIwUeunIaF%2F8q5DYop5kIiOemaFM5tHHYxZyjQcbVDheesoYp3R6EYHsr1ccgorn6FGzHjyFkLmmij%2FkLEe6LgzJMc07ICxCGg7ztCH0pAhjc9QDmLVfW5BW5yyBx7HAmq9cGXHsX5nz1LtHJQ2VdeUxmJ1ACq%2B34GTgWZpCNkoxTAoyy9aPtpE4aERQYdZnw%3D&union_lens=lensId:TAPI@1796031969@21055d7c_1475_1a22bd8f7ea_3809@01&skuId=5114377410801",
+          "label": "天猫旗舰"
         }
       ],
       "has_jd": true,
-      "has_tmall": false,
-      "has_both_jd_tmall": false,
+      "has_tmall": true,
+      "has_both_jd_tmall": true,
       "has_buyHref": true,
       "missing_jd": false,
-      "missing_tmall": true
+      "missing_tmall": false
     },
     "source": {
       "in_r29_data": false,
