@@ -1,8 +1,8 @@
 {
-  "siteName": "个护有据",
+  "siteName": "个护有据 · 日用选购指南",
   "repoName": "care-evidence",
   "basePath": "/care-evidence/",
-  "siteTagline": "证据有多硬、日常值不值得选、有没有新信号，分开看",
-  "footerNote": "页面只整理公开证据和购买线索，不下单、不代付款，也不替代医生诊断。",
-  "purchaseLabel": "仅供核验"
+  "siteTagline": "按日常场景、预算和渠道挑个护日用品，研究出处与备案线索也能展开核对",
+  "footerNote": "页面只整理公开研究、备案线索和参考购买渠道，不下单、不代付款，也不替代医生诊断。",
+  "purchaseLabel": "参考渠道"
 }

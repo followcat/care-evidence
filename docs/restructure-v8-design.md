@@ -2,6 +2,8 @@
 
 状态：**历史设计文档；t21 已按本文实施搬迁**。实施结果与验证证据见 `verification/v8-structure-refactor-report.md` 和 `verification/v8-structure-validation.json`。本文保留 t20 设计时的迁移映射与旧路径说明，仅作历史对照，不作为当前操作命令来源。
 
+计数口径说明：本文残留的 **476** 只是 v8 迁移设计时的历史基线数字；v14 起运行时构建、验证、装配与公开说明使用动态 count contract，不把 476 或任何固定数字当当前产品总数。
+
 依据：`req/v8.md` §C，Plan r8 §C0-C4/§D-t20，Acceptance r8 item 13-16，Binding #873（初始方向）、#890（AD-1 三项结构决策）、#892（producer 审核修订）、#915（v8 dispatch）。
 
 ## 0. AD-1 符合性结论
@@ -19,9 +21,9 @@ AD-1 三项决策的落地点如下：
 |---|---|---|
 | 直接切换新路径，不保留 `site/build.py` / `site/verify.py` operational wrapper | 实施后删除整个 `site/` 操作树；构建/验证入口只有 `src/build.py` 与 `src/verify.py` | live operational stale path 扫描零命中；`test ! -d site`；`python3 src/build.py`、`python3 src/verify.py` PASS |
 | 根 `dist/` 是本地与 CI 构建生成产物，不手改、不作为权威输入、默认 gitignore 不入库 | `src/build.py` 输出根 `dist/`；`.gitignore` 忽略 `/dist/`；旧 `site/dist/` 跟踪产物作为生成物删除，不搬迁为源文件；Actions 每次重新构建并上传根 `dist/` | git 状态不出现 `dist/`；装配仓库不含已提交 `dist/`；workflow upload path 为 `dist`；验证 `dist/index.html`、`dist/p/<id>/index.html`、`dist/data/products.json` |
-| `data/products.json` 唯一权威；`products.jsonl` 只能脚本生成并机器校验；持续开发工具进 `src/tools` / `src/pipeline` | `site/data/products.json` 字节保留迁到 `data/products.json`；`data/products.jsonl` 保留为**本地/CI 生成副本但不提交**；新增 `src/pipeline/export_products_jsonl.py`；现有 `tools/` 迁入 `src/tools` | 迁移前后 `products.json` 字节哈希一致；生成器输出 476 行且逐对象等于 JSON；若 JSONL 存在但不一致则 verify FAIL；`tools/` 操作目录消失 |
+| `data/products.json` 唯一权威；`products.jsonl` 只能脚本生成并机器校验；持续开发工具进 `src/tools` / `src/pipeline` | `site/data/products.json` 字节保留迁到 `data/products.json`；`data/products.jsonl` 保留为**本地/CI 生成副本但不提交**；新增 `src/pipeline/export_products_jsonl.py`；现有 `tools/` 迁入 `src/tools` | 迁移前后 `products.json` 字节哈希一致；生成器输出行数等于权威 JSON 的动态行数且逐对象相等；若 JSONL 存在但不一致则 verify FAIL；`tools/` 操作目录消失 |
 
-## 1. 现状问题（设计基线）
+## 1. 现状问题（v8 历史设计基线）
 
 当前 integration 工作区的公开站点能力混在 `site/` 与根 `tools/` 中：
 
@@ -102,7 +104,7 @@ skincare-discussion-pack-2026-11-24/  # 原始讨论包；只读、内部、不�
 
 - 建议入口：`python3 src/pipeline/apply_product_update_plan.py --plan verification/<plan>.json`；默认 dry-run，只有显式 `--write` 才写 `data/products.json`。
 - plan 必须机器可读，逐条包含产品 id、字段路径、操作、值、证据文件/evidence id、UTC 时间戳与 director 认可状态；购买链 URL 必须能在 raw evidence 中逐字找到完全相同字符串。
-- 入口必须验证 476 条、id 唯一、非目标产品无无关变化，输出机器摘要到 `verification/`；证据不足或 plan 非空但未获认可时 strict no-op。
+- 入口必须验证权威数据为非空数组、id 唯一、非目标产品无无关变化，输出机器摘要到 `verification/`；证据不足或 plan 非空但未获认可时 strict no-op。
 - 该入口只引用内部 evidence 做审计，不把 raw evidence 复制到公开仓库或 `dist/`。
 
 ## 3. 发布仓库与 studio/integration 映射
@@ -158,7 +160,7 @@ skincare-discussion-pack-2026-11-24/  # 原始讨论包；只读、内部、不�
 | 生成入口 | `python3 src/pipeline/export_products_jsonl.py` |
 | 校验入口 | `python3 src/pipeline/export_products_jsonl.py --check`；`python3 src/verify.py` 也必须在 JSONL 存在时做一致性检查 |
 | 行格式 | 每行一个 JSON object，顺序与 `data/products.json` 数组一致；`ensure_ascii=False`；每行以 `\n` 结束；不写额外 metadata |
-| 一致性语义 | 行数 476；逐行可解析；第 N 行解析对象与 `products.json` 第 N 个对象相等；id 不缺失、不重复 |
+| 一致性语义 | 行数等于 `products.json` 的动态行数；逐行可解析；第 N 行解析对象与 `products.json` 第 N 个对象相等；id 不缺失、不重复 |
 | 过期/手改处理 | JSONL 存在但缺失、行数不符、对象不等或不可解析时，`--check` / verify FAIL；修复方式是重新生成，不手改 |
 
 选择「不提交」的理由：JSONL 是派生副本，提交会产生双写、合并噪声和 stale 风险；不提交更符合「`products.json` 唯一权威输入」与「`dist` 派生物不入库」的同一原则。公开仓库用户需要运行链接核验时，先运行生成命令即可，CI/装配验证也用同一命令覆盖该路径。
@@ -179,7 +181,7 @@ python3 src/build.py
 2. 固定读取 `ROOT/src/config.json`、`ROOT/src/web/app.js`、`ROOT/src/web/style.css`。
 3. 输出 `ROOT/dist/`：先删除旧输出，再整体重建 `index.html`、`assets/`、`data/`、`p/<id>/index.html`。
 4. `dist/data/products.json` 必须是 `data/products.json` 的字节拷贝；`meta.json` 只含可公开构建摘要。
-5. 继续校验 476 条与 id 唯一；失败时不产出坏站点。
+5. 继续校验数据为非空数组与 id 唯一；失败时不产出坏站点。
 6. 删除 `--refresh-data` 的「从讨论包拷贝」语义。讨论包不是公开仓库一部分，构建不应隐式改权威输入。未来若要从新上游快照导入，必须是显式 pipeline 步骤并产生可审阅 diff。
 
 ### 6.2 `src/verify.py`
@@ -192,7 +194,7 @@ python3 src/verify.py
 
 行为要求：
 
-1. 验证 `data/products.json` 可解析、为数组、476 条、id 唯一。
+1. 验证 `data/products.json` 可解析、为非空数组、id 唯一。
 2. 验证 `dist/index.html` 存在，详情页数量、missing/extra 与产品 id 集合一致。
 3. 抽查代表性条目的渲染文本、E/S/P/D 与购买链。
 4. 验证 `dist/data/products.json` 与权威 `data/products.json` 字节一致。

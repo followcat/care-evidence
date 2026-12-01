@@ -14,7 +14,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "data" / "products.json"
 TARGET = ROOT / "data" / "products.jsonl"
-EXPECTED_COUNT = 476
 
 
 def load_authoritative():
@@ -24,10 +23,8 @@ def load_authoritative():
         raise SystemExit(f"FAIL products_jsonl action=load_source error={exc}")
     if not isinstance(rows, list):
         raise SystemExit("FAIL products_jsonl action=load_source error=top_level_not_array")
-    if len(rows) != EXPECTED_COUNT:
-        raise SystemExit(
-            f"FAIL products_jsonl action=validate_source count={len(rows)} expected={EXPECTED_COUNT}"
-        )
+    if not rows:
+        raise SystemExit("FAIL products_jsonl action=validate_source error=empty_products")
     ids = [row.get("id") if isinstance(row, dict) else None for row in rows]
     missing = sum(1 for row_id in ids if not isinstance(row_id, str) or not row_id)
     duplicates = len(ids) - len(set(ids))

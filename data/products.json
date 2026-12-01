@@ -10519,7 +10519,7 @@
     "buy": {
       "buyLabel": "京东自营",
       "buyHref": "https://www.jd.com/brand/1316534bcf43f73f1b55.html",
-      "buyNote": "屏障品牌聚合可见达尔肤 B5 面霜 · 2026-11-02；本轮未核到天猫 · 2026-11-10 Asia/Shanghai",
+      "buyNote": "屏障品牌聚合可见达尔肤 B5 面霜 · 2026-11-02；本轮未核到天猫 · 2026-11-10 Asia/Shanghai；2026-12-01 购买链证据更新：保留原京东品牌聚合链，追加 DR.WU 达尔肤京东自营旗舰店 50ml 精确商品链作为额外京东渠道，证据见本站方法说明",
       "jdHref": "https://www.jd.com/brand/1316534bcf43f73f1b55.html",
       "jdLabel": "京东自营",
       "tmallHref": null,
@@ -10528,6 +10528,10 @@
         {
           "href": "https://www.jd.com/brand/1316534bcf43f73f1b55.html",
           "label": "京东自营"
+        },
+        {
+          "href": "https://union-click.jd.com/jdc?e=&p=JF8BAT8JK1olWAMBV1lcCksWBV8IGloUVQAHV1tZC0gnRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoWC2kNGF4RXgUdDRsBVUVTXDdWRCdBCF5SMQ4LBEh5AgEIKz5GAEEcXV4iaCMUQWdbeCRmAU9jVC5RBHsTBWwOH1oUXAUyVF9cCUoeC2YAGWsRW2gDOl5UDSVEVmkOGwgcXwEAB19fW0lCM28JKw17XQcDVV9dCUgeAV8JK1sTVQEDXFpdDUoVB2c4G1MRbdGr-ojRrp-uqbi6mWslbQUyZG5dOEgnXQEJHAtBWQYFUDABQU4SXWlOSzUdVQAEVFxeC3sVAm4KGWslbX5DUTUcYwtuBAZ_ezBrL3RiVC47aCBpYWdhQDl3WGgAKyJdDBhBAjN-HTBBCUVaMgJtCHsXAW8PK1ol",
+          "label": "京东自营旗舰（50ml单品页）"
         }
       ],
       "has_jd": true,
@@ -10601,23 +10605,27 @@
     "buy": {
       "buyLabel": "京东自营",
       "buyHref": "https://www.jd.com/brand/1316f980dd28bebf0a9f.html",
-      "buyNote": "依泉京东品牌聚合；店内搜 B5/舒缓修护 · 2026-11-02；本轮未核到天猫 · 2026-11-10 Asia/Shanghai",
+      "buyNote": "依泉京东品牌聚合；店内搜 B5/舒缓修护 · 2026-11-02；本轮未核到天猫 · 2026-11-10 Asia/Shanghai；2026-12-01 购买链证据更新：保留原京东品牌聚合链，追加天猫依泉官方旗舰渠道；现有参考价区间维持不变，跳转链接未核验实时落点与活动价，下单前请核对 40ml 规格与实时到手价，证据见本站方法说明",
       "jdHref": "https://www.jd.com/brand/1316f980dd28bebf0a9f.html",
       "jdLabel": "京东自营",
-      "tmallHref": null,
-      "tmallLabel": null,
+      "tmallHref": "https://s.click.taobao.com/t?e=m%3D2%26s%3DYJ9FPPOLWwBw4vFB6t2Z2ueEDrYVVa64yK8Cckff7TVRAdhuF14FMfo2GVbh9wG3t4hWD5k2kjObBjBh3LodcDtMDMUFdHxs9v39cUD26lHuh7mWVLR%2B8oVwhIsr1DlAgb9ZeSZXs4rQ5thPdhAOVKRdi3od2QUFR9CsTDAwmsuMHuv7RoNv0Q0jFsbsQ7KW9s8HBtCvXXbKahIvhmdMb70Z7CmkG0G2o%2B6rSKLY7iqOp5JSvsLcaU4g3VjMalll%2FufIeaShmLtX8odRoZDLJj%2BOtV81bjlOQ1sRQU5YQrDnKlL0gZh1JQymUPtvWsXDz7kIoLgQmZQhhQs2DjqgEA%3D%3D&union_lens=lensId:TAPI@1796095143@0b8040fa_147a_1a22f9ceca6_865a@01",
+      "tmallLabel": "天猫官方旗舰",
       "channels": [
         {
           "href": "https://www.jd.com/brand/1316f980dd28bebf0a9f.html",
           "label": "京东自营"
+        },
+        {
+          "href": "https://s.click.taobao.com/t?e=m%3D2%26s%3DYJ9FPPOLWwBw4vFB6t2Z2ueEDrYVVa64yK8Cckff7TVRAdhuF14FMfo2GVbh9wG3t4hWD5k2kjObBjBh3LodcDtMDMUFdHxs9v39cUD26lHuh7mWVLR%2B8oVwhIsr1DlAgb9ZeSZXs4rQ5thPdhAOVKRdi3od2QUFR9CsTDAwmsuMHuv7RoNv0Q0jFsbsQ7KW9s8HBtCvXXbKahIvhmdMb70Z7CmkG0G2o%2B6rSKLY7iqOp5JSvsLcaU4g3VjMalll%2FufIeaShmLtX8odRoZDLJj%2BOtV81bjlOQ1sRQU5YQrDnKlL0gZh1JQymUPtvWsXDz7kIoLgQmZQhhQs2DjqgEA%3D%3D&union_lens=lensId:TAPI@1796095143@0b8040fa_147a_1a22f9ceca6_865a@01",
+          "label": "天猫官方旗舰"
         }
       ],
       "has_jd": true,
-      "has_tmall": false,
-      "has_both_jd_tmall": false,
+      "has_tmall": true,
+      "has_both_jd_tmall": true,
       "has_buyHref": true,
       "missing_jd": false,
-      "missing_tmall": true
+      "missing_tmall": false
     },
     "source": {
       "in_r29_data": false,
@@ -14599,9 +14607,9 @@
     "buy": {
       "buyLabel": "官网",
       "buyHref": "https://www.kao.com/cn/products/curel/crl_facecream_00/",
-      "buyNote": "花王中国 40g 产品页 · 2026-11-02；本轮未核到京东／天猫 · 2026-11-10 Asia/Shanghai；2026-11-26 购买链证据更新：补链候选已加入天猫渠道，证据见本站方法说明",
-      "jdHref": null,
-      "jdLabel": null,
+      "buyNote": "花王中国 40g 产品页 · 2026-11-02；本轮未核到京东／天猫 · 2026-11-10 Asia/Shanghai；2026-11-26 购买链证据更新：补链候选已加入天猫渠道，证据见本站方法说明；2026-12-01 购买链证据更新：补入京东品类自营渠道（日韩美妆京东自营旗舰店，属平台品类自营而非品牌自有旗舰；下单前请核对 40g 规格与实时价），证据见本站方法说明",
+      "jdHref": "https://union-click.jd.com/jdc?e=&p=JF8BATUJK1olXwIFVlpfDkoSC18IGloUWgYLV1xZCkInRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoWBG8BGFkRXw8dDRsBVXtufmpNBQYdA2UYDFg6dBcWYiZ0Ri9TUQoyUFheDk8WAm4LK1sUXAcDXVZUAEknB2lmGjUVVANsA1sJCkseBD0PG1gSDwdWVm5dCXtFbbmHpI-C6lxSgdXg3sGi1NSszP6abQcyVFhVD0ofB28LE18dXDYCXFpt3-K51eOuz-K_irSAZG5tC3snM284GGtLMwcFBApZCEwRbTNBHl5KFlxJOlZVDkwQAGoOK1kUXAQAZG5tfS53UzJ1Zg8VPGVXKQgOQwtXehNdZg1sI3xAMDk9ZklwcAYBZD5BFHIGKRo0XRZDWF8IK1sXXQEyVW4",
+      "jdLabel": "京东品类自营（日韩美妆京东自营旗舰店）",
       "tmallHref": "https://s.click.taobao.com/t?e=m%3D2%26s%3DCwbgTZSrTQ1w4vFB6t2Z2ueEDrYVVa64yK8Cckff7TVRAdhuF14FMcPAY%2Be48BrQxq3IhSJN6GSbBjBh3LodcDtMDMUFdHxs9v39cUD26lHuh7mWVLR%2B8oVwhIsr1DlAgb9ZeSZXs4o08FnasXPj4SYm4Uk5%2BkemzRD18rVfQC6EuM7wkVK6rhyngvAIN50mIYt3O1sqkdpVe0W8EH%2F8Rt7vpnzKdQhTRdXnh6V3VCfYuTtKMnkj2vqtYQyGa0aN9B4Cl9Ji43Y%2B2t3tb8DziIdfn9d%2FEbW4Uj0jk8E%2FqjqXhq9%2ByrNI9j7a3e1vwPOIDJbuZDCrHt4%3D&union_lens=lensId:TAPI@1795634424@216606ac_1444_1a21426ea0c_59ce@01",
       "tmallLabel": "天猫旗舰",
       "channels": [
@@ -14612,13 +14620,17 @@
         {
           "href": "https://s.click.taobao.com/t?e=m%3D2%26s%3DCwbgTZSrTQ1w4vFB6t2Z2ueEDrYVVa64yK8Cckff7TVRAdhuF14FMcPAY%2Be48BrQxq3IhSJN6GSbBjBh3LodcDtMDMUFdHxs9v39cUD26lHuh7mWVLR%2B8oVwhIsr1DlAgb9ZeSZXs4o08FnasXPj4SYm4Uk5%2BkemzRD18rVfQC6EuM7wkVK6rhyngvAIN50mIYt3O1sqkdpVe0W8EH%2F8Rt7vpnzKdQhTRdXnh6V3VCfYuTtKMnkj2vqtYQyGa0aN9B4Cl9Ji43Y%2B2t3tb8DziIdfn9d%2FEbW4Uj0jk8E%2FqjqXhq9%2ByrNI9j7a3e1vwPOIDJbuZDCrHt4%3D&union_lens=lensId:TAPI@1795634424@216606ac_1444_1a21426ea0c_59ce@01",
           "label": "天猫旗舰"
+        },
+        {
+          "href": "https://union-click.jd.com/jdc?e=&p=JF8BATUJK1olXwIFVlpfDkoSC18IGloUWgYLV1xZCkInRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoWBG8BGFkRXw8dDRsBVXtufmpNBQYdA2UYDFg6dBcWYiZ0Ri9TUQoyUFheDk8WAm4LK1sUXAcDXVZUAEknB2lmGjUVVANsA1sJCkseBD0PG1gSDwdWVm5dCXtFbbmHpI-C6lxSgdXg3sGi1NSszP6abQcyVFhVD0ofB28LE18dXDYCXFpt3-K51eOuz-K_irSAZG5tC3snM284GGtLMwcFBApZCEwRbTNBHl5KFlxJOlZVDkwQAGoOK1kUXAQAZG5tfS53UzJ1Zg8VPGVXKQgOQwtXehNdZg1sI3xAMDk9ZklwcAYBZD5BFHIGKRo0XRZDWF8IK1sXXQEyVW4",
+          "label": "京东品类自营（日韩美妆京东自营旗舰店）"
         }
       ],
-      "has_jd": false,
+      "has_jd": true,
       "has_tmall": true,
-      "has_both_jd_tmall": false,
+      "has_both_jd_tmall": true,
       "has_buyHref": true,
-      "missing_jd": true,
+      "missing_jd": false,
       "missing_tmall": false
     },
     "source": {
@@ -16024,22 +16036,26 @@
     "buy": {
       "buyLabel": "薇诺娜官方/自营舒敏特护霜",
       "buyHref": "https://s.click.taobao.com/t?e=m%3D2%26s%3D7aLeaT8c%2Bupw4vFB6t2Z2ueEDrYVVa64yK8Cckff7TVRAdhuF14FMSL12NF1%2FV6Qt4hWD5k2kjObBjBh3LodcDtMDMUFdHxs9v39cUD26lHuh7mWVLR%2B8oVwhIsr1DlAgb9ZeSZXs4qtVipPYPJBsJTFMob%2F5k0SzRD18rVfQC6EuM7wkVK6rmlv%2BoaaNeD6%2BIkaoHGgaAjDP7aX6tgbZ5AMLgV9SrTq81Ii7%2BWbA0htRFFJw4VDIZzL2qL1cpw1tmjxKBP1%2FFeAenUVNk7WsxIjP5Uhv22Ufxq%2FL2oMDBYHxpUDBQa3SupWDv3jK62scSpj5qSCmbA%3D&union_lens=lensId:TAPI@1795635263@2121bc3b_1485_1a21433b691_6c50@01",
-      "buyNote": "参考价约 ¥268 · 2026-11-02；本轮未核到京东／天猫 · 2026-11-10 Asia/Shanghai；2026-11-26 购买链证据更新：失效主链已按本轮核验结果替换，证据 DLE-0126",
-      "jdHref": null,
-      "jdLabel": null,
+      "buyNote": "参考价约 ¥268 · 2026-11-02；本轮未核到京东／天猫 · 2026-11-10 Asia/Shanghai；2026-11-26 购买链证据更新：失效主链已按本轮核验结果替换，证据 DLE-0126；2026-12-01 购买链证据更新：补入京东超市自营小时购（区域即时零售，配送与库存受所在区域限制，非全国稳定现货；下单前请核对实时落点与库存），证据见本站方法说明",
+      "jdHref": "https://union-click.jd.com/jdc?e=&p=JF8BARgJK1olXDYCVV9dCEgVAW4AHF8lGVlaCgFtUQ5SQi0DBUVNGFJeSwUIFxlJX3EIGloVXQUAVl9VD08IWipURmsWIH9dNz8oXClAWxZafgFpP38AUxctBEcnB2kLHV8UXAcBZF5cCUoWCmcBE1klWQBsVTBdAU55VmgNHl0VCgYFVw4IWhhEAl8IGmteMwcyVW5dDkMQAmcMG1gSXAEHZF5VDHvAqsHel_3B5KzV5txtOHsUM184G2sWbVhsVVlbCEtEVGZmRxIQWFlEE18zAEMeBWcJHV0lXwcDVlxtOHtWdTF9ZgN-W2IBUBY8T0JzChJqfgthXlJgEDoYYSUVawsLXShoFVh6Cj8YXz1BQyY4G2sVXwYFZF9t",
+      "jdLabel": "京东超市自营小时购（区域即时零售）",
       "tmallHref": "https://s.click.taobao.com/t?e=m%3D2%26s%3D7aLeaT8c%2Bupw4vFB6t2Z2ueEDrYVVa64yK8Cckff7TVRAdhuF14FMSL12NF1%2FV6Qt4hWD5k2kjObBjBh3LodcDtMDMUFdHxs9v39cUD26lHuh7mWVLR%2B8oVwhIsr1DlAgb9ZeSZXs4qtVipPYPJBsJTFMob%2F5k0SzRD18rVfQC6EuM7wkVK6rmlv%2BoaaNeD6%2BIkaoHGgaAjDP7aX6tgbZ5AMLgV9SrTq81Ii7%2BWbA0htRFFJw4VDIZzL2qL1cpw1tmjxKBP1%2FFeAenUVNk7WsxIjP5Uhv22Ufxq%2FL2oMDBYHxpUDBQa3SupWDv3jK62scSpj5qSCmbA%3D&union_lens=lensId:TAPI@1795635263@2121bc3b_1485_1a21433b691_6c50@01",
       "tmallLabel": "薇诺娜官方/自营舒敏特护霜",
       "channels": [
         {
           "href": "https://s.click.taobao.com/t?e=m%3D2%26s%3D7aLeaT8c%2Bupw4vFB6t2Z2ueEDrYVVa64yK8Cckff7TVRAdhuF14FMSL12NF1%2FV6Qt4hWD5k2kjObBjBh3LodcDtMDMUFdHxs9v39cUD26lHuh7mWVLR%2B8oVwhIsr1DlAgb9ZeSZXs4qtVipPYPJBsJTFMob%2F5k0SzRD18rVfQC6EuM7wkVK6rmlv%2BoaaNeD6%2BIkaoHGgaAjDP7aX6tgbZ5AMLgV9SrTq81Ii7%2BWbA0htRFFJw4VDIZzL2qL1cpw1tmjxKBP1%2FFeAenUVNk7WsxIjP5Uhv22Ufxq%2FL2oMDBYHxpUDBQa3SupWDv3jK62scSpj5qSCmbA%3D&union_lens=lensId:TAPI@1795635263@2121bc3b_1485_1a21433b691_6c50@01",
           "label": "薇诺娜官方/自营舒敏特护霜"
+        },
+        {
+          "href": "https://union-click.jd.com/jdc?e=&p=JF8BARgJK1olXDYCVV9dCEgVAW4AHF8lGVlaCgFtUQ5SQi0DBUVNGFJeSwUIFxlJX3EIGloVXQUAVl9VD08IWipURmsWIH9dNz8oXClAWxZafgFpP38AUxctBEcnB2kLHV8UXAcBZF5cCUoWCmcBE1klWQBsVTBdAU55VmgNHl0VCgYFVw4IWhhEAl8IGmteMwcyVW5dDkMQAmcMG1gSXAEHZF5VDHvAqsHel_3B5KzV5txtOHsUM184G2sWbVhsVVlbCEtEVGZmRxIQWFlEE18zAEMeBWcJHV0lXwcDVlxtOHtWdTF9ZgN-W2IBUBY8T0JzChJqfgthXlJgEDoYYSUVawsLXShoFVh6Cj8YXz1BQyY4G2sVXwYFZF9t",
+          "label": "京东超市自营小时购（区域即时零售）"
         }
       ],
-      "has_jd": false,
+      "has_jd": true,
       "has_tmall": true,
-      "has_both_jd_tmall": false,
+      "has_both_jd_tmall": true,
       "has_buyHref": true,
-      "missing_jd": true,
+      "missing_jd": false,
       "missing_tmall": false
     },
     "source": {
@@ -39569,6 +39585,334 @@
       "in_r39_buy_map": false,
       "in_r41_buy_map": false,
       "r44_new": true,
+      "r44_upgrade": false
+    }
+  },
+  {
+    "id": "cr-clinique-moisture-surge",
+    "product": "倩碧 Clinique 水磁场 100H 凝霜 50ml（认准水嫩保湿舒润凝霜，非喷雾／面膜／眼霜）",
+    "cat": "cream",
+    "cat_label": "面霜",
+    "board": "daily",
+    "board_label": "日常洁肤护肤",
+    "role": "无油凝霜质地基础水合保湿",
+    "drawback": "缺独立本品对照临床研究；偏清爽凝霜定位，极干冷环境单涂封闭度可能不足；同系列喷雾、面膜、眼霜及其他容量易混淆",
+    "band": "b300",
+    "band_label": "≈¥300",
+    "price": "50ml 京东自营旗舰店参考快照约 ¥318（以页面实时价为准）",
+    "actives": "无油凝霜保湿基质（具体成分与浓度以国行中文标签与备案信息为准）",
+    "endpoint": "基础表皮水合与干燥舒缓外观（仅见品牌/电商页面宣称线索；本轮未核到独立本品临床试验）",
+    "cites": "Clinique 品牌公开信息及国行备案线索（国妆网备进字（沪）2023003508）；本轮未见独立本品对照研究，不把成分机制或商品宣称写成本品临床",
+    "official": "进口非特殊化妆品备案（国妆网备进字（沪）2023003508；备案名「倩碧水嫩保湿舒润凝霜」，50ml）",
+    "channel": "Clinique 倩碧京东自营旗舰店（京东平台自营品牌旗舰）",
+    "caution": "认准 50ml 单瓶装与「倩碧水嫩保湿舒润凝霜」，避免混入同系列喷雾、面膜、眼霜或其他规格；商品标题常见干皮保湿字样，实际为无油凝霜质地，不作控油或痘肌治疗承诺",
+    "suit": "偏油／混合肌寻找清爽无油凝霜作日常水合保湿；中性或偏干肤质若偏好凝霜肤感，干燥季节常需按需叠加封闭保湿",
+    "legacy": {
+      "framework": "v4.2",
+      "score": 4,
+      "parts": "E1·U2·V1·R−0·D−0·顶5·品牌",
+      "grade": "仅见国行备案与品牌/电商保湿宣称线索；缺独立本品人体对照临床试验，E1",
+      "E": 1,
+      "U": 2,
+      "V": 1,
+      "R": 0,
+      "D_penalty": 0,
+      "cap": 5,
+      "scoring_version_tag": null,
+      "evidence_path_note": "品牌",
+      "verdict": "weak",
+      "verdict_label": "证据有限(旧门)",
+      "recommend_gate": "S≥9 且 E≥6（旧门）；此标签只表达证据确定性，不等于 v5 实用选购结论",
+      "rescored_by": [],
+      "r27_note": null,
+      "r30_note": null,
+      "baseline_score": 4,
+      "baseline_parts": "E1·U2·V1·R−0·D−0·顶5·品牌",
+      "baseline_grade": "仅见国行备案与品牌/电商保湿宣称线索；缺独立本品人体对照临床试验，E1",
+      "baseline_E": 1,
+      "score_changed_by_rescore": false
+    },
+    "v5": {
+      "p_evaluated": false,
+      "p_status": "未完成实用评估",
+      "p_band": null,
+      "p_conf": null,
+      "d_case": false,
+      "d_tier": null,
+      "d_tier_canvas": null
+    },
+    "buy": {
+      "buyLabel": "京东自营旗舰",
+      "buyHref": "https://union-click.jd.com/jdc?e=&p=JF8BAT8JK1olXwcKXVhVC0MUAV8IGloUXQIFU1pfDU0nRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoWA2sPHF8XWAAdDRsBVUVTXDdWRCdBCF5SMQ4LBEh5AgEIKw59OwRWPwYoa05DYW96ZQ9gJ3x7ChhRBHsTBWwOH1oUXAUyVF9cCUoeC2YAGWsRW2gDOl5UDSUVVG0AGl1CVAVWUwpaW0xEM28JKw17XQcDVVxbD04VA18JK1sTVQEDXFpcAEseB2c4G1MRbdGr-ojRrp-uqbi6mWslbQUyZG5dOEgnXQEJHF0WClJSVDABQU4SXGhRHzUdVQ8AUFddDnsVAm4KGWslbWBfUSYpcBdQACxYTCNOLmBRMAQvXzNMZm57TyZSWGgANDgIUABsUAoJUyMUNFB3MF5tCHsXAW8PK1ol",
+      "buyNote": "2026-12-01 购买链证据更新：Clinique 倩碧京东自营旗舰店 50ml 单瓶装（备案名「倩碧水嫩保湿舒润凝霜」）；跳转链接未核验最终落点、实时库存与实时价，下单前请核对 50ml 规格并避开喷雾／面膜／眼霜及跨境近亲，证据见本站方法说明",
+      "jdHref": "https://union-click.jd.com/jdc?e=&p=JF8BAT8JK1olXwcKXVhVC0MUAV8IGloUXQIFU1pfDU0nRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoWA2sPHF8XWAAdDRsBVUVTXDdWRCdBCF5SMQ4LBEh5AgEIKw59OwRWPwYoa05DYW96ZQ9gJ3x7ChhRBHsTBWwOH1oUXAUyVF9cCUoeC2YAGWsRW2gDOl5UDSUVVG0AGl1CVAVWUwpaW0xEM28JKw17XQcDVVxbD04VA18JK1sTVQEDXFpcAEseB2c4G1MRbdGr-ojRrp-uqbi6mWslbQUyZG5dOEgnXQEJHF0WClJSVDABQU4SXGhRHzUdVQ8AUFddDnsVAm4KGWslbWBfUSYpcBdQACxYTCNOLmBRMAQvXzNMZm57TyZSWGgANDgIUABsUAoJUyMUNFB3MF5tCHsXAW8PK1ol",
+      "jdLabel": "京东自营旗舰",
+      "tmallHref": null,
+      "tmallLabel": null,
+      "channels": [
+        {
+          "href": "https://union-click.jd.com/jdc?e=&p=JF8BAT8JK1olXwcKXVhVC0MUAV8IGloUXQIFU1pfDU0nRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoWA2sPHF8XWAAdDRsBVUVTXDdWRCdBCF5SMQ4LBEh5AgEIKw59OwRWPwYoa05DYW96ZQ9gJ3x7ChhRBHsTBWwOH1oUXAUyVF9cCUoeC2YAGWsRW2gDOl5UDSUVVG0AGl1CVAVWUwpaW0xEM28JKw17XQcDVVxbD04VA18JK1sTVQEDXFpcAEseB2c4G1MRbdGr-ojRrp-uqbi6mWslbQUyZG5dOEgnXQEJHF0WClJSVDABQU4SXGhRHzUdVQ8AUFddDnsVAm4KGWslbWBfUSYpcBdQACxYTCNOLmBRMAQvXzNMZm57TyZSWGgANDgIUABsUAoJUyMUNFB3MF5tCHsXAW8PK1ol",
+          "label": "京东自营旗舰"
+        }
+      ],
+      "has_jd": true,
+      "has_tmall": false,
+      "has_both_jd_tmall": false,
+      "has_buyHref": true,
+      "missing_jd": false,
+      "missing_tmall": true
+    },
+    "source": {
+      "in_r29_data": false,
+      "in_r39_buy_map": false,
+      "in_r41_buy_map": false,
+      "r44_new": false,
+      "r44_upgrade": false
+    }
+  },
+  {
+    "id": "cr-pibao-soothing",
+    "product": "皮宝 舒缓修护霜 50g（认准单瓶 50g 装，非 50g+5g*6 多件装或 PDRN 款）",
+    "cat": "cream",
+    "cat_label": "面霜",
+    "board": "daily",
+    "board_label": "日常洁肤护肤",
+    "role": "敏感肌基础舒缓保湿",
+    "drawback": "缺独立本品对照临床试验；普通妆字号产品不替代药品或医疗处置；同品牌「舒缓屏障修护霜（PDRN）」及 50g+5g*6 多件装易混淆",
+    "band": "b300",
+    "band_label": "≈¥300",
+    "price": "50g 单瓶京东自营／官方旗舰店参考快照约 ¥180–189（50g+5g*6 多件装约 ¥333，以实时页为准）",
+    "actives": "舒缓保湿配方基质（具体全成分与浓度以国行中文标签及备案信息为准）",
+    "endpoint": "换季泛红／干燥舒缓外观与基础保湿（电商与标签宣称线索；未见独立本品临床试验）",
+    "cites": "国行备案信息（沪G妆网备字2021517158）及京东自营／官方旗舰页面线索；本轮未核到独立本品对照临床试验",
+    "official": "国产非特殊化妆品备案（沪G妆网备字2021517158；备案名「皮宝舒缓修护霜」，中国大陆，50g）",
+    "channel": "皮宝京东自营旗舰店（同款 50g 另见皮宝官方旗舰店）",
+    "caution": "购买时务必区分单瓶 50g 装与「50g+5g*6」多件装（约 ¥333），并避开不同备案号的「皮宝舒缓屏障修护霜（PDRN）」等近亲；急性渗出或明显破皮应就医",
+    "suit": "换季干燥泛红、寻找基础舒缓面霜作日常保湿维稳的人群（敏感肌定位≠零致敏）",
+    "legacy": {
+      "framework": "v4.2",
+      "score": 4,
+      "parts": "E1·U2·V1·R−0·D−0·顶5·品牌",
+      "grade": "仅见国行备案与京东自营／官方旗舰基础舒缓宣称；缺独立本品临床对照试验，E1",
+      "E": 1,
+      "U": 2,
+      "V": 1,
+      "R": 0,
+      "D_penalty": 0,
+      "cap": 5,
+      "scoring_version_tag": null,
+      "evidence_path_note": "品牌",
+      "verdict": "weak",
+      "verdict_label": "证据有限(旧门)",
+      "recommend_gate": "S≥9 且 E≥6（旧门）；此标签只表达证据确定性，不等于 v5 实用选购结论",
+      "rescored_by": [],
+      "r27_note": null,
+      "r30_note": null,
+      "baseline_score": 4,
+      "baseline_parts": "E1·U2·V1·R−0·D−0·顶5·品牌",
+      "baseline_grade": "仅见国行备案与京东自营／官方旗舰基础舒缓宣称；缺独立本品临床对照试验，E1",
+      "baseline_E": 1,
+      "score_changed_by_rescore": false
+    },
+    "v5": {
+      "p_evaluated": false,
+      "p_status": "未完成实用评估",
+      "p_band": null,
+      "p_conf": null,
+      "d_case": false,
+      "d_tier": null,
+      "d_tier_canvas": null
+    },
+    "buy": {
+      "buyLabel": "京东自营旗舰",
+      "buyHref": "https://union-click.jd.com/jdc?e=&p=JF8BASsJK1olXw4DU1xZC0MQA18IGloVVQ8EUF5dAUsnRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoXC2YOH1sVVAYdDRsBVXtKXCt9GxJPIWZXAAwObEl2YSh0SydlUQoyUFheDk8WAm4LK1sUXAcDXVZUAEknB2lmGjUVVANsUg4NX0MQBG9dEw8VXlELAG5dCXtBbW8JGloQXgUGUVZtCXsXBWcPGlMRXA8KVV1dOEsfB1_fsvXD0aDW7fSKusknM18LK2slXTYBZAAzCRgeV2YJGAl7AU8HUQFYWEh5C2cBEl8XWgIyVl9cCkknM18NZztpG11SPBkFXSNMCgdOZyNHXW5ZJFY8DhVcWQ9mGR9NJXleLjomSShMXwtgZzxebQYyVFxdD3sWMw",
+      "buyNote": "2026-12-01 购买链证据更新：皮宝京东自营旗舰店单瓶 50g 装（参考快照约 ¥180，已区分 50g+5g*6 多件装）；跳转链接未核验最终落点、实时库存与实时价，下单前请核对单瓶 50g 规格与备案号沪G妆网备字2021517158，证据见本站方法说明",
+      "jdHref": "https://union-click.jd.com/jdc?e=&p=JF8BASsJK1olXw4DU1xZC0MQA18IGloVVQ8EUF5dAUsnRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoXC2YOH1sVVAYdDRsBVXtKXCt9GxJPIWZXAAwObEl2YSh0SydlUQoyUFheDk8WAm4LK1sUXAcDXVZUAEknB2lmGjUVVANsUg4NX0MQBG9dEw8VXlELAG5dCXtBbW8JGloQXgUGUVZtCXsXBWcPGlMRXA8KVV1dOEsfB1_fsvXD0aDW7fSKusknM18LK2slXTYBZAAzCRgeV2YJGAl7AU8HUQFYWEh5C2cBEl8XWgIyVl9cCkknM18NZztpG11SPBkFXSNMCgdOZyNHXW5ZJFY8DhVcWQ9mGR9NJXleLjomSShMXwtgZzxebQYyVFxdD3sWMw",
+      "jdLabel": "京东自营旗舰",
+      "tmallHref": null,
+      "tmallLabel": null,
+      "channels": [
+        {
+          "href": "https://union-click.jd.com/jdc?e=&p=JF8BASsJK1olXw4DU1xZC0MQA18IGloVVQ8EUF5dAUsnRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoXC2YOH1sVVAYdDRsBVXtKXCt9GxJPIWZXAAwObEl2YSh0SydlUQoyUFheDk8WAm4LK1sUXAcDXVZUAEknB2lmGjUVVANsUg4NX0MQBG9dEw8VXlELAG5dCXtBbW8JGloQXgUGUVZtCXsXBWcPGlMRXA8KVV1dOEsfB1_fsvXD0aDW7fSKusknM18LK2slXTYBZAAzCRgeV2YJGAl7AU8HUQFYWEh5C2cBEl8XWgIyVl9cCkknM18NZztpG11SPBkFXSNMCgdOZyNHXW5ZJFY8DhVcWQ9mGR9NJXleLjomSShMXwtgZzxebQYyVFxdD3sWMw",
+          "label": "京东自营旗舰"
+        }
+      ],
+      "has_jd": true,
+      "has_tmall": false,
+      "has_both_jd_tmall": false,
+      "has_buyHref": true,
+      "missing_jd": false,
+      "missing_tmall": true
+    },
+    "source": {
+      "in_r29_data": false,
+      "in_r39_buy_map": false,
+      "in_r41_buy_map": false,
+      "r44_new": false,
+      "r44_upgrade": false
+    }
+  },
+  {
+    "id": "cr-loreal-revitalift",
+    "product": "欧莱雅复颜玻尿酸水光充盈导入面霜 / 零点霜（50ml，认准苏G妆网备字2019004878）",
+    "cat": "cream",
+    "cat_label": "面霜",
+    "board": "daily",
+    "board_label": "日常洁肤护肤",
+    "role": "平价抗老外观与玻尿酸基础保湿",
+    "drawback": "缺独立本品抗老对照临床；核验购买链位于付费会员门槛店而非无门槛开放旗舰；复颜系列「20霜」／日霜／晚霜／眼霜／乳液近亲易混淆",
+    "band": "b300",
+    "band_label": "≈¥300",
+    "price": "50ml 1号会员店（会员门槛）参考快照约 ¥113（以会员资格及页面实时价为准）",
+    "actives": "透明质酸（玻尿酸）类保湿组分与基础润肤基质（具体全成分与浓度以国行包装为准）",
+    "endpoint": "基础保湿与平滑细纹外观（品牌与电商页面宣称线索；未见独立本品临床试验）",
+    "cites": "国行备案信息（苏G妆网备字2019004878，备案名「欧莱雅复颜玻尿酸水光充盈导入乳霜」）及自营渠道线索；不把成分机制写成本品临床",
+    "official": "国产非特殊化妆品备案（苏G妆网备字2019004878；备案名「欧莱雅复颜玻尿酸水光充盈导入乳霜」，50ml）",
+    "channel": "1号会员店（会员门槛，京东体系自营）",
+    "caution": "须认准「欧莱雅复颜玻尿酸水光充盈导入面霜 / 零点霜」（备案号苏G妆网备字2019004878），切勿与「20霜」（苏G妆网备字2022002618）或复颜日霜／晚霜／眼霜／乳液混同；购买链来自 1号会员店（会员门槛），下单需具备会员资格",
+    "suit": "预算百元出头、已具备 1号会员店会员资格并寻找基础玻尿酸面霜的人群",
+    "legacy": {
+      "framework": "v4.2",
+      "score": 4,
+      "parts": "E1·U2·V1·R−0·D−0·顶5·品牌",
+      "grade": "仅见国行备案与品牌/电商保湿抗老外观宣称；缺独立本品临床试验，E1",
+      "E": 1,
+      "U": 2,
+      "V": 1,
+      "R": 0,
+      "D_penalty": 0,
+      "cap": 5,
+      "scoring_version_tag": null,
+      "evidence_path_note": "品牌",
+      "verdict": "weak",
+      "verdict_label": "证据有限(旧门)",
+      "recommend_gate": "S≥9 且 E≥6（旧门）；此标签只表达证据确定性，不等于 v5 实用选购结论",
+      "rescored_by": [],
+      "r27_note": null,
+      "r30_note": null,
+      "baseline_score": 4,
+      "baseline_parts": "E1·U2·V1·R−0·D−0·顶5·品牌",
+      "baseline_grade": "仅见国行备案与品牌/电商保湿抗老外观宣称；缺独立本品临床试验，E1",
+      "baseline_E": 1,
+      "score_changed_by_rescore": false
+    },
+    "v5": {
+      "p_evaluated": false,
+      "p_status": "未完成实用评估",
+      "p_band": null,
+      "p_conf": null,
+      "d_case": false,
+      "d_tier": null,
+      "d_tier_canvas": null
+    },
+    "buy": {
+      "buyLabel": "1号会员店（会员门槛）",
+      "buyHref": "https://union-click.jd.com/jdc?e=&p=JF8BAT8JK1olXgABV19VDUMRAV8IGloVVAEGVFxaDE8nRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoXCmgMG1kSWQIdDRsBVUVTXDdWRCdBCF5SMQ4LBEh5AgEIKwZLPUB9Bw1DaCBDQm1vXg5sHhh0MghRBHsTBWwOH1oUXAUyVF9cCUoeC2YAGWsRW2gDOl5UDSVDU2pfSAxHXgMGAAtVWk5HM28JKw17XQcDVVxYCkgQAV8JK1sTVQEDXFpdCE4UAG04G1MRbdGr-ojRrp-uqbi6mWslbQUyZG5dOEgnXQEJSFMQXgUEVjABQU4SXDBIGjUdVQ4DU1tZCHsVAm4KGWslbXJ2PT8gaTxNRRZRYTpSKF1jER0bcipQejMKWz9uNGgAPDpeTjhqSzFwRTpQP2dnUBdtCHsXAW8PK1ol",
+      "buyNote": "2026-12-01 购买链证据更新：1号会员店（会员门槛，属京东体系内付费会员自营渠道例外）；品名为「欧莱雅复颜玻尿酸水光充盈导入面霜 / 零点霜」50ml，勿与 20霜等复颜近亲混同；跳转链接未核验最终落点、实时库存与实时价，证据见本站方法说明",
+      "jdHref": "https://union-click.jd.com/jdc?e=&p=JF8BAT8JK1olXgABV19VDUMRAV8IGloVVAEGVFxaDE8nRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoXCmgMG1kSWQIdDRsBVUVTXDdWRCdBCF5SMQ4LBEh5AgEIKwZLPUB9Bw1DaCBDQm1vXg5sHhh0MghRBHsTBWwOH1oUXAUyVF9cCUoeC2YAGWsRW2gDOl5UDSVDU2pfSAxHXgMGAAtVWk5HM28JKw17XQcDVVxYCkgQAV8JK1sTVQEDXFpdCE4UAG04G1MRbdGr-ojRrp-uqbi6mWslbQUyZG5dOEgnXQEJSFMQXgUEVjABQU4SXDBIGjUdVQ4DU1tZCHsVAm4KGWslbXJ2PT8gaTxNRRZRYTpSKF1jER0bcipQejMKWz9uNGgAPDpeTjhqSzFwRTpQP2dnUBdtCHsXAW8PK1ol",
+      "jdLabel": "1号会员店（会员门槛）",
+      "tmallHref": null,
+      "tmallLabel": null,
+      "channels": [
+        {
+          "href": "https://union-click.jd.com/jdc?e=&p=JF8BAT8JK1olXgABV19VDUMRAV8IGloVVAEGVFxaDE8nRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoXCmgMG1kSWQIdDRsBVUVTXDdWRCdBCF5SMQ4LBEh5AgEIKwZLPUB9Bw1DaCBDQm1vXg5sHhh0MghRBHsTBWwOH1oUXAUyVF9cCUoeC2YAGWsRW2gDOl5UDSVDU2pfSAxHXgMGAAtVWk5HM28JKw17XQcDVVxYCkgQAV8JK1sTVQEDXFpdCE4UAG04G1MRbdGr-ojRrp-uqbi6mWslbQUyZG5dOEgnXQEJSFMQXgUEVjABQU4SXDBIGjUdVQ4DU1tZCHsVAm4KGWslbXJ2PT8gaTxNRRZRYTpSKF1jER0bcipQejMKWz9uNGgAPDpeTjhqSzFwRTpQP2dnUBdtCHsXAW8PK1ol",
+          "label": "1号会员店（会员门槛）"
+        }
+      ],
+      "has_jd": true,
+      "has_tmall": false,
+      "has_both_jd_tmall": false,
+      "has_buyHref": true,
+      "missing_jd": false,
+      "missing_tmall": true
+    },
+    "source": {
+      "in_r29_data": false,
+      "in_r39_buy_map": false,
+      "in_r41_buy_map": false,
+      "r44_new": false,
+      "r44_upgrade": false
+    }
+  },
+  {
+    "id": "cr-skii-skinpower",
+    "product": "SK-II 肌底赋能焕颜精华霜 50g（大红瓶普通版，区分轻盈型与神仙水）",
+    "cat": "cream",
+    "cat_label": "面霜",
+    "board": "daily",
+    "board_label": "日常洁肤护肤",
+    "role": "高端普通面霜日常保湿与紧致肤感外观",
+    "drawback": "高价位溢价明显；属非特殊化妆品，缺独立人体对照临床试验；品牌官网仅见委托消费者自评与内部观测脚注，不可当作本品临床功效证据；轻盈型与神仙水易混淆",
+    "band": "b1000",
+    "band_label": "≈¥1000",
+    "price": "50g 美妆优选京东自营专区参考快照 ¥699（以页面实时价为准）",
+    "actives": "半乳糖酵母样菌发酵产物滤液（PITERA™）、芍药提取物等（品牌公开组分线索；具体全成分与占比以国行中文标签为准）",
+    "endpoint": "日常保湿与饱满紧致肤感外观（仅见品牌宣称与消费者自评线索；无独立本品对照研究）",
+    "cites": "国行备案线索（国妆网备进字（沪）2025000234）及 SK-II 中国官网公开产品页；官网仅见宝洁委托消费者自评与内部评估脚注，不可当作独立本品临床研究证据",
+    "official": "进口非特殊化妆品备案（国妆网备进字（沪）2025000234；备案名「SK-II 肌底赋能焕颜精华霜」普通版 50g；轻盈型另案为国妆网备进字（沪）2025000236）",
+    "channel": "美妆优选京东自营专区（京东平台自营，非 SK-II 单品牌旗舰）",
+    "caution": "仅指普通版 50g（国妆网备进字（沪）2025000234），须区分轻盈型（国妆网备进字（沪）2025000236）及同品牌护肤精华露「神仙水」（洁面水乳品类，非面霜）；本品为非特殊化妆品，不具备特证功效；当前购买链来自京东平台自营专区，非 SK-II 单品牌自有旗舰",
+    "suit": "预算充足、明确选择普通版大红瓶质地且接受非特证普通保湿定位的人群",
+    "legacy": {
+      "framework": "v4.2",
+      "score": 3,
+      "parts": "E1·U2·V0·R−0·D−0·顶5·品牌",
+      "grade": "品牌宣称与委托消费者自评为主（官网页面另涉轻盈型文案）；无独立人体对照试验，属非特殊化妆品，E1",
+      "E": 1,
+      "U": 2,
+      "V": 0,
+      "R": 0,
+      "D_penalty": 0,
+      "cap": 5,
+      "scoring_version_tag": null,
+      "evidence_path_note": "品牌",
+      "verdict": "weak",
+      "verdict_label": "证据有限(旧门)",
+      "recommend_gate": "S≥9 且 E≥6（旧门）；此标签只表达证据确定性，不等于 v5 实用选购结论",
+      "rescored_by": [],
+      "r27_note": null,
+      "r30_note": null,
+      "baseline_score": 3,
+      "baseline_parts": "E1·U2·V0·R−0·D−0·顶5·品牌",
+      "baseline_grade": "品牌宣称与委托消费者自评为主（官网页面另涉轻盈型文案）；无独立人体对照试验，属非特殊化妆品，E1",
+      "baseline_E": 1,
+      "score_changed_by_rescore": false
+    },
+    "v5": {
+      "p_evaluated": false,
+      "p_status": "未完成实用评估",
+      "p_band": null,
+      "p_conf": null,
+      "d_case": false,
+      "d_tier": null,
+      "d_tier_canvas": null
+    },
+    "buy": {
+      "buyLabel": "美妆优选京东自营专区（京东平台自营）",
+      "buyHref": "https://union-click.jd.com/jdc?e=&p=JF8BARYJK1olXDYCVV9eCkIXAm8NHVwlGVlaCgFtUQ5SQi0DBUVNGFJeSwUIFxlJX3EIGloWXw8CVV5YDkwIWipURmtPL1l_JjtdbSttQwpNQkUUDmR4PzULBEcnB2kLHV8UXAcBZF5cCUoWCmcBE1klWQBsVTBdAU55VjtaGVoXDlFWV19cWhwWAV8IGmteMwcyVW5dDkMQA24IHF8QXA4BZF5VDHvAqsHel_3B5KzV5txtOHsUM184G2sWbVhsVVlbCx4UVzhmRxIQVF1HHVkzCEoWBm8IH14QbQQDVVxfOHsnZDdxfDljWnBJVQw_fgtVUT1oGlJ3K2FYH144UjlIbW1haRMXDgJGMVYBfgpldCpLQ2sVbTYDZA",
+      "buyNote": "2026-12-01 购买链证据更新：美妆优选京东自营专区（京东平台自营，非 SK-II 单品牌旗舰）普通版 50g*1（备案号国妆网备进字（沪）2025000234，注意区分轻盈型 2025000236 及神仙水）；跳转链接未核验最终落点、实时库存与实时价，证据见本站方法说明",
+      "jdHref": "https://union-click.jd.com/jdc?e=&p=JF8BARYJK1olXDYCVV9eCkIXAm8NHVwlGVlaCgFtUQ5SQi0DBUVNGFJeSwUIFxlJX3EIGloWXw8CVV5YDkwIWipURmtPL1l_JjtdbSttQwpNQkUUDmR4PzULBEcnB2kLHV8UXAcBZF5cCUoWCmcBE1klWQBsVTBdAU55VjtaGVoXDlFWV19cWhwWAV8IGmteMwcyVW5dDkMQA24IHF8QXA4BZF5VDHvAqsHel_3B5KzV5txtOHsUM184G2sWbVhsVVlbCx4UVzhmRxIQVF1HHVkzCEoWBm8IH14QbQQDVVxfOHsnZDdxfDljWnBJVQw_fgtVUT1oGlJ3K2FYH144UjlIbW1haRMXDgJGMVYBfgpldCpLQ2sVbTYDZA",
+      "jdLabel": "美妆优选京东自营专区（京东平台自营）",
+      "tmallHref": null,
+      "tmallLabel": null,
+      "channels": [
+        {
+          "href": "https://union-click.jd.com/jdc?e=&p=JF8BARYJK1olXDYCVV9eCkIXAm8NHVwlGVlaCgFtUQ5SQi0DBUVNGFJeSwUIFxlJX3EIGloWXw8CVV5YDkwIWipURmtPL1l_JjtdbSttQwpNQkUUDmR4PzULBEcnB2kLHV8UXAcBZF5cCUoWCmcBE1klWQBsVTBdAU55VjtaGVoXDlFWV19cWhwWAV8IGmteMwcyVW5dDkMQA24IHF8QXA4BZF5VDHvAqsHel_3B5KzV5txtOHsUM184G2sWbVhsVVlbCx4UVzhmRxIQVF1HHVkzCEoWBm8IH14QbQQDVVxfOHsnZDdxfDljWnBJVQw_fgtVUT1oGlJ3K2FYH144UjlIbW1haRMXDgJGMVYBfgpldCpLQ2sVbTYDZA",
+          "label": "美妆优选京东自营专区（京东平台自营）"
+        }
+      ],
+      "has_jd": true,
+      "has_tmall": false,
+      "has_both_jd_tmall": false,
+      "has_buyHref": true,
+      "missing_jd": false,
+      "missing_tmall": true
+    },
+    "source": {
+      "in_r29_data": false,
+      "in_r39_buy_map": false,
+      "in_r41_buy_map": false,
+      "r44_new": false,
       "r44_upgrade": false
     }
   }

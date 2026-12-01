@@ -1,0 +1,61 @@
+:root {
+  /* Surfaces and text */
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --surface-muted: #f2f0ea;
+  --ink: #1d242b;
+  --ink-soft: #54606d;
+  --ink-muted: #6c7580;
+  --line: #e2ddd4;
+  --line-strong: #cfc8bc;
+
+  /* Brand accent (calm apothecary sage-teal) */
+  --brand: #1f6353;
+  --brand-strong: #174c3f;
+  --brand-soft: #e7f3ef;
+  --brand-line: #b7dcd0;
+
+  /* Warning / medical-isolation tokens */
+  --warn-bg: #fff4e8;
+  --warn-line: #ecc191;
+  --warn-ink: #874009;
+
+  /* Reliability tier tokens */
+  --rel-high-bg: #e5f4ec;
+  --rel-high-ink: #1b5e46;
+  --rel-high-line: #bfe0cf;
+  --rel-mid-bg: #ecf2fa;
+  --rel-mid-ink: #244e80;
+  --rel-mid-line: #c7d9ef;
+  --rel-basic-bg: #f1f0eb;
+  --rel-basic-ink: #4e5661;
+  --rel-basic-line: #dddad2;
+
+  /* Practical and price tags */
+  --band-bg: #faf5eb;
+  --band-ink: #725016;
+  --band-line: #eadbc0;
+  --practical-bg: #f3effa;
+  --practical-ink: #644292;
+  --practical-line: #dfd3f2;
+
+  /* Radii, spacing, shadows */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(29, 36, 43, 0.04);
+  --shadow-md: 0 6px 20px rgba(29, 36, 43, 0.08);
+  --shadow-drawer: 0 18px 48px rgba(17, 24, 30, 0.22);
+
+  /* Typography and layout widths */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --container-max: 74rem;
+
+  /* Z-index layers */
+  --z-topbar: 20;
+  --z-compare-bar: 30;
+  --z-toast: 35;
+  --z-drawer: 50;
+}

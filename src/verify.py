@@ -1,42 +1,61 @@
 #!/usr/bin/env python3
+"""静态站全链路一致性、轻量化索引、详情页分层与反黑话合规校验。"""
+
+from __future__ import annotations
+
 import hashlib
 import html
 import json
 import re
 import sys
-from collections import Counter
 from pathlib import Path
+
+from guide_builder.schema import SchemaError, load_config, load_products
+from guide_builder.viewmodel import (
+    build_catalog_item,
+    extract_buy_channels,
+    find_forbidden_terms,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data" / "products.json"
 JSONL_PATH = ROOT / "data" / "products.jsonl"
+CONFIG_PATH = ROOT / "src" / "config.json"
+WEB_DIR = ROOT / "src" / "web"
 DIST = ROOT / "dist"
-EXPECTED_COUNT = 476
+
+REQUIRED_WEB_ASSETS = (
+    "app.js",
+    "compare.js",
+    "components.css",
+    "filters.js",
+    "render.js",
+    "state.js",
+    "style.css",
+    "tokens.css",
+    "url_sync.js",
+)
+
+SAMPLE_IDS = (
+    "sr-revox-line",
+    "ba-laneige-wbcl",
+    "ss-simpcare-lbd",
+    "br-eucerin-urea",
+    "tp-colgate-proargin",
+    "cr-skii-skinpower",
+    "cr-winona",
+    "cr-loreal-revitalift",
+    "br-kefumei-dev",
+)
 
 
-def strip_tags(value):
+def strip_tags(value: str) -> str:
     value = re.sub(r"<script.*?</script>", "", value, flags=re.S)
     value = re.sub(r"<[^>]+>", " ", value)
     return html.unescape(re.sub(r"\s+", " ", value)).strip()
 
 
-def expected_buy_links(rec):
-    links = []
-    seen = set()
-    buy = rec.get("buy") or {}
-    for channel in buy.get("channels") or []:
-        href = channel.get("href")
-        if isinstance(href, str) and href.startswith(("https://", "http://")) and href not in seen:
-            seen.add(href)
-            links.append(href)
-    href = buy.get("buyHref")
-    if isinstance(href, str) and href.startswith(("https://", "http://")) and href not in seen:
-        seen.add(href)
-        links.append(href)
-    return links
-
-
-def validate_jsonl(products, problems):
+def validate_jsonl(products: list[dict], problems: list[tuple]) -> bool:
     if not JSONL_PATH.exists():
         print("jsonl present: no（可选生成副本不存在；需要时运行 python3 src/pipeline/export_products_jsonl.py）")
         return True
@@ -73,121 +92,305 @@ def validate_jsonl(products, problems):
     jsonl_ids = [row.get("id") for row in rows if isinstance(row, dict)]
     duplicate_count = len(jsonl_ids) - len(set(jsonl_ids))
     if len(jsonl_ids) != len(rows) or duplicate_count:
-        problems.append(("data", "jsonl_ids", {"rows": len(rows), "ids": len(jsonl_ids), "duplicates": duplicate_count}))
+        problems.append(
+            ("data", "jsonl_ids", {"rows": len(rows), "ids": len(jsonl_ids), "duplicates": duplicate_count})
+        )
 
     ok = not any(problem[1].startswith("jsonl") for problem in problems)
     print(f"jsonl consistent: {'yes' if ok else 'no'} rows={len(rows)} parse_errors={len(parse_errors)}")
     return ok
 
 
-try:
-    products = json.load(open(DATA_PATH, encoding="utf-8"))
-except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
-    print(f"verify result: FAIL data_load={exc}")
-    sys.exit(1)
+def check_no_root_absolute_links(raw_html: str, label: str, problems: list[tuple]) -> None:
+    if re.search(r'(?:href|src)\s*=\s*["\']/(?!/)', raw_html):
+        problems.append((label, "root_absolute_path", "found leading / href or src"))
 
-problems = []
-if not isinstance(products, list):
-    problems.append(("data", "type", type(products).__name__))
-    products = []
 
-ids = []
-by_id = {}
-for row in products:
-    row_id = row.get("id") if isinstance(row, dict) else None
-    if isinstance(row_id, str) and row_id:
-        ids.append(row_id)
-        by_id[row_id] = row
-    else:
-        problems.append(("data", "missing_id", row_id if isinstance(row, dict) else "non-dict"))
-id_counts = Counter(ids)
-duplicate_ids = sorted(pid for pid, count in id_counts.items() if count > 1)
-for pid in duplicate_ids:
-    problems.append(("data", "duplicate_id", pid))
+def main() -> int:
+    problems: list[tuple] = []
 
-sample = ["sr-revox-line", "ba-laneige-wbcl", "ss-simpcare-lbd", "br-eucerin-urea", "tp-colgate-proargin"]
-for pid in sample:
-    if pid not in by_id:
-        problems.append((pid, "missing_product", pid))
-        print(pid, "missing product")
-        continue
-    rec = by_id[pid]
-    page_path = DIST / "p" / pid / "index.html"
-    if not page_path.exists():
-        problems.append((pid, "missing_page", str(page_path)))
-        print(pid, "missing page")
-        continue
-    raw = html.unescape(page_path.read_text(encoding="utf-8"))
-    text = strip_tags(raw)
-    legacy = rec.get("legacy") or {}
-    v5 = rec.get("v5") or {}
-    checks = {
-        "product": rec.get("product") or "",
-        "E": f"E{legacy.get('E')}",
-        "S": f"S{legacy.get('score')}",
-        "p_status": v5.get("p_status") or "未完成实用评估",
-        "d_tier": v5.get("d_tier") or "尚无差异证据或待评",
-    }
-    for key, expected in checks.items():
-        if expected and expected not in text:
-            problems.append((pid, key, expected))
-    for href in expected_buy_links(rec):
-        if href not in raw:
-            problems.append((pid, "buyhref", href))
-    pid_problems = [p for p in problems if p[0] == pid]
-    print(pid, "ok" if not pid_problems else pid_problems)
+    if (ROOT / "src" / "site").exists():
+        problems.append(("layout", "forbidden_src_site", "src/site must not exist"))
 
-index_exists = (DIST / "index.html").is_file()
-if not index_exists:
-    problems.append(("index", "missing", "dist/index.html"))
-
-detail_root = DIST / "p"
-detail_paths = sorted(detail_root.glob("*/index.html")) if detail_root.is_dir() else []
-detail_ids = {path.parent.name for path in detail_paths}
-expected_ids = set(ids)
-missing = sorted(expected_ids - detail_ids)
-extra = sorted(detail_ids - expected_ids)
-print("pages missing:", len(missing))
-print("pages extra:", len(extra))
-print("total products:", len(products))
-
-source_bytes = b""
-try:
-    source_bytes = DATA_PATH.read_bytes()
-except OSError as exc:
-    problems.append(("data", "read_bytes", str(exc)))
-
-dist_data_path = DIST / "data" / "products.json"
-dist_data_matches = dist_data_path.is_file() and source_bytes and dist_data_path.read_bytes() == source_bytes
-print("dist data identical to authoritative:", bool(dist_data_matches))
-if not dist_data_matches:
-    problems.append(("dist", "data_products_mismatch", str(dist_data_path)))
-
-meta_path = DIST / "data" / "meta.json"
-meta_ok = False
-if meta_path.is_file():
     try:
-        meta = json.loads(meta_path.read_text(encoding="utf-8"))
-        expected_sha = hashlib.sha256(source_bytes).hexdigest() if source_bytes else None
-        meta_ok = (
-            meta.get("count") == len(products)
-            and meta.get("productsSha256") == expected_sha
-            and meta.get("generatedBy") == "src/build.py"
+        config = load_config(CONFIG_PATH)
+    except SchemaError as exc:
+        print(f"verify result: FAIL config_error={exc}")
+        return 1
+
+    if config.get("repoName") != "care-evidence" or config.get("basePath") != "/care-evidence/":
+        problems.append(("config", "repo_or_base_path", (config.get("repoName"), config.get("basePath"))))
+
+    try:
+        products, source_bytes, source_sha = load_products(DATA_PATH)
+    except SchemaError as exc:
+        print(f"verify result: FAIL data_error={exc}")
+        return 1
+
+    by_id = {row["id"]: row for row in products}
+    expected_ids = set(by_id)
+    daily_count = sum(1 for r in products if r["board"] == "daily")
+    rx_count = sum(1 for r in products if r["board"] == "rx")
+
+    # 1. Verify dist/index.html & dist/about/index.html
+    index_path = DIST / "index.html"
+    about_path = DIST / "about" / "index.html"
+    if not index_path.is_file() or index_path.stat().st_size == 0:
+        problems.append(("index", "missing", str(index_path)))
+    else:
+        index_raw = index_path.read_text(encoding="utf-8")
+        check_no_root_absolute_links(index_raw, "index", problems)
+        for token in (
+            'href="assets/style.css"',
+            'type="module" src="assets/app.js"',
+            'id="compare-root"',
+            'href="about/index.html"',
+            config["siteName"],
+            config["siteTagline"],
+            config["footerNote"],
+            config["purchaseLabel"],
+            "可靠度三档怎么看",
+            "下单前核对三件事",
+            "不做跨品类总分排行",
+            "不替代医生诊断",
+        ):
+            if token not in index_raw:
+                problems.append(("index", "missing_token", token))
+        if "日常流" in index_raw:
+            problems.append(("index", "stale_copy", "日常流"))
+
+    if not about_path.is_file() or about_path.stat().st_size == 0:
+        problems.append(("about", "missing", str(about_path)))
+    else:
+        about_raw = about_path.read_text(encoding="utf-8")
+        check_no_root_absolute_links(about_raw, "about", problems)
+        for token in (
+            'href="../assets/style.css"',
+            'href="../index.html"',
+            "一、可靠度三档是怎么分的",
+            "二、购买渠道与下单前核对三要素",
+            "三、为什么把「治疗／创面」单独隔离",
+            "四、内容与合规边界",
+            "请遵医嘱或按说明书使用",
+            config["purchaseLabel"],
+        ):
+            if token not in about_raw:
+                problems.append(("about", "missing_token", token))
+
+    # 2. Verify dist/assets match src/web and include all required ES/CSS modules
+    expected_assets = sorted(p for p in WEB_DIR.iterdir() if p.is_file() and p.suffix in {".js", ".css"}) if WEB_DIR.is_dir() else []
+    dist_assets_dir = DIST / "assets"
+    if not expected_assets:
+        problems.append(("assets", "empty_src_web", str(WEB_DIR)))
+    else:
+        present_names = {p.name for p in expected_assets}
+        for req_name in REQUIRED_WEB_ASSETS:
+            if req_name not in present_names:
+                problems.append(("assets", "missing_required_module", req_name))
+        for src_asset in expected_assets:
+            dst_asset = dist_assets_dir / src_asset.name
+            if not dst_asset.is_file() or dst_asset.read_bytes() != src_asset.read_bytes():
+                problems.append(("assets", "asset_mismatch", src_asset.name))
+
+        asset_copy_checks = {
+            "filters.js": ("有参考渠道且证据扎实优先",),
+            "render.js": ("常见日常场景", "治疗／创面专区", "请遵医嘱或按说明书使用"),
+            "compare.js": ("只能对比同一品类的商品", "不做优劣排名"),
+        }
+        for fname, tokens in asset_copy_checks.items():
+            fpath = dist_assets_dir / fname
+            if fpath.is_file():
+                ftext = fpath.read_text(encoding="utf-8")
+                for token in tokens:
+                    if token not in ftext:
+                        problems.append(("assets_copy", fname, token))
+                if fname == "filters.js" and "可买且证据扎实" in ftext:
+                    problems.append(("assets_copy", fname, "stale_live_stock_claim"))
+
+    # 3. Verify dist/data/products.json identical to authoritative source
+    dist_data_path = DIST / "data" / "products.json"
+    dist_data_matches = dist_data_path.is_file() and dist_data_path.read_bytes() == source_bytes
+    print("dist data identical to authoritative:", bool(dist_data_matches))
+    if not dist_data_matches:
+        problems.append(("dist", "data_products_mismatch", str(dist_data_path)))
+
+    # 4. Verify dist/data/catalog-index.json & compression >= 55%
+    catalog_path = DIST / "data" / "catalog-index.json"
+    catalog_bytes = b""
+    catalog_sha = ""
+    compression_pct = 0.0
+    if not catalog_path.is_file():
+        problems.append(("catalog", "missing", str(catalog_path)))
+    else:
+        catalog_bytes = catalog_path.read_bytes()
+        catalog_sha = hashlib.sha256(catalog_bytes).hexdigest()
+        compression_pct = round((1.0 - len(catalog_bytes) / len(source_bytes)) * 100, 2)
+        print(
+            f"catalog-index bytes={len(catalog_bytes)} source_bytes={len(source_bytes)} "
+            f"compression={compression_pct:.2f}%"
         )
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
-        meta_ok = False
-print("dist meta consistent:", meta_ok)
-if not meta_ok:
-    problems.append(("dist", "meta_mismatch", str(meta_path)))
+        if compression_pct < 55.0:
+            problems.append(("catalog", "compression_below_55", compression_pct))
 
-validate_jsonl(products, problems)
+        try:
+            catalog = json.loads(catalog_bytes.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            problems.append(("catalog", "invalid_json", str(exc)))
+            catalog = None
 
-if problems or missing or extra or len(products) != EXPECTED_COUNT or duplicate_ids:
+        if isinstance(catalog, dict):
+            counts = catalog.get("counts") or {}
+            if counts.get("total") != len(products) or counts.get("daily") != daily_count or counts.get("rx") != rx_count:
+                problems.append(("catalog", "counts_mismatch", counts))
+
+            cat_items = catalog.get("items")
+            if not isinstance(cat_items, list) or len(cat_items) != len(products):
+                problems.append(("catalog", "items_length", len(cat_items) if isinstance(cat_items, list) else type(cat_items).__name__))
+            else:
+                seen_cat_ids = set()
+                for item in cat_items:
+                    pid = item.get("id") if isinstance(item, dict) else None
+                    if pid not in by_id or pid in seen_cat_ids:
+                        problems.append(("catalog", "invalid_or_duplicate_item_id", pid))
+                        continue
+                    seen_cat_ids.add(pid)
+                    expected_item = build_catalog_item(by_id[pid])
+                    if item != expected_item:
+                        problems.append(("catalog", "item_viewmodel_mismatch", pid))
+                    if item.get("board") == "rx" and item.get("scenes"):
+                        problems.append(("catalog", "rx_has_daily_scenes", pid))
+                    if pid == "cr-skii-skinpower" and "美白" in json.dumps(item, ensure_ascii=False):
+                        problems.append(("compliance", "skii_whitening_claim_in_index", pid))
+                    if item.get("practicalBadge", "").startswith("对照·"):
+                        problems.append(("catalog", "stale_practical_badge_prefix", pid))
+
+    # 5. Verify dist/data/meta.json
+    meta_path = DIST / "data" / "meta.json"
+    meta_ok = False
+    if meta_path.is_file():
+        try:
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            meta_ok = (
+                meta.get("siteName") == config["siteName"]
+                and meta.get("count") == len(products)
+                and meta.get("dailyCount") == daily_count
+                and meta.get("rxCount") == rx_count
+                and meta.get("productsSha256") == source_sha
+                and meta.get("productsBytes") == len(source_bytes)
+                and meta.get("catalogIndexSha256") == catalog_sha
+                and meta.get("catalogIndexBytes") == len(catalog_bytes)
+                and meta.get("generatedBy") == "src/build.py"
+            )
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+            meta_ok = False
+    print("dist meta consistent:", meta_ok)
+    if not meta_ok:
+        problems.append(("dist", "meta_mismatch", str(meta_path)))
+
+    # 6. Verify all detail pages count, structure, links, and rx alerts
+    detail_root = DIST / "p"
+    detail_paths = sorted(detail_root.glob("*/index.html")) if detail_root.is_dir() else []
+    detail_ids = {path.parent.name for path in detail_paths}
+    missing = sorted(expected_ids - detail_ids)
+    extra = sorted(detail_ids - expected_ids)
+    print("pages missing:", len(missing))
+    print("pages extra:", len(extra))
+    print("total products:", len(products))
+
+    for pid in expected_ids & detail_ids:
+        rec = by_id[pid]
+        raw = (detail_root / pid / "index.html").read_text(encoding="utf-8")
+        check_no_root_absolute_links(raw, f"detail:{pid}", problems)
+        if 'href="../../assets/style.css"' not in raw or 'href="../../about/index.html"' not in raw or '../../assets/url_sync.js' not in raw:
+            problems.append((pid, "detail_relative_paths", pid))
+
+        decision_pos = raw.find('class="decision-zone"')
+        evidence_pos = raw.find('<details class="evidence-details">')
+        if decision_pos == -1 or evidence_pos == -1 or decision_pos >= evidence_pos:
+            problems.append((pid, "detail_two_tier_order", (decision_pos, evidence_pos)))
+
+        if rec["board"] == "rx":
+            if 'class="rx-alert"' not in raw[:evidence_pos] or "请遵医嘱" not in raw[:evidence_pos]:
+                problems.append((pid, "rx_missing_top_alert", pid))
+
+        unescaped_raw = html.unescape(raw)
+        for ch in extract_buy_channels(rec):
+            if ch["href"] not in unescaped_raw:
+                problems.append((pid, "missing_buy_href", ch["href"]))
+
+        if pid == "cr-skii-skinpower" and "美白" in raw:
+            problems.append((pid, "compliance_whitening_claim", pid))
+        if pid == "cr-loreal-revitalift" and "1号会员店（会员门槛）" not in raw:
+            problems.append((pid, "compliance_member_gate_missing", pid))
+        if pid == "cr-winona" and "非全国稳定现货" not in raw:
+            problems.append((pid, "compliance_regional_caveat_missing", pid))
+        if pid == "cr-curel" and "而非品牌自有旗舰" not in raw:
+            problems.append((pid, "compliance_channel_class_missing", pid))
+
+        for token in (
+            "下单前核对三要素：",
+            "主要评估指标与测法",
+            "依据说明",
+            f"去哪里买（{config['purchaseLabel']}）",
+        ):
+            if token not in raw:
+                problems.append((pid, "detail_copy_missing", token))
+        for stale in (
+            "<dt>主终点与测法</dt>",
+            "<dt>判定注释</dt>",
+            f"参考购买渠道（{config['purchaseLabel']}）",
+            "研究证据强度 E=",
+        ):
+            if stale in raw:
+                problems.append((pid, "detail_stale_copy", stale))
+
+    for pid in SAMPLE_IDS:
+        if pid not in by_id:
+            problems.append((pid, "missing_sample_product", pid))
+            continue
+        page_path = detail_root / pid / "index.html"
+        if not page_path.is_file():
+            problems.append((pid, "missing_sample_page", str(page_path)))
+            continue
+        text = strip_tags(page_path.read_text(encoding="utf-8"))
+        if by_id[pid]["product"] not in text:
+            problems.append((pid, "sample_product_title", pid))
+        pid_problems = [p for p in problems if p[0] == pid]
+        print(pid, "ok" if not pid_problems else pid_problems)
+
+    # 7. Scan ALL user-visible dist/ files (excluding authoritative dist/data/products.json)
+    forbidden_hits: list[tuple[str, list[str]]] = []
+    for path in sorted(DIST.rglob("*")):
+        if not path.is_file():
+            continue
+        rel_path = path.relative_to(DIST).as_posix()
+        if rel_path == "data/products.json":
+            continue
+        content = path.read_text(encoding="utf-8", errors="replace")
+        found = find_forbidden_terms(content)
+        if found:
+            forbidden_hits.append((rel_path, found))
+            problems.append(("forbidden_public_term", rel_path, found))
+    print("user-visible dist forbidden hits:", len(forbidden_hits))
+
+    validate_jsonl(products, problems)
+
+    if problems or missing or extra:
+        print(
+            "verify result: FAIL "
+            f"problems={len(problems)} missing={len(missing)} extra={len(extra)} "
+            f"products={len(products)} index={1 if index_path.is_file() else 0}"
+        )
+        for p in problems[:20]:
+            print("  problem:", p)
+        return 1
+
     print(
-        "verify result: FAIL "
-        f"problems={len(problems)} missing={len(missing)} extra={len(extra)} "
-        f"products={len(products)} duplicate_ids={len(duplicate_ids)} index={1 if index_exists else 0}"
+        f"verify result: PASS products={len(products)} detail_pages={len(detail_paths)} "
+        f"index=1 about=1 compression={compression_pct:.2f}% forbidden_hits=0"
     )
-    sys.exit(1)
+    return 0
 
-print(f"verify result: PASS products={len(products)} detail_pages={len(detail_paths)} index=1")
+
+if __name__ == "__main__":
+    sys.exit(main())

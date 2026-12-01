@@ -1,0 +1,133 @@
+/**
+ * Consumer view state management for daily catalog browsing,
+ * isolated rx partition, and strict same-category comparison.
+ */
+
+export const MAX_COMPARE = 4;
+export const MIN_COMPARE = 2;
+export const INITIAL_GROUP_LIMIT = 6;
+export const FLAT_PAGE_LIMIT = 24;
+
+export function createInitialState() {
+  return {
+    board: "daily",
+    cat: "__all__",
+    scene: "",
+    band: "",
+    channel: "",
+    rel: "",
+    sort: "default",
+    q: "",
+    compareIds: [],
+    compareCat: "",
+    compareOpen: false,
+    compareNotice: null,
+    expandedCats: {},
+    showAll: false,
+  };
+}
+
+export function hasActiveFilter(state) {
+  return Boolean(
+    state.scene ||
+      state.band ||
+      state.channel ||
+      state.rel ||
+      state.q ||
+      state.sort !== "default"
+  );
+}
+
+export function clearFilters(state) {
+  state.cat = "__all__";
+  state.scene = "";
+  state.band = "";
+  state.channel = "";
+  state.rel = "";
+  state.sort = "default";
+  state.q = "";
+  state.expandedCats = {};
+  state.showAll = false;
+}
+
+export function validateCompareAgainstCatalog(state, itemMap) {
+  const validIds = [];
+  let lockedCat = "";
+  const seen = new Set();
+
+  for (const id of state.compareIds) {
+    if (seen.has(id)) continue;
+    const item = itemMap.get(id);
+    if (!item || item.board !== state.board) continue;
+    if (!lockedCat) {
+      lockedCat = item.cat;
+    }
+    if (item.cat !== lockedCat) continue;
+    seen.add(id);
+    validIds.push(id);
+    if (validIds.length >= MAX_COMPARE) break;
+  }
+
+  state.compareIds = validIds;
+  state.compareCat = lockedCat;
+  if (validIds.length < MIN_COMPARE) {
+    state.compareOpen = false;
+  }
+}
+
+export function toggleCompareItem(state, item, catLabels) {
+  if (!item || item.board !== state.board) {
+    return;
+  }
+
+  const idx = state.compareIds.indexOf(item.id);
+  if (idx !== -1) {
+    state.compareIds.splice(idx, 1);
+    state.compareNotice = null;
+    if (state.compareIds.length === 0) {
+      state.compareCat = "";
+    }
+    if (state.compareIds.length < MIN_COMPARE) {
+      state.compareOpen = false;
+    }
+    return;
+  }
+
+  if (state.compareIds.length > 0 && state.compareCat && state.compareCat !== item.cat) {
+    state.compareNotice = {
+      type: "cat-mismatch",
+      currentCatLabel: catLabels.get(state.compareCat) || state.compareCat,
+      targetId: item.id,
+      targetProduct: item.product,
+      targetCatLabel: item.catLabel,
+    };
+    return;
+  }
+
+  if (state.compareIds.length >= MAX_COMPARE) {
+    state.compareNotice = {
+      type: "max-limit",
+      limit: MAX_COMPARE,
+    };
+    return;
+  }
+
+  state.compareIds.push(item.id);
+  state.compareCat = item.cat;
+  state.compareNotice = null;
+}
+
+export function replaceCompareWithItem(state, item) {
+  if (!item || item.board !== state.board) return;
+  state.compareIds = [item.id];
+  state.compareCat = item.cat;
+  state.compareOpen = false;
+  state.compareNotice = null;
+}
+
+export function clearCompare(state) {
+  state.compareIds = [];
+  state.compareCat = "";
+  state.compareOpen = false;
+  state.compareNotice = null;
+}
