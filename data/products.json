@@ -3411,17 +3411,17 @@
       "d_tier_canvas": null
     },
     "buy": {
-      "buyLabel": "官网",
-      "buyHref": "https://www.cledepeau-beaute.com.cn/",
-      "buyNote": "品牌官网内搜金致乳霜；购前核备案及规格 · 2026-11-06；本轮未核到京东／天猫 · 2026-11-10 Asia/Shanghai；2026-11-26 购买链证据更新：补链候选已加入京东渠道，证据见本站方法说明",
+      "buyLabel": "品牌中国官网",
+      "buyHref": "https://www.cledepeau-beaute.com.cn/set-CPBSET20190506C.html",
+      "buyNote": "品牌官网内搜金致乳霜；购前核备案及规格 · 2026-11-06；本轮未核到京东／天猫 · 2026-11-10 Asia/Shanghai；2026-11-26 购买链证据更新：补链候选已加入京东渠道，证据见本站方法说明；2026-12-02 更新：仅作中国官网金致乳霜单品页升级（页内含 30ml 与 50ml 规格选择），完整保留既有京东自营链接；外链只作参考线索，下单前请核清规格、备案与实时价",
       "jdHref": "https://union-click.jd.com/jdc?e=&p=JF8BASIJK1olXDYCVV9eAE4WC20OE1olGVlaCgFtUQ5SQi0DBUVNGFJeSwUIFxlJX3EIGloWVQMDXFxbAEoIWipURmtPA0NpETdbSChvfS9uGDlALlVCPC4bBEcnB2kLHV8UXAcBZF5cCUoWCmcBE1klWQBsVTBdAU55Bz0ASQkXCAAAVVxfXEwXAl8IGmtDMwYDVV9fD0geBm04GmsVWw4GU1xYCk8XC2gNK1sdWTbV_fCLhO3DusXfqdklbTYBZG5tCHsUMzFmGlwRX1EAVlozVA1RWzxBSwB7WgYKVlZfD0MnAW4JGVklbTYFPzsWaB5vWylxayxAVFECDSAOeDxCXz8AHQ5KDmNsVikrXk5laj1XTwBACH0HJwE7OEsnA20IHGsUbQ",
       "jdLabel": "京东自营",
       "tmallHref": null,
       "tmallLabel": null,
       "channels": [
         {
-          "href": "https://www.cledepeau-beaute.com.cn/",
-          "label": "官网"
+          "href": "https://www.cledepeau-beaute.com.cn/set-CPBSET20190506C.html",
+          "label": "品牌中国官网"
         },
         {
           "href": "https://union-click.jd.com/jdc?e=&p=JF8BASIJK1olXDYCVV9eAE4WC20OE1olGVlaCgFtUQ5SQi0DBUVNGFJeSwUIFxlJX3EIGloWVQMDXFxbAEoIWipURmtPA0NpETdbSChvfS9uGDlALlVCPC4bBEcnB2kLHV8UXAcBZF5cCUoWCmcBE1klWQBsVTBdAU55Bz0ASQkXCAAAVVxfXEwXAl8IGmtDMwYDVV9fD0geBm04GmsVWw4GU1xYCk8XC2gNK1sdWTbV_fCLhO3DusXfqdklbTYBZG5tCHsUMzFmGlwRX1EAVlozVA1RWzxBSwB7WgYKVlZfD0MnAW4JGVklbTYFPzsWaB5vWylxayxAVFECDSAOeDxCXz8AHQ5KDmNsVikrXk5laj1XTwBACH0HJwE7OEsnA20IHGsUbQ",
@@ -3671,9 +3671,9 @@
     "buy": {
       "buyLabel": "官网",
       "buyHref": "https://www.sisley.com.cn/detail?id=1151",
-      "buyNote": "官网125ml；完整INCI以包装为准 · 2026-11-06；本轮未核到京东／天猫 · 2026-11-10 Asia/Shanghai；2026-11-26 购买链证据更新：补链候选已加入天猫渠道，证据见本站方法说明",
-      "jdHref": null,
-      "jdLabel": null,
+      "buyNote": "官网125ml；完整INCI以包装为准 · 2026-11-06；本轮未核到京东／天猫 · 2026-11-10 Asia/Shanghai；2026-11-26 购买链证据更新：补链候选已加入天猫渠道，证据见本站方法说明；2026-12-02 更新：保留既有中国官网与天猫超市链接，追加京东美妆自营旗舰店 125ml 单瓶线索（属京东平台自营专区，非单一品牌独立旗舰；当前快照含荷花限量版外包装，下单前请核对常规或限量版 125ml 规格及实时价）",
+      "jdHref": "https://union-click.jd.com/jdc?e=&p=JF8BASMJK1olXDYCVV9eD0IQAGcPHF0lGVlaCgFtUQ5SQi0DBUVNGFJeSwUIFxlJX3EIGloWWg8FV1ZaD00IWipURmtwIWAKAwo5QCgTfT1SSFJBCGMHPCctBEcnB2kLHV8UXAcBZF5cCUoWCmcBE1klWQBsVTBdAU55VGkNTlxFVAMGUVgIDUtCB18IGmtDMwYDVV9YAU8RC2g4GmsVWw4FVFxYAU8VC2gKK1sdWTbV_fCLhO3DusXfqdklbTYBZG5tCHsUMzFmGlwRWQUGUg0zVAISQTxfGR57XQcAVV9dDkIVM20JGlkXbTYyUC5UQTxTAmoOEzh8GX5_FisvQDB-RxhuHwt9VFYLOlxZC09zVDV7HANyGVABDCdUfnsXM28KG1wlXDY",
+      "jdLabel": "京东美妆自营旗舰店（京东平台自营）",
       "tmallHref": "https://uland.taobao.com/item/edetail?id=YnBPBABIptX4wqndwpiwMcwC6-8nJ5MXUYPm4rdxVuO",
       "tmallLabel": "天猫超市",
       "channels": [
@@ -3684,13 +3684,17 @@
         {
           "href": "https://uland.taobao.com/item/edetail?id=YnBPBABIptX4wqndwpiwMcwC6-8nJ5MXUYPm4rdxVuO",
           "label": "天猫超市"
+        },
+        {
+          "href": "https://union-click.jd.com/jdc?e=&p=JF8BASMJK1olXDYCVV9eD0IQAGcPHF0lGVlaCgFtUQ5SQi0DBUVNGFJeSwUIFxlJX3EIGloWWg8FV1ZaD00IWipURmtwIWAKAwo5QCgTfT1SSFJBCGMHPCctBEcnB2kLHV8UXAcBZF5cCUoWCmcBE1klWQBsVTBdAU55VGkNTlxFVAMGUVgIDUtCB18IGmtDMwYDVV9YAU8RC2g4GmsVWw4FVFxYAU8VC2gKK1sdWTbV_fCLhO3DusXfqdklbTYBZG5tCHsUMzFmGlwRWQUGUg0zVAISQTxfGR57XQcAVV9dDkIVM20JGlkXbTYyUC5UQTxTAmoOEzh8GX5_FisvQDB-RxhuHwt9VFYLOlxZC09zVDV7HANyGVABDCdUfnsXM28KG1wlXDY",
+          "label": "京东美妆自营旗舰店（京东平台自营）"
         }
       ],
-      "has_jd": false,
+      "has_jd": true,
       "has_tmall": true,
-      "has_both_jd_tmall": false,
+      "has_both_jd_tmall": true,
       "has_buyHref": true,
-      "missing_jd": true,
+      "missing_jd": false,
       "missing_tmall": false
     },
     "source": {
@@ -3755,17 +3759,21 @@
       "d_tier_canvas": null
     },
     "buy": {
-      "buyLabel": "官网",
-      "buyHref": "https://www.pola.co.jp/ec/products/g-1239/",
-      "buyNote": "官方日本B.A Cream 7；国行另行核备案 · 2026-11-06；本轮未核到京东／天猫 · 2026-11-10 Asia/Shanghai；2026-11-26 购买链证据更新：补链候选已加入京东渠道，证据见本站方法说明",
+      "buyLabel": "品牌中国官网",
+      "buyHref": "https://www.pola.com.cn/products/1239/index.html",
+      "buyNote": "官方日本B.A Cream 7；国行另行核备案 · 2026-11-06；本轮未核到京东／天猫 · 2026-11-10 Asia/Shanghai；2026-11-26 购买链证据更新：补链候选已加入京东渠道，证据见本站方法说明；2026-12-02 更新：已升级中国官网 30g 单品页为主参考入口，同时完整保留原有日本官网单品页与既有京东自营链接；国行按普通化妆品备案「宝丽碧艾立体焕颜霜」，下单前请核对 30g 规格与实时价",
       "jdHref": "https://union-click.jd.com/jdc?e=&p=JF8BASwJK1olWAYFXFlcDEgQBV8IGloWXgYHU1teDUknRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoUAG8NHF4WWAQdDRsBVXtuVGhYYDBsAWNBLiIJCwNqfWcPfCZlUQoyUFheDk8WAm4LK1sUXAcDXVZUAEknB2lmGjUVVANsU1dYX0lECm5fSV8TXFYBAW5dCXtFbWcAE1sTVQAGUllcOEonA2kAH1wXWAQGXFZdCXsXC2s4zPK7i4qkgOf33_mVM184GGslbQYyV24DZkoQB21YGVlGM1pEEgYPChxFbWgIE18WXgYBZFxcCUkVM184YlMQNGNfXR42UAByXjoKeS1AWAJnCV8mADUUfhMNdVlpHVJ7EwkHAQAUXglpWgYUNjYCZF5fCEwnAl8",
       "jdLabel": "京东自营",
       "tmallHref": null,
       "tmallLabel": null,
       "channels": [
         {
+          "href": "https://www.pola.com.cn/products/1239/index.html",
+          "label": "品牌中国官网"
+        },
+        {
           "href": "https://www.pola.co.jp/ec/products/g-1239/",
-          "label": "官网"
+          "label": "日本官网"
         },
         {
           "href": "https://union-click.jd.com/jdc?e=&p=JF8BASwJK1olWAYFXFlcDEgQBV8IGloWXgYHU1teDUknRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoUAG8NHF4WWAQdDRsBVXtuVGhYYDBsAWNBLiIJCwNqfWcPfCZlUQoyUFheDk8WAm4LK1sUXAcDXVZUAEknB2lmGjUVVANsU1dYX0lECm5fSV8TXFYBAW5dCXtFbWcAE1sTVQAGUllcOEonA2kAH1wXWAQGXFZdCXsXC2s4zPK7i4qkgOf33_mVM184GGslbQYyV24DZkoQB21YGVlGM1pEEgYPChxFbWgIE18WXgYBZFxcCUkVM184YlMQNGNfXR42UAByXjoKeS1AWAJnCV8mADUUfhMNdVlpHVJ7EwkHAQAUXglpWgYUNjYCZF5fCEwnAl8",
@@ -3841,17 +3849,17 @@
       "d_tier_canvas": null
     },
     "buy": {
-      "buyLabel": "官网",
-      "buyHref": "https://www.cosmedecorte.com.cn/",
-      "buyNote": "中国官网AQ舒活凝光面霜 · 2026-11-06；本轮未核到京东／天猫 · 2026-11-10 Asia/Shanghai；2026-11-26 购买链证据更新：补链候选已加入天猫渠道，证据见本站方法说明",
+      "buyLabel": "品牌中国官网",
+      "buyHref": "https://cosmedecorte.com.cn/product/aq/JQRK",
+      "buyNote": "中国官网AQ舒活凝光面霜 · 2026-11-06；本轮未核到京东／天猫 · 2026-11-10 Asia/Shanghai；2026-11-26 购买链证据更新：补链候选已加入天猫渠道，证据见本站方法说明；2026-12-02 更新：已由官网首页升级为中国官网 AQ 舒活凝光面霜单品页，完整保留既有天猫国际自营链接；外链只作参考线索，下单前请核对 50g 规格与实时价",
       "jdHref": null,
       "jdLabel": null,
       "tmallHref": "https://uland.taobao.com/item/edetail?id=vj44newuZt672pJVnjSXRhRCe-9bQ7yKCOZMONOD5HY",
       "tmallLabel": "天猫国际自营",
       "channels": [
         {
-          "href": "https://www.cosmedecorte.com.cn/",
-          "label": "官网"
+          "href": "https://cosmedecorte.com.cn/product/aq/JQRK",
+          "label": "品牌中国官网"
         },
         {
           "href": "https://uland.taobao.com/item/edetail?id=vj44newuZt672pJVnjSXRhRCe-9bQ7yKCOZMONOD5HY",
@@ -39899,6 +39907,760 @@
         {
           "href": "https://union-click.jd.com/jdc?e=&p=JF8BARYJK1olXDYCVV9eCkIXAm8NHVwlGVlaCgFtUQ5SQi0DBUVNGFJeSwUIFxlJX3EIGloWXw8CVV5YDkwIWipURmtPL1l_JjtdbSttQwpNQkUUDmR4PzULBEcnB2kLHV8UXAcBZF5cCUoWCmcBE1klWQBsVTBdAU55VjtaGVoXDlFWV19cWhwWAV8IGmteMwcyVW5dDkMQA24IHF8QXA4BZF5VDHvAqsHel_3B5KzV5txtOHsUM184G2sWbVhsVVlbCx4UVzhmRxIQVF1HHVkzCEoWBm8IH14QbQQDVVxfOHsnZDdxfDljWnBJVQw_fgtVUT1oGlJ3K2FYH144UjlIbW1haRMXDgJGMVYBfgpldCpLQ2sVbTYDZA",
           "label": "美妆优选京东自营专区（京东平台自营）"
+        }
+      ],
+      "has_jd": true,
+      "has_tmall": false,
+      "has_both_jd_tmall": false,
+      "has_buyHref": true,
+      "missing_jd": false,
+      "missing_tmall": true
+    },
+    "source": {
+      "in_r29_data": false,
+      "in_r39_buy_map": false,
+      "in_r41_buy_map": false,
+      "r44_new": false,
+      "r44_upgrade": false
+    }
+  },
+  {
+    "id": "sr-chanel-camellia",
+    "product": "香奈儿 CHANEL 一号红山茶花精华液（50ml，区分面霜与喷雾）",
+    "cat": "serum",
+    "cat_label": "精华",
+    "board": "daily",
+    "board_label": "日常洁肤护肤",
+    "role": "轻盈保湿与抗氧化调理日常精华",
+    "drawback": "含香精；缺少独立公开人体对照试验；性价比一般",
+    "band": "b1000",
+    "band_label": "≈¥1000",
+    "price": "中国官网参考价 ¥1,500（50ml，以页面实时价为准）",
+    "actives": "红山茶花提取物、烟酰胺与植物保湿基质（具体浓度未公开）",
+    "endpoint": "日常保湿与光泽外观（品牌资料为主）",
+    "cites": "香奈儿 CHANEL官方单品页（50ml）；公开备案线索 国妆网备进字(沪)2025000858",
+    "official": "已核对公开备案／注册线索：国妆网备进字(沪)2025000858",
+    "channel": "品牌中国官网",
+    "caution": "含明显香精；香奈儿正装多见于官网及官方授权百货渠道，下单时注意勿混同款乳霜或喷雾",
+    "suit": "偏好香奈儿轻盈保湿肤感与山茶花调香的日常护肤用户",
+    "legacy": {
+      "framework": "v4.2",
+      "score": 4,
+      "parts": "E2·U2·V0·R−0·D−0·顶5·品牌",
+      "grade": "以品牌公开资料与配方原理为主，公开独立人体随机对照研究有限",
+      "E": 2,
+      "U": 2,
+      "V": 0,
+      "R": 0,
+      "D_penalty": 0,
+      "cap": 5,
+      "scoring_version_tag": null,
+      "evidence_path_note": "品牌",
+      "verdict": "weak",
+      "verdict_label": "证据有限(旧门)",
+      "recommend_gate": "S≥9 且 E≥6（旧门）；此标签只表达证据确定性，不等于实用选购结论",
+      "rescored_by": [],
+      "r27_note": null,
+      "r30_note": null,
+      "baseline_score": 4,
+      "baseline_parts": "E2·U2·V0·R−0·D−0·顶5·品牌",
+      "baseline_grade": "以品牌公开资料与配方原理为主，公开独立人体随机对照研究有限",
+      "baseline_E": 2,
+      "score_changed_by_rescore": false
+    },
+    "v5": {
+      "p_evaluated": false,
+      "p_status": "未完成实用评估",
+      "p_band": null,
+      "p_conf": null,
+      "d_case": false,
+      "d_tier": null,
+      "d_tier_canvas": null
+    },
+    "buy": {
+      "buyLabel": "品牌中国官网",
+      "buyHref": "https://www.chanel.cn/cn/skincare/p/140889/n1-de-chanel-serum-prevents-and-corrects-the-appearance-of-the-5-signs-of-aging-chine/",
+      "buyNote": "主渠道为品牌中国官网单品页（50ml）；区分 30ml/100ml 规格、一号红山茶花乳霜及库内 cr-chanel-sub（奢华精萃乳霜）；所有外链只作参考线索，不保证最终落点、实时库存或实时价",
+      "jdHref": null,
+      "jdLabel": null,
+      "tmallHref": null,
+      "tmallLabel": null,
+      "channels": [
+        {
+          "href": "https://www.chanel.cn/cn/skincare/p/140889/n1-de-chanel-serum-prevents-and-corrects-the-appearance-of-the-5-signs-of-aging-chine/",
+          "label": "品牌中国官网"
+        }
+      ],
+      "has_jd": false,
+      "has_tmall": false,
+      "has_both_jd_tmall": false,
+      "has_buyHref": true,
+      "missing_jd": true,
+      "missing_tmall": true
+    },
+    "source": {
+      "in_r29_data": false,
+      "in_r39_buy_map": false,
+      "in_r41_buy_map": false,
+      "r44_new": false,
+      "r44_upgrade": false
+    }
+  },
+  {
+    "id": "sr-decorte-liposome",
+    "product": "黛珂 DECORTÉ 肌源修护精华液（二代小紫瓶 75ml，区分旧版与 AQ 面霜）",
+    "cat": "serum",
+    "cat_label": "精华",
+    "board": "daily",
+    "board_label": "日常洁肤护肤",
+    "role": "多层脂质体保湿肌底调理精华",
+    "drawback": "含香精；版本与价格渠道差异大；缺独立公开人体随机对照试验",
+    "band": "b1000",
+    "band_label": "≈¥1000",
+    "price": "中国官网参考价 ¥1,000（75ml，以页面实时价为准）",
+    "actives": "多层脂质体（磷脂类）、透明质酸钠与植物提取物（以国行中文标签为准）",
+    "endpoint": "角质层长效保湿与水润肤感（品牌资料及成分原理为主）",
+    "cites": "黛珂 DECORTÉ官方单品页（75ml）；公开备案线索 国妆网备进字（浙）2023000239",
+    "official": "已核对公开备案／注册线索：国妆网备进字（浙）2023000239",
+    "channel": "品牌中国官网／京东自营／天猫官方旗舰",
+    "caution": "市面新旧版与跨境版价差显著，官方 50ml 与 75ml 及替换装易混淆，购买前务必核清 75ml 正装",
+    "suit": "干皮及换季缺水肌水前多层脂质体保湿打底参考",
+    "legacy": {
+      "framework": "v4.2",
+      "score": 4,
+      "parts": "E2·U2·V0·R−0·D−0·顶5·品牌",
+      "grade": "以品牌公开资料与配方原理为主，公开独立人体随机对照研究有限",
+      "E": 2,
+      "U": 2,
+      "V": 0,
+      "R": 0,
+      "D_penalty": 0,
+      "cap": 5,
+      "scoring_version_tag": null,
+      "evidence_path_note": "品牌",
+      "verdict": "weak",
+      "verdict_label": "证据有限(旧门)",
+      "recommend_gate": "S≥9 且 E≥6（旧门）；此标签只表达证据确定性，不等于实用选购结论",
+      "rescored_by": [],
+      "r27_note": null,
+      "r30_note": null,
+      "baseline_score": 4,
+      "baseline_parts": "E2·U2·V0·R−0·D−0·顶5·品牌",
+      "baseline_grade": "以品牌公开资料与配方原理为主，公开独立人体随机对照研究有限",
+      "baseline_E": 2,
+      "score_changed_by_rescore": false
+    },
+    "v5": {
+      "p_evaluated": false,
+      "p_status": "未完成实用评估",
+      "p_band": null,
+      "p_conf": null,
+      "d_case": false,
+      "d_tier": null,
+      "d_tier_canvas": null
+    },
+    "buy": {
+      "buyLabel": "品牌中国官网",
+      "buyHref": "https://cosmedecorte.com.cn/product/liposome/JVAN",
+      "buyNote": "主渠道为品牌中国官网单品页（75ml）；另附京东自营单瓶线索（¥893）；另附天猫官方旗舰单瓶线索（¥875）；区分 30ml/50ml/75ml 替换装、旧版保湿精华与库内 cr-decorte-aq（AQ 面霜）；所有外链只作参考线索，不保证最终落点、实时库存或实时价",
+      "jdHref": "https://union-click.jd.com/jdc?e=&p=JF8BATIJK1olWAMBVFtfAUsSCl8IGloUXwEDUF5fD08nRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoWAWgJH1sXWgIdDRsBVXtyWzRpQAkRCGMBLiwjW0txRxl7Rg1lUQoyUFheDk8WAm4LK1sUXAcDXVZUAEknB2lmGjUVVANsUwlUAUxABGdaH1wXVQMAUG5dCXtVbbeCsY2r7t-0z4f8nFdSUT04GmsVWw4FVFxYAU4VBGYJK1sdWTbV_fCLhO3DusXfqdklbTYBZG5tCHsUMzFmGlwTXAEHUQ0zVAISQTwOHF17XQcAVVlYDEgVM20JGlkXbTYyFwQ9CwtVYg5wQC5eH38BPAc7cTRcQWxxQAhFNH5iOlxfDy90Wy51WDoXH39LFgUYVnsXM28KG1wlXDY",
+      "jdLabel": "京东自营",
+      "tmallHref": "https://s.click.taobao.com/t?e=m%3D2%26s%3Dkw9p6CI6S3tw4vFB6t2Z2ueEDrYVVa64yK8Cckff7TVRAdhuF14FMXoRNpCvvFLKt4hWD5k2kjObBjBh3LodcDtMDMUFdHxs9v39cUD26lHuh7mWVLR%2B8oVwhIsr1DlAgb9ZeSZXs4q4cwH%2B61zAvI1ax1z77kzrOemaFM5tHHZ4CTHdso7N%2B96uf%2BrFHWySc59vLVZUh5JpUhZW7VLw5ur5ccTwm4PnprH%2BYLoLbBvN6kk108D95lokGvwLG7uQ9OmVMHwJWBTdiLAk0mk73tpdJZlsOxVIWdmdjPLKM1%2FPuQiguBCZlCGFCzYOOqAQ&union_lens=lensId:TAPI@1796134843@213f7a7d_1476_1a231fab548_3a53@01",
+      "tmallLabel": "天猫官方旗舰",
+      "channels": [
+        {
+          "href": "https://cosmedecorte.com.cn/product/liposome/JVAN",
+          "label": "品牌中国官网"
+        },
+        {
+          "href": "https://union-click.jd.com/jdc?e=&p=JF8BATIJK1olWAMBVFtfAUsSCl8IGloUXwEDUF5fD08nRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoWAWgJH1sXWgIdDRsBVXtyWzRpQAkRCGMBLiwjW0txRxl7Rg1lUQoyUFheDk8WAm4LK1sUXAcDXVZUAEknB2lmGjUVVANsUwlUAUxABGdaH1wXVQMAUG5dCXtVbbeCsY2r7t-0z4f8nFdSUT04GmsVWw4FVFxYAU4VBGYJK1sdWTbV_fCLhO3DusXfqdklbTYBZG5tCHsUMzFmGlwTXAEHUQ0zVAISQTwOHF17XQcAVVlYDEgVM20JGlkXbTYyFwQ9CwtVYg5wQC5eH38BPAc7cTRcQWxxQAhFNH5iOlxfDy90Wy51WDoXH39LFgUYVnsXM28KG1wlXDY",
+          "label": "京东自营"
+        },
+        {
+          "href": "https://s.click.taobao.com/t?e=m%3D2%26s%3Dkw9p6CI6S3tw4vFB6t2Z2ueEDrYVVa64yK8Cckff7TVRAdhuF14FMXoRNpCvvFLKt4hWD5k2kjObBjBh3LodcDtMDMUFdHxs9v39cUD26lHuh7mWVLR%2B8oVwhIsr1DlAgb9ZeSZXs4q4cwH%2B61zAvI1ax1z77kzrOemaFM5tHHZ4CTHdso7N%2B96uf%2BrFHWySc59vLVZUh5JpUhZW7VLw5ur5ccTwm4PnprH%2BYLoLbBvN6kk108D95lokGvwLG7uQ9OmVMHwJWBTdiLAk0mk73tpdJZlsOxVIWdmdjPLKM1%2FPuQiguBCZlCGFCzYOOqAQ&union_lens=lensId:TAPI@1796134843@213f7a7d_1476_1a231fab548_3a53@01",
+          "label": "天猫官方旗舰"
+        }
+      ],
+      "has_jd": true,
+      "has_tmall": true,
+      "has_both_jd_tmall": true,
+      "has_buyHref": true,
+      "missing_jd": false,
+      "missing_tmall": false
+    },
+    "source": {
+      "in_r29_data": false,
+      "in_r39_buy_map": false,
+      "in_r41_buy_map": false,
+      "r44_new": false,
+      "r44_upgrade": false
+    }
+  },
+  {
+    "id": "bl-chanel-no5-bodycreme",
+    "product": "香奈儿 CHANEL 五号柔肤身体乳霜（N°5 The Body Cream 150g）",
+    "cat": "bodylotion",
+    "cat_label": "身体乳",
+    "board": "daily",
+    "board_label": "日常洁肤护肤",
+    "role": "高香氛体验型润肤身体乳霜",
+    "drawback": "香精浓度高；无独立身体保湿临床优势；高溢价纯香氛身体霜",
+    "band": "b1000",
+    "band_label": "≈¥1000",
+    "price": "中国官网参考价 ¥960（150g，以页面实时价为准）",
+    "actives": "甘油、润肤酯类与香奈儿五号调香复配（全成分以中文包装标签为准）",
+    "endpoint": "日常身体保湿与香氛留香体验（成分原理与品牌资料为主）",
+    "cites": "香奈儿 CHANEL官方单品页（150g）；公开备案线索 国妆网备进字(沪)2025003114",
+    "official": "已核对公开备案／注册线索：国妆网备进字(沪)2025003114",
+    "channel": "品牌中国官网",
+    "caution": "高浓度香氛身体乳霜，主要价值在调香体验与基础润肤；香精敏感或湿疹肌慎用，勿混 200ml 润体乳液",
+    "suit": "健康皮肤、明确看重香奈儿五号留香与罐装润肤质感的高预算用户",
+    "legacy": {
+      "framework": "v4.2",
+      "score": 2,
+      "parts": "E1·U1·V0·R−0·D−0·顶5·品牌",
+      "grade": "以品牌公开资料与配方原理为主，公开独立人体随机对照研究有限",
+      "E": 1,
+      "U": 1,
+      "V": 0,
+      "R": 0,
+      "D_penalty": 0,
+      "cap": 5,
+      "scoring_version_tag": null,
+      "evidence_path_note": "品牌",
+      "verdict": "weak",
+      "verdict_label": "证据有限(旧门)",
+      "recommend_gate": "S≥9 且 E≥6（旧门）；此标签只表达证据确定性，不等于实用选购结论",
+      "rescored_by": [],
+      "r27_note": null,
+      "r30_note": null,
+      "baseline_score": 2,
+      "baseline_parts": "E1·U1·V0·R−0·D−0·顶5·品牌",
+      "baseline_grade": "以品牌公开资料与配方原理为主，公开独立人体随机对照研究有限",
+      "baseline_E": 1,
+      "score_changed_by_rescore": false
+    },
+    "v5": {
+      "p_evaluated": false,
+      "p_status": "未完成实用评估",
+      "p_band": null,
+      "p_conf": null,
+      "d_case": false,
+      "d_tier": null,
+      "d_tier_canvas": null
+    },
+    "buy": {
+      "buyLabel": "品牌中国官网",
+      "buyHref": "https://www.chanel.cn/cn/fragrance/p/105728/n5-the-body-cream/",
+      "buyNote": "主渠道为品牌中国官网单品页（150g）；区分五号润体乳液（200ml 瓶装）、五号沐浴露与香水/香精；所有外链只作参考线索，不保证最终落点、实时库存或实时价",
+      "jdHref": null,
+      "jdLabel": null,
+      "tmallHref": null,
+      "tmallLabel": null,
+      "channels": [
+        {
+          "href": "https://www.chanel.cn/cn/fragrance/p/105728/n5-the-body-cream/",
+          "label": "品牌中国官网"
+        }
+      ],
+      "has_jd": false,
+      "has_tmall": false,
+      "has_both_jd_tmall": false,
+      "has_buyHref": true,
+      "missing_jd": true,
+      "missing_tmall": true
+    },
+    "source": {
+      "in_r29_data": false,
+      "in_r39_buy_map": false,
+      "in_r41_buy_map": false,
+      "r44_new": false,
+      "r44_upgrade": false
+    }
+  },
+  {
+    "id": "cd-sisley-rituel-serum",
+    "product": "希思黎 Sisley Hair Rituel 赋活强韧健发精华（60ml，头皮免洗精华）",
+    "cat": "conditioner",
+    "cat_label": "护发素",
+    "board": "daily",
+    "board_label": "日常洁肤护肤",
+    "role": "头皮日常舒缓保湿与发丝强韧免洗精华",
+    "drawback": "高单价；含香精与精油；缺少独立人体头皮功效随机对照试验",
+    "band": "b1000",
+    "band_label": "≈¥1000",
+    "price": "中国官网参考价 ¥1,700（60ml，以页面实时价为准）",
+    "actives": "泛醇、精氨酸、矿物质复合物与植物提取物（以国行中文标签为准）",
+    "endpoint": "头皮保湿舒缓与发丝护理肤感（成分与品牌资料为主）",
+    "cites": "希思黎 Sisley官方单品页（60ml）",
+    "official": "进口普通化妆品（具体批号以国行中文包装标签为准）",
+    "channel": "品牌中国官网",
+    "caution": "属普通头皮免洗精华（非特殊用途化妆品或医疗品），仅作日常头皮保湿舒缓养护参考；含植物精油",
+    "suit": "注重头皮免洗精华调理质感的高预算日常护发消费者",
+    "legacy": {
+      "framework": "v4.2",
+      "score": 2,
+      "parts": "E1·U1·V0·R−0·D−0·顶5·品牌",
+      "grade": "以品牌公开资料与配方原理为主，公开独立人体随机对照研究有限",
+      "E": 1,
+      "U": 1,
+      "V": 0,
+      "R": 0,
+      "D_penalty": 0,
+      "cap": 5,
+      "scoring_version_tag": null,
+      "evidence_path_note": "品牌",
+      "verdict": "weak",
+      "verdict_label": "证据有限(旧门)",
+      "recommend_gate": "S≥9 且 E≥6（旧门）；此标签只表达证据确定性，不等于实用选购结论",
+      "rescored_by": [],
+      "r27_note": null,
+      "r30_note": null,
+      "baseline_score": 2,
+      "baseline_parts": "E1·U1·V0·R−0·D−0·顶5·品牌",
+      "baseline_grade": "以品牌公开资料与配方原理为主，公开独立人体随机对照研究有限",
+      "baseline_E": 1,
+      "score_changed_by_rescore": false
+    },
+    "v5": {
+      "p_evaluated": false,
+      "p_status": "未完成实用评估",
+      "p_band": null,
+      "p_conf": null,
+      "d_case": false,
+      "d_tier": null,
+      "d_tier_canvas": null
+    },
+    "buy": {
+      "buyLabel": "品牌中国官网",
+      "buyHref": "https://www.sisley.com.cn/detail?id=374",
+      "buyNote": "主渠道为品牌中国官网单品页（60ml）；区分同系列洗发露、赋活修护发膜及丰盈护发素；所有外链只作参考线索，不保证最终落点、实时库存或实时价",
+      "jdHref": null,
+      "jdLabel": null,
+      "tmallHref": null,
+      "tmallLabel": null,
+      "channels": [
+        {
+          "href": "https://www.sisley.com.cn/detail?id=374",
+          "label": "品牌中国官网"
+        }
+      ],
+      "has_jd": false,
+      "has_tmall": false,
+      "has_both_jd_tmall": false,
+      "has_buyHref": true,
+      "missing_jd": true,
+      "missing_tmall": true
+    },
+    "source": {
+      "in_r29_data": false,
+      "in_r39_buy_map": false,
+      "in_r41_buy_map": false,
+      "r44_new": false,
+      "r44_upgrade": false
+    }
+  },
+  {
+    "id": "cr-laprairie-caviar",
+    "product": "莱珀妮 La Prairie 鱼子精华琼贵丰盈面霜（备案名：鱼子精华琼贵紧致面霜 50ml）",
+    "cat": "cream",
+    "cat_label": "面霜",
+    "board": "daily",
+    "board_label": "日常洁肤护肤",
+    "role": "高奢滋润抗老外观与紧致保湿面霜",
+    "drawback": "单价高；含香精与传统防腐体系；缺少独立公开人体随机对照试验；油皮/痘肌易觉厚重",
+    "band": "b1000",
+    "band_label": "≈¥1000",
+    "price": "京东自营旗舰店参考快照 ¥4,360.5（50ml单瓶，以页面实时价为准）",
+    "actives": "鱼子精华提取物、活细胞复合成分及滋润保湿油脂基质（全成分与含量以国行中文标签为准）",
+    "endpoint": "保湿滋养与平滑紧致肤感外观（品牌资料及配方定位为主）",
+    "cites": "国行进口普通化妆品备案（国妆网备进字（沪）2023002005，备案名「莱珀妮鱼子精华琼贵紧致面霜」）及莱珀妮京东自营旗舰店 50ml 单瓶页面线索",
+    "official": "非特殊化妆品；已核对进口普通化妆品公开备案线索：国妆网备进字（沪）2023002005（备案名：莱珀妮鱼子精华琼贵紧致面霜）",
+    "channel": "LA PRAIRIE莱珀妮京东自营旗舰店（京东自营）",
+    "caution": "仅对应 50ml 正装单瓶（包装清单 50ml*1，国妆网备进字（沪）2023002005），注意区分轻盈版乳霜（Sheer）、琼贵眼霜及 15ml/100ml 规格；非品牌旗舰渠道低价分销品存在新旧版或质地混标风险，下单前务必核对包装标签与规格",
+    "suit": "预算充足、偏好丰润膏体封闭保湿感与奢华护肤体验的干性至中性肤质人群",
+    "legacy": {
+      "framework": "v4.2",
+      "score": 4,
+      "parts": "E2·U2·V0·R−0·D−0·顶5·品牌",
+      "grade": "以品牌公开资料与配方设计为主，公开独立同行评审人体随机对照试验有限",
+      "E": 2,
+      "U": 2,
+      "V": 0,
+      "R": 0,
+      "D_penalty": 0,
+      "cap": 5,
+      "scoring_version_tag": null,
+      "evidence_path_note": "品牌",
+      "verdict": "weak",
+      "verdict_label": "证据有限(旧门)",
+      "recommend_gate": "S≥9 且 E≥6（旧门）；此标签只表达证据确定性，不等于实用选购结论",
+      "rescored_by": [],
+      "r27_note": null,
+      "r30_note": null,
+      "baseline_score": 4,
+      "baseline_parts": "E2·U2·V0·R−0·D−0·顶5·品牌",
+      "baseline_grade": "以品牌公开资料与配方设计为主，公开独立同行评审人体随机对照试验有限",
+      "baseline_E": 2,
+      "score_changed_by_rescore": false
+    },
+    "v5": {
+      "p_evaluated": false,
+      "p_status": "未完成实用评估",
+      "p_band": null,
+      "p_conf": null,
+      "d_case": false,
+      "d_tier": null,
+      "d_tier_canvas": null
+    },
+    "buy": {
+      "buyLabel": "LA PRAIRIE莱珀妮京东自营旗舰店（京东自营）",
+      "buyHref": "https://union-click.jd.com/jdc?e=&p=JF8BAUUJK1olWAMBVF1ZDU0TCl8IGloUXwQGUl5dDE8nRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoWAW0MHVsVWQIdDRsBVUVTXDdWRCdBCF5SMQ4LBEh5AgEIKyhlPQJlJztbawJtCjlUEgdlX0JZAAhRBHsTBWwOH1oUXAUyVF9cCUoeC2YAGWsRW2gDOl5UDSUVAW9bG1pACFYKBlleXBgTM28JKxl7AFZDFw4FSxNDbTNcTgNFbQcyVFhVD0sVBmkAH18TXDYCXFpt3-K51eOuz-K_irSAZG5tC3snM284GGtLMwcFUFYNW0kVbTNBHhlFWgZAOl5cC0MSAWYOE2sXXAcAVm5tOBZTBmdsHQ1gOVBqJFgZAElXUy9va10cH3h8LAY4DSUVYh9IbF5eX2deAVhUVQB3ZTo4G2sVXwYFZF9t",
+      "buyNote": "主入口为 LA PRAIRIE莱珀妮京东自营旗舰店 50ml*1 单瓶（备案国妆网备进字（沪）2023002005，备案名莱珀妮鱼子精华琼贵紧致面霜）；商品页含礼物推广字样但包装清单实为 50ml*1 单瓶，不含套盒或小样；区分轻盈版乳霜、眼霜及非旗舰渠道低价混标品；外链为跳转快照，不保证最终落点、实时库存或实时价",
+      "jdHref": "https://union-click.jd.com/jdc?e=&p=JF8BAUUJK1olWAMBVF1ZDU0TCl8IGloUXwQGUl5dDE8nRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoWAW0MHVsVWQIdDRsBVUVTXDdWRCdBCF5SMQ4LBEh5AgEIKyhlPQJlJztbawJtCjlUEgdlX0JZAAhRBHsTBWwOH1oUXAUyVF9cCUoeC2YAGWsRW2gDOl5UDSUVAW9bG1pACFYKBlleXBgTM28JKxl7AFZDFw4FSxNDbTNcTgNFbQcyVFhVD0sVBmkAH18TXDYCXFpt3-K51eOuz-K_irSAZG5tC3snM284GGtLMwcFUFYNW0kVbTNBHhlFWgZAOl5cC0MSAWYOE2sXXAcAVm5tOBZTBmdsHQ1gOVBqJFgZAElXUy9va10cH3h8LAY4DSUVYh9IbF5eX2deAVhUVQB3ZTo4G2sVXwYFZF9t",
+      "jdLabel": "LA PRAIRIE莱珀妮京东自营旗舰店（京东自营）",
+      "tmallHref": null,
+      "tmallLabel": null,
+      "channels": [
+        {
+          "href": "https://union-click.jd.com/jdc?e=&p=JF8BAUUJK1olWAMBVF1ZDU0TCl8IGloUXwQGUl5dDE8nRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoWAW0MHVsVWQIdDRsBVUVTXDdWRCdBCF5SMQ4LBEh5AgEIKyhlPQJlJztbawJtCjlUEgdlX0JZAAhRBHsTBWwOH1oUXAUyVF9cCUoeC2YAGWsRW2gDOl5UDSUVAW9bG1pACFYKBlleXBgTM28JKxl7AFZDFw4FSxNDbTNcTgNFbQcyVFhVD0sVBmkAH18TXDYCXFpt3-K51eOuz-K_irSAZG5tC3snM284GGtLMwcFUFYNW0kVbTNBHhlFWgZAOl5cC0MSAWYOE2sXXAcAVm5tOBZTBmdsHQ1gOVBqJFgZAElXUy9va10cH3h8LAY4DSUVYh9IbF5eX2deAVhUVQB3ZTo4G2sVXwYFZF9t",
+          "label": "LA PRAIRIE莱珀妮京东自营旗舰店（京东自营）"
+        }
+      ],
+      "has_jd": true,
+      "has_tmall": false,
+      "has_both_jd_tmall": false,
+      "has_buyHref": true,
+      "missing_jd": false,
+      "missing_tmall": true
+    },
+    "source": {
+      "in_r29_data": false,
+      "in_r39_buy_map": false,
+      "in_r41_buy_map": false,
+      "r44_new": false,
+      "r44_upgrade": false
+    }
+  },
+  {
+    "id": "ba-lamer-treatment",
+    "product": "海蓝之谜 La Mer 修护精萃水（新版修护焕新精萃水 150ml）",
+    "cat": "basics",
+    "cat_label": "洁面水乳",
+    "board": "daily",
+    "board_label": "日常洁肤护肤",
+    "role": "润泽型保湿调理水前精华水",
+    "drawback": "单价高；质地偏润、大油皮或偏好极简水感人群未必适配；缺少独立公开人体随机对照试验",
+    "band": "b1000",
+    "band_label": "≈¥1000",
+    "price": "京东平台自营专区参考快照 ¥803.8（150ml单瓶，以页面实时价为准）",
+    "actives": "海藻发酵提取物、透明质酸钠与保湿多元醇（具体全成分以国行中文标签为准）",
+    "endpoint": "补水保湿与柔润打底肤感（以品牌公开资料及配方原理为主）",
+    "cites": "国行进口普通化妆品备案（国妆网备进字（沪）2024002112，备案名「海蓝之谜修护焕新精萃水」）及京东平台自营专区 150ml 单瓶页面线索",
+    "official": "非特殊化妆品；已核对进口普通化妆品公开备案线索：国妆网备进字（沪）2024002112（旧备案号国妆网备进字(沪)2023001769 已注销）",
+    "channel": "进口优选美妆京东自营专区（京东平台自营）",
+    "caution": "仅指新版修护焕新精萃水 150ml*1 正装单瓶，区分 100ml/200ml 规格及同品牌精华面霜（cr-lamer）、浓缩修护精华（sr-lamer-concentrate）；当前购买链为京东平台自营专区，外链为跳转快照",
+    "suit": "预算充足、换季或干敏倾向、希望在水乳步骤追求润泽保湿打底的人群",
+    "legacy": {
+      "framework": "v4.2",
+      "score": 4,
+      "parts": "E2·U2·V0·R−0·D−0·顶5·品牌",
+      "grade": "以品牌公开资料与保湿成分原理为主，独立公开人体随机对照试验有限",
+      "E": 2,
+      "U": 2,
+      "V": 0,
+      "R": 0,
+      "D_penalty": 0,
+      "cap": 5,
+      "scoring_version_tag": null,
+      "evidence_path_note": "品牌",
+      "verdict": "weak",
+      "verdict_label": "证据有限(旧门)",
+      "recommend_gate": "S≥9 且 E≥6（旧门）；此标签只表达证据确定性，不等于实用选购结论",
+      "rescored_by": [],
+      "r27_note": null,
+      "r30_note": null,
+      "baseline_score": 4,
+      "baseline_parts": "E2·U2·V0·R−0·D−0·顶5·品牌",
+      "baseline_grade": "以品牌公开资料与保湿成分原理为主，独立公开人体随机对照试验有限",
+      "baseline_E": 2,
+      "score_changed_by_rescore": false
+    },
+    "v5": {
+      "p_evaluated": false,
+      "p_status": "未完成实用评估",
+      "p_band": null,
+      "p_conf": null,
+      "d_case": false,
+      "d_tier": null,
+      "d_tier_canvas": null
+    },
+    "buy": {
+      "buyLabel": "进口优选美妆京东自营专区（京东平台自营）",
+      "buyHref": "https://union-click.jd.com/jdc?e=&p=JF8BATYJK1olWAMBUF5YDE8VBl8IGloXVAMFVllfCE4nRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoVCmoPGVwXXQMdDRsBVXtKXhxpXB13AGNGKgwFexJuBg98Yi51UQoyUFheDk8WAm4LK1sUXAcDXVZUAEknB2lmGjUVVANsUFcIXxxFC2YAH1MRVQ4EAW5dCXtFbbmHpI-C6lxSgdfs3sGi1NSszP6abQcyVFhVD0sVBmYIGlMUWzYCXFpt3-K51eOuz-K_irSAZG5tC3snM284GGtLMwdRXQpUCUhFbTNBHhlFBEFWOl5cCkoRA24NHWsXXAcAVm5tODhgZm5zEx9pFAFxElYgTU5lZgZTXVNXG1REXD8NaCUVWjQKTTpLWlN1JFZbex9TazU4G2sVXwYFZF9t",
+      "buyNote": "主入口为进口优选美妆京东自营专区 150ml*1瓶（备案国妆网备进字（沪）2024002112，非 LA MER 单品牌独立旗舰）；注意区分 100ml/200ml、30ml*5 组合及同品牌 cr-lamer 面霜；外链为跳转快照，不保证最终落点、实时库存与实时价",
+      "jdHref": "https://union-click.jd.com/jdc?e=&p=JF8BATYJK1olWAMBUF5YDE8VBl8IGloXVAMFVllfCE4nRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoVCmoPGVwXXQMdDRsBVXtKXhxpXB13AGNGKgwFexJuBg98Yi51UQoyUFheDk8WAm4LK1sUXAcDXVZUAEknB2lmGjUVVANsUFcIXxxFC2YAH1MRVQ4EAW5dCXtFbbmHpI-C6lxSgdfs3sGi1NSszP6abQcyVFhVD0sVBmYIGlMUWzYCXFpt3-K51eOuz-K_irSAZG5tC3snM284GGtLMwdRXQpUCUhFbTNBHhlFBEFWOl5cCkoRA24NHWsXXAcAVm5tODhgZm5zEx9pFAFxElYgTU5lZgZTXVNXG1REXD8NaCUVWjQKTTpLWlN1JFZbex9TazU4G2sVXwYFZF9t",
+      "jdLabel": "进口优选美妆京东自营专区（京东平台自营）",
+      "tmallHref": null,
+      "tmallLabel": null,
+      "channels": [
+        {
+          "href": "https://union-click.jd.com/jdc?e=&p=JF8BATYJK1olWAMBUF5YDE8VBl8IGloXVAMFVllfCE4nRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoVCmoPGVwXXQMdDRsBVXtKXhxpXB13AGNGKgwFexJuBg98Yi51UQoyUFheDk8WAm4LK1sUXAcDXVZUAEknB2lmGjUVVANsUFcIXxxFC2YAH1MRVQ4EAW5dCXtFbbmHpI-C6lxSgdfs3sGi1NSszP6abQcyVFhVD0sVBmYIGlMUWzYCXFpt3-K51eOuz-K_irSAZG5tC3snM284GGtLMwdRXQpUCUhFbTNBHhlFBEFWOl5cCkoRA24NHWsXXAcAVm5tODhgZm5zEx9pFAFxElYgTU5lZgZTXVNXG1REXD8NaCUVWjQKTTpLWlN1JFZbex9TazU4G2sVXwYFZF9t",
+          "label": "进口优选美妆京东自营专区（京东平台自营）"
+        }
+      ],
+      "has_jd": true,
+      "has_tmall": false,
+      "has_both_jd_tmall": false,
+      "has_buyHref": true,
+      "missing_jd": false,
+      "missing_tmall": true
+    },
+    "source": {
+      "in_r29_data": false,
+      "in_r39_buy_map": false,
+      "in_r41_buy_map": false,
+      "r44_new": false,
+      "r44_upgrade": false
+    }
+  },
+  {
+    "id": "sr-guerlain-abeille",
+    "product": "娇兰 Guerlain 帝皇蜂姿黄金复原蜜（50ml，区分双效精华与 30ml 规格）",
+    "cat": "serum",
+    "cat_label": "精华",
+    "board": "daily",
+    "board_label": "日常洁肤护肤",
+    "role": "轻油水混合质感保湿修护日常精华",
+    "drawback": "含香精及蜂蜜/蜂王浆相关提取物，对香精或蜂类衍生物敏感人群须慎试；缺少独立公开人体随机对照试验；包装版本与渠道价差大",
+    "band": "b1000",
+    "band_label": "≈¥1000",
+    "price": "官网参考价 ¥1,190；娇兰京东自营官方旗舰店参考快照 ¥1,130（50ml单瓶，以页面实时价为准）",
+    "actives": "黑蜂蜂蜜与蜂王浆提取物、甘油及保湿油相基质（全成分与占比以国行中文标签为准）",
+    "endpoint": "保湿润泽与平滑光泽肤感（以品牌公开资料为主）",
+    "cites": "娇兰中国官网单品页（https://www.guerlain.com.cn/p/abeille-royale-g062033conf-.html）；国行进口普通化妆品备案（国妆网备进字（沪）2024006671、国妆网备进字（沪）2026002209）及娇兰京东自营官方旗舰店 50ml 单瓶页面线索",
+    "official": "非特殊化妆品；已核对进口普通化妆品公开备案线索：国妆网备进字（沪）2024006671／国妆网备进字（沪）2026002209",
+    "channel": "娇兰中国官方网站 / 娇兰（Guerlain）京东自营官方旗舰店（京东自营）",
+    "caution": "仅指 50ml 单瓶（包装清单 50ml*1，限量或常规外盒仅包装差异）；注意区分 15ml/30ml 规格、双支装套盒、同系列双效精华及库内御廷兰花面霜（cr-guerlain-orchid）；外链为跳转快照",
+    "suit": "偏好水感带微油润度、接受花蜜香调的偏干至中性日常护肤人群",
+    "legacy": {
+      "framework": "v4.2",
+      "score": 4,
+      "parts": "E2·U2·V0·R−0·D−0·顶5·品牌",
+      "grade": "以品牌公开资料与保湿成分原理为主，独立公开人体随机对照试验有限",
+      "E": 2,
+      "U": 2,
+      "V": 0,
+      "R": 0,
+      "D_penalty": 0,
+      "cap": 5,
+      "scoring_version_tag": null,
+      "evidence_path_note": "品牌",
+      "verdict": "weak",
+      "verdict_label": "证据有限(旧门)",
+      "recommend_gate": "S≥9 且 E≥6（旧门）；此标签只表达证据确定性，不等于实用选购结论",
+      "rescored_by": [],
+      "r27_note": null,
+      "r30_note": null,
+      "baseline_score": 4,
+      "baseline_parts": "E2·U2·V0·R−0·D−0·顶5·品牌",
+      "baseline_grade": "以品牌公开资料与保湿成分原理为主，独立公开人体随机对照试验有限",
+      "baseline_E": 2,
+      "score_changed_by_rescore": false
+    },
+    "v5": {
+      "p_evaluated": false,
+      "p_status": "未完成实用评估",
+      "p_band": null,
+      "p_conf": null,
+      "d_case": false,
+      "d_tier": null,
+      "d_tier_canvas": null
+    },
+    "buy": {
+      "buyLabel": "娇兰中国官方网站",
+      "buyHref": "https://www.guerlain.com.cn/p/abeille-royale-g062033conf-.html",
+      "buyNote": "主渠道为娇兰中国官方网站单品页，另附娇兰京东自营官方旗舰店 50ml*1 单瓶（备案国妆网备进字（沪）2024006671／2026002209）；商品标题含礼物推广字样但包装清单明示 50ml*1 单瓶（不含小样或多瓶套组）；当前快照含艺术家限量版外包装，请区分 30ml 规格与双效精华；外链为跳转快照，不保证最终落点、实时库存或实时价",
+      "jdHref": "https://union-click.jd.com/jdc?e=&p=JF8BAVEJK1olXwEKVF5YDUsTAl8IGloWWQAHV15fAU0nRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoUB2kNGFsXVAAdDRsBVUVTXDdWRCdBCF5SMQ4LBEh5AgEIKwJ-BFZ7FigIalFHQzcSSxhDAFV6Fy5RBHsTBWwOH1oUXAUyVF9cCUoeC2YAGWsRW2gDOl5UDSUQC2dcGlpGD1ZQBlgNW0tDM28JKwh7iZ-0gOrc0f2M2s6cz8S8iqGKg_j70fKW1-SuK1olXQAKU15fDUIVBG0LEmsVVQIyg_fz3sex19aizOmXbTYyV25tOEsnAF9WdVoSWQRSVlwOZhdeBi1bGwJSMwYDVl9cAUseA18KGloXXzYyZDY-aBtAUwZeUycdJlZYVBkeahFLeD9SXBpnLlx-NDBfWxR0dxFOcw1gIFYAUDgLTjQnA18IGVsSbQcy",
+      "jdLabel": "娇兰（Guerlain）京东自营官方旗舰店（京东自营）",
+      "tmallHref": null,
+      "tmallLabel": null,
+      "channels": [
+        {
+          "href": "https://www.guerlain.com.cn/p/abeille-royale-g062033conf-.html",
+          "label": "娇兰中国官方网站"
+        },
+        {
+          "href": "https://union-click.jd.com/jdc?e=&p=JF8BAVEJK1olXwEKVF5YDUsTAl8IGloWWQAHV15fAU0nRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoUB2kNGFsXVAAdDRsBVUVTXDdWRCdBCF5SMQ4LBEh5AgEIKwJ-BFZ7FigIalFHQzcSSxhDAFV6Fy5RBHsTBWwOH1oUXAUyVF9cCUoeC2YAGWsRW2gDOl5UDSUQC2dcGlpGD1ZQBlgNW0tDM28JKwh7iZ-0gOrc0f2M2s6cz8S8iqGKg_j70fKW1-SuK1olXQAKU15fDUIVBG0LEmsVVQIyg_fz3sex19aizOmXbTYyV25tOEsnAF9WdVoSWQRSVlwOZhdeBi1bGwJSMwYDVl9cAUseA18KGloXXzYyZDY-aBtAUwZeUycdJlZYVBkeahFLeD9SXBpnLlx-NDBfWxR0dxFOcw1gIFYAUDgLTjQnA18IGVsSbQcy",
+          "label": "娇兰（Guerlain）京东自营官方旗舰店（京东自营）"
+        }
+      ],
+      "has_jd": true,
+      "has_tmall": false,
+      "has_both_jd_tmall": false,
+      "has_buyHref": true,
+      "missing_jd": false,
+      "missing_tmall": true
+    },
+    "source": {
+      "in_r29_data": false,
+      "in_r39_buy_map": false,
+      "in_r41_buy_map": false,
+      "r44_new": false,
+      "r44_upgrade": false
+    }
+  },
+  {
+    "id": "ba-pola-ba-lotion",
+    "product": "POLA 宝丽 B.A 碧艾化妆水（七代透亮焕活精华水 120ml）",
+    "cat": "basics",
+    "cat_label": "洁面水乳",
+    "board": "daily",
+    "board_label": "日常洁肤护肤",
+    "role": "高保湿型浓润化妆水（精华水定位）",
+    "drawback": "单价高；含香精与较高肤感润度；缺少独立公开人体随机对照试验；名称与清透版/臻红版及同系列乳液易混",
+    "band": "b1000",
+    "band_label": "≈¥1000",
+    "price": "POLA宝丽京东官方旗舰店及中国官网系列页参考价 ¥1,330（120ml单瓶）",
+    "actives": "品牌碧艾系列植物提取物与多元醇保湿体系（具体全成分以国行中文标签为准）",
+    "endpoint": "角质层补水润泽与光泽肤感（以品牌公开资料为主）",
+    "cites": "国行进口普通化妆品备案（国妆网备进字（沪）2025004704，备案名「宝丽碧艾透亮焕活精华水」）、POLA 中国官网碧艾护肤系列价目页及 POLA 宝丽京东官方旗舰店 120ml 单瓶页面线索",
+    "official": "非特殊化妆品；已核对进口普通化妆品公开备案线索：国妆网备进字（沪）2025004704（备案名：宝丽碧艾透亮焕活精华水）",
+    "channel": "POLA宝丽官方旗舰店（京东官方旗舰）",
+    "caution": "仅指七代黑 B.A 碧艾透亮焕活精华水 120ml 正装，须区分 60ml 小规格、B.A 清透化妆水（Immerse）、臻红（Red B.A）水、以及同品牌 B.A 乳液与既有库内 B.A 第7代面霜（cr-pola-ba）；外链为跳转快照",
+    "suit": "预算充足、偏好浓润高保湿水类且接受花香调的干性及中性肤质人群",
+    "legacy": {
+      "framework": "v4.2",
+      "score": 4,
+      "parts": "E2·U2·V0·R−0·D−0·顶5·品牌",
+      "grade": "以品牌公开资料与保湿成分原理为主，独立公开人体随机对照试验有限",
+      "E": 2,
+      "U": 2,
+      "V": 0,
+      "R": 0,
+      "D_penalty": 0,
+      "cap": 5,
+      "scoring_version_tag": null,
+      "evidence_path_note": "品牌",
+      "verdict": "weak",
+      "verdict_label": "证据有限(旧门)",
+      "recommend_gate": "S≥9 且 E≥6（旧门）；此标签只表达证据确定性，不等于实用选购结论",
+      "rescored_by": [],
+      "r27_note": null,
+      "r30_note": null,
+      "baseline_score": 4,
+      "baseline_parts": "E2·U2·V0·R−0·D−0·顶5·品牌",
+      "baseline_grade": "以品牌公开资料与保湿成分原理为主，独立公开人体随机对照试验有限",
+      "baseline_E": 2,
+      "score_changed_by_rescore": false
+    },
+    "v5": {
+      "p_evaluated": false,
+      "p_status": "未完成实用评估",
+      "p_band": null,
+      "p_conf": null,
+      "d_case": false,
+      "d_tier": null,
+      "d_tier_canvas": null
+    },
+    "buy": {
+      "buyLabel": "POLA宝丽官方旗舰店（京东官方旗舰）",
+      "buyHref": "https://union-click.jd.com/jdc?e=&p=JF8BAS4JK1olWAMBUVlYDUkQC18IGlscWQ8FUltdAUsVA19MRANLAjZbERscSkAJHTdNTwcKBlMdBgABFksWA2YMElwTWAYLVFxdFxJSXzI4Tx0XVXNrBlY_e0xwYi9wR1hROn5kNFJROE8RAGkMGloUXjYCVV9cCUIfCmcKK18TMwdsVFdYZh9ABWdaTFJBDlNXBAxUDR4nA244WjUVXAMCXFhcD3sWM28OE1wVXwMLUV5aDUknA2cMK4y889CO8orkopylgV84K1glbTYCZF1tViUWBD9cH1sSD2heHVsfW09KXwEIGlgdWQ8DVVltCkoWAW04K2sVNgNACyU7DApjeTpzRhN2NHQEBAsmVRJMRgpBRV57X1FUIgEIDUJrZW1qZi5OBUF9ZF5tCEkXBF8JKw",
+      "buyNote": "主入口为 POLA宝丽京东官方旗舰店 七代 B.A 透亮焕活精华水 120ml 单瓶（中国官网页尾直链官方店铺，国妆网备进字（沪）2025004704，价格与官网系列页 120ml ¥1,330 一致）；区分 60ml、清透水、臻红水与库内 B.A 面霜（cr-pola-ba）；外链为跳转快照",
+      "jdHref": "https://union-click.jd.com/jdc?e=&p=JF8BAS4JK1olWAMBUVlYDUkQC18IGlscWQ8FUltdAUsVA19MRANLAjZbERscSkAJHTdNTwcKBlMdBgABFksWA2YMElwTWAYLVFxdFxJSXzI4Tx0XVXNrBlY_e0xwYi9wR1hROn5kNFJROE8RAGkMGloUXjYCVV9cCUIfCmcKK18TMwdsVFdYZh9ABWdaTFJBDlNXBAxUDR4nA244WjUVXAMCXFhcD3sWM28OE1wVXwMLUV5aDUknA2cMK4y889CO8orkopylgV84K1glbTYCZF1tViUWBD9cH1sSD2heHVsfW09KXwEIGlgdWQ8DVVltCkoWAW04K2sVNgNACyU7DApjeTpzRhN2NHQEBAsmVRJMRgpBRV57X1FUIgEIDUJrZW1qZi5OBUF9ZF5tCEkXBF8JKw",
+      "jdLabel": "POLA宝丽官方旗舰店（京东官方旗舰）",
+      "tmallHref": null,
+      "tmallLabel": null,
+      "channels": [
+        {
+          "href": "https://union-click.jd.com/jdc?e=&p=JF8BAS4JK1olWAMBUVlYDUkQC18IGlscWQ8FUltdAUsVA19MRANLAjZbERscSkAJHTdNTwcKBlMdBgABFksWA2YMElwTWAYLVFxdFxJSXzI4Tx0XVXNrBlY_e0xwYi9wR1hROn5kNFJROE8RAGkMGloUXjYCVV9cCUIfCmcKK18TMwdsVFdYZh9ABWdaTFJBDlNXBAxUDR4nA244WjUVXAMCXFhcD3sWM28OE1wVXwMLUV5aDUknA2cMK4y889CO8orkopylgV84K1glbTYCZF1tViUWBD9cH1sSD2heHVsfW09KXwEIGlgdWQ8DVVltCkoWAW04K2sVNgNACyU7DApjeTpzRhN2NHQEBAsmVRJMRgpBRV57X1FUIgEIDUJrZW1qZi5OBUF9ZF5tCEkXBF8JKw",
+          "label": "POLA宝丽官方旗舰店（京东官方旗舰）"
+        }
+      ],
+      "has_jd": true,
+      "has_tmall": false,
+      "has_both_jd_tmall": false,
+      "has_buyHref": true,
+      "missing_jd": false,
+      "missing_tmall": true
+    },
+    "source": {
+      "in_r29_data": false,
+      "in_r39_buy_map": false,
+      "in_r41_buy_map": false,
+      "r44_new": false,
+      "r44_upgrade": false
+    }
+  },
+  {
+    "id": "cr-sisley-blackrose",
+    "product": "希思黎 Sisley 黑玫瑰焕采精华霜（50ml，区分黑玫瑰面膜与全能乳液）",
+    "cat": "cream",
+    "cat_label": "面霜",
+    "board": "daily",
+    "board_label": "日常洁肤护肤",
+    "role": "水包油轻润感日常保湿与柔滑肤感面霜",
+    "drawback": "单价高；含多种植物精油与芳香成分，极敏肌存在致敏风险；缺少独立大样本随机对照试验",
+    "band": "b1000",
+    "band_label": "≈¥1000",
+    "price": "官网参考价 ¥1,880 / 50ml；京东渠道快照 ¥1643.5（以页面实时价为准）",
+    "actives": "黑玫瑰水醇提取物、五月玫瑰精萃、乳木果与角鲨烷保湿基质（全成分以国行中文标签为准）",
+    "endpoint": "即时润泽与柔润光泽肤感外观（品牌配方定位与基础保湿评估为主）",
+    "cites": "希思黎官方单品页面（https://www.sisley.com.cn/detail?id=248）；国家药监局公开备案/注册线索（国妆网备进字(沪)2021003889）；品牌国内授权旗舰/自营渠道单品规格页面",
+    "official": "非特殊化妆品；已核备案号 国妆网备进字(沪)2021003889",
+    "channel": "希思黎中国官方网站 / SISLEY希思黎京东自营旗舰店（京东自营）",
+    "caution": "含植物精油及玫瑰香调，极敏肌建议先局部试用；注意区分黑玫瑰面膜（60ml）及全能乳液",
+    "suit": "偏好水润化水感肤质、无香精/精油不耐受史且预算充足的中性至偏干肤质",
+    "legacy": {
+      "framework": "v4.2",
+      "score": 4,
+      "parts": "E2·U2·V0·R−0·D−0·顶5·品牌",
+      "grade": "以品牌公开资料与配方定位为主，缺少独立公开人体随机对照试验",
+      "E": 2,
+      "U": 2,
+      "V": 0,
+      "R": 0,
+      "D_penalty": 0,
+      "cap": 5,
+      "scoring_version_tag": null,
+      "evidence_path_note": "品牌",
+      "verdict": "weak",
+      "verdict_label": "证据有限(旧门)",
+      "recommend_gate": "S≥9 且 E≥6（旧门）；此标签只表达证据确定性，不等于实用选购结论",
+      "rescored_by": [],
+      "r27_note": null,
+      "r30_note": null,
+      "baseline_score": 4,
+      "baseline_parts": "E2·U2·V0·R−0·D−0·顶5·品牌",
+      "baseline_grade": "以品牌公开资料与配方定位为主，缺少独立公开人体随机对照试验",
+      "baseline_E": 2,
+      "score_changed_by_rescore": false
+    },
+    "v5": {
+      "p_evaluated": false,
+      "p_status": "未完成实用评估",
+      "p_band": null,
+      "p_conf": null,
+      "d_case": false,
+      "d_tier": null,
+      "d_tier_canvas": null
+    },
+    "buy": {
+      "buyLabel": "希思黎中国官方网站",
+      "buyHref": "https://www.sisley.com.cn/detail?id=248",
+      "buyNote": "已验证希思黎中国官方网站单品页；另附SISLEY希思黎京东自营旗舰店 50ml*1 单瓶线索；电商跳转链接为跳转快照，下单前请以落地页实时库存、规格清单及价格为准",
+      "jdHref": "https://union-click.jd.com/jdc?e=&p=JF8BAWYJK1olWAcBUl5YD0gUA18IGloUWAUHVFZbD0InRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoWBmwNG1MTWg8dDRsBVUVTXDdWRCdBCF5SMQ4LBEh5AgEIKwl9GwV8Tgg8aj8NdBN8TV0VLnkCFD5RBHsTBWwOH1oUXAUyVF9cCUoeC2YAGWsRW2gDOl5UDSUWUWtcTl4cXAFWBgteCRwVM28JKxl7iY-_g-_x0MGo1_ChzPydiY2kZF9tCE0fBG8NGFsdWQIFVG5dAE8n1Mamzdezib-og-zfOHsnAF84K1slXjZcOl9aDkkUBWpYdQdcWEBcFxgCZksWAWkLGlsSWzYAVV9fCnsn3eK4fFIRAA8KASYCDEptUxYKfoWY7RdwJF5fCksGMwRPHjJtNGRBHRY7dSIXQB9yWlJiIG8CHTwUY01hBgEKfS9TFEIHKS4KTSJMADYIHFIlXTYCVl5aOEon",
+      "jdLabel": "SISLEY希思黎京东自营旗舰店（京东自营）",
+      "tmallHref": null,
+      "tmallLabel": null,
+      "channels": [
+        {
+          "href": "https://www.sisley.com.cn/detail?id=248",
+          "label": "希思黎中国官方网站"
+        },
+        {
+          "href": "https://union-click.jd.com/jdc?e=&p=JF8BAWYJK1olWAcBUl5YD0gUA18IGloUWAUHVFZbD0InRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoWBmwNG1MTWg8dDRsBVUVTXDdWRCdBCF5SMQ4LBEh5AgEIKwl9GwV8Tgg8aj8NdBN8TV0VLnkCFD5RBHsTBWwOH1oUXAUyVF9cCUoeC2YAGWsRW2gDOl5UDSUWUWtcTl4cXAFWBgteCRwVM28JKxl7iY-_g-_x0MGo1_ChzPydiY2kZF9tCE0fBG8NGFsdWQIFVG5dAE8n1Mamzdezib-og-zfOHsnAF84K1slXjZcOl9aDkkUBWpYdQdcWEBcFxgCZksWAWkLGlsSWzYAVV9fCnsn3eK4fFIRAA8KASYCDEptUxYKfoWY7RdwJF5fCksGMwRPHjJtNGRBHRY7dSIXQB9yWlJiIG8CHTwUY01hBgEKfS9TFEIHKS4KTSJMADYIHFIlXTYCVl5aOEon",
+          "label": "SISLEY希思黎京东自营旗舰店（京东自营）"
         }
       ],
       "has_jd": true,

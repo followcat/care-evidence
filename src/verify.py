@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import ast
 import hashlib
 import html
 import json
@@ -12,6 +13,8 @@ from pathlib import Path
 
 from guide_builder.schema import SchemaError, load_config, load_products
 from guide_builder.viewmodel import (
+    FORBIDDEN_PUBLIC_TERMS,
+    SCENES,
     build_catalog_item,
     extract_buy_channels,
     find_forbidden_terms,
@@ -104,6 +107,32 @@ def validate_jsonl(products: list[dict], problems: list[tuple]) -> bool:
 def check_no_root_absolute_links(raw_html: str, label: str, problems: list[tuple]) -> None:
     if re.search(r'(?:href|src)\s*=\s*["\']/(?!/)', raw_html):
         problems.append((label, "root_absolute_path", "found leading / href or src"))
+
+
+def load_deploy_forbidden_terms(script_path: Path) -> tuple[str, ...] | None:
+    """Safely parse FORBIDDEN_PUBLIC_TERMS from deploy/validate-local-repo.py without executing it."""
+    try:
+        tree = ast.parse(script_path.read_text(encoding="utf-8"), filename=str(script_path))
+    except (OSError, UnicodeDecodeError, SyntaxError):
+        return None
+    for node in tree.body:
+        target_names: list[str] = []
+        value_node = None
+        if isinstance(node, ast.Assign):
+            target_names = [t.id for t in node.targets if isinstance(t, ast.Name)]
+            value_node = node.value
+        elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+            target_names = [node.target.id]
+            value_node = node.value
+        if "FORBIDDEN_PUBLIC_TERMS" in target_names and value_node is not None:
+            try:
+                val = ast.literal_eval(value_node)
+            except (ValueError, SyntaxError):
+                return None
+            if isinstance(val, (tuple, list, set, frozenset)) and all(isinstance(x, str) for x in val):
+                return tuple(val)
+            return None
+    return None
 
 
 def main() -> int:
@@ -243,11 +272,41 @@ def main() -> int:
             if counts.get("total") != len(products) or counts.get("daily") != daily_count or counts.get("rx") != rx_count:
                 problems.append(("catalog", "counts_mismatch", counts))
 
+            expected_luxury_count = sum(
+                1 for r in products if r["board"] == "daily" and r["band"] == "b1000"
+            )
+            facets = catalog.get("facets") or {}
+            scene_facets = facets.get("scenes")
+            expected_scene_ids = [sc["id"] for sc in SCENES]
+            if not isinstance(scene_facets, list):
+                problems.append(("catalog", "scenes_not_list", type(scene_facets).__name__))
+            else:
+                actual_scene_ids = [sc.get("id") for sc in scene_facets if isinstance(sc, dict)]
+                if actual_scene_ids != expected_scene_ids:
+                    problems.append(("catalog", "scenes_order_mismatch", actual_scene_ids))
+                if not actual_scene_ids or actual_scene_ids[-1] != "luxury-select":
+                    problems.append(("catalog", "luxury_select_not_last_scene", actual_scene_ids))
+                luxury_facet = next(
+                    (sc for sc in scene_facets if isinstance(sc, dict) and sc.get("id") == "luxury-select"),
+                    None,
+                )
+                if not luxury_facet or luxury_facet.get("label") != "高端／专柜精选":
+                    problems.append(("catalog", "luxury_select_meta_mismatch", luxury_facet))
+                elif luxury_facet.get("count") != expected_luxury_count:
+                    problems.append(
+                        (
+                            "catalog",
+                            "luxury_select_count_mismatch",
+                            (luxury_facet.get("count"), expected_luxury_count),
+                        )
+                    )
+
             cat_items = catalog.get("items")
             if not isinstance(cat_items, list) or len(cat_items) != len(products):
                 problems.append(("catalog", "items_length", len(cat_items) if isinstance(cat_items, list) else type(cat_items).__name__))
             else:
                 seen_cat_ids = set()
+                scene_actual_counts: dict[str, int] = {sid: 0 for sid in expected_scene_ids}
                 for item in cat_items:
                     pid = item.get("id") if isinstance(item, dict) else None
                     if pid not in by_id or pid in seen_cat_ids:
@@ -257,12 +316,36 @@ def main() -> int:
                     expected_item = build_catalog_item(by_id[pid])
                     if item != expected_item:
                         problems.append(("catalog", "item_viewmodel_mismatch", pid))
-                    if item.get("board") == "rx" and item.get("scenes"):
+                    item_scenes = item.get("scenes") or []
+                    if item.get("board") == "rx" and item_scenes:
                         problems.append(("catalog", "rx_has_daily_scenes", pid))
+                    is_luxury = item.get("board") == "daily" and item.get("band") == "b1000"
+                    has_luxury_scene = "luxury-select" in item_scenes
+                    if is_luxury != has_luxury_scene:
+                        problems.append(
+                            (
+                                "catalog",
+                                "luxury_select_membership_mismatch",
+                                (pid, is_luxury, has_luxury_scene),
+                            )
+                        )
+                    for sid in item_scenes:
+                        scene_actual_counts[sid] = scene_actual_counts.get(sid, 0) + 1
                     if pid == "cr-skii-skinpower" and "美白" in json.dumps(item, ensure_ascii=False):
                         problems.append(("compliance", "skii_whitening_claim_in_index", pid))
                     if item.get("practicalBadge", "").startswith("对照·"):
                         problems.append(("catalog", "stale_practical_badge_prefix", pid))
+
+                if isinstance(scene_facets, list):
+                    for sc in scene_facets:
+                        if isinstance(sc, dict) and sc.get("count") != scene_actual_counts.get(sc.get("id"), 0):
+                            problems.append(
+                                (
+                                    "catalog",
+                                    "scene_facet_count_mismatch",
+                                    (sc.get("id"), sc.get("count"), scene_actual_counts.get(sc.get("id"), 0)),
+                                )
+                            )
 
     # 5. Verify dist/data/meta.json
     meta_path = DIST / "data" / "meta.json"
@@ -359,6 +442,29 @@ def main() -> int:
         print(pid, "ok" if not pid_problems else pid_problems)
 
     # 7. Scan ALL user-visible dist/ files (excluding authoritative dist/data/products.json)
+    if not FORBIDDEN_PUBLIC_TERMS:
+        problems.append(("compliance", "empty_forbidden_terms", "FORBIDDEN_PUBLIC_TERMS must not be empty"))
+
+    validate_repo_path = ROOT / "deploy" / "validate-local-repo.py"
+    if validate_repo_path.is_file():
+        deploy_terms = load_deploy_forbidden_terms(validate_repo_path)
+        if deploy_terms is None:
+            problems.append(("compliance", "deploy_forbidden_terms_unparseable", str(validate_repo_path)))
+        else:
+            expected_terms = set(FORBIDDEN_PUBLIC_TERMS)
+            actual_terms = set(deploy_terms)
+            if actual_terms != expected_terms:
+                problems.append((
+                    "compliance",
+                    "forbidden_terms_drift",
+                    {
+                        "missing_in_deploy": sorted(expected_terms - actual_terms),
+                        "extra_in_deploy": sorted(actual_terms - expected_terms),
+                    },
+                ))
+            else:
+                print(f"deploy forbidden terms synced: yes terms={len(expected_terms)}")
+
     forbidden_hits: list[tuple[str, list[str]]] = []
     for path in sorted(DIST.rglob("*")):
         if not path.is_file():

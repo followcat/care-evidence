@@ -116,6 +116,11 @@ SCENES = (
         "label": "防蛀抗敏牙膏",
         "subtitle": "含氟防蛀与抗敏护龈",
     },
+    {
+        "id": "luxury-select",
+        "label": "高端／专柜精选",
+        "subtitle": "专柜奢护与高预算线",
+    },
 )
 
 BARRIER_KEYWORDS = (
@@ -507,7 +512,9 @@ def clean_buy_note(raw_note: Any) -> str:
 
     out_clauses: list[str] = []
     for clause in (c.strip() for c in text.split("；") if c.strip()):
-        if re.match(r"^2026-11-(?:26|30)\s+购买链证据更新[：:]", clause):
+        if re.match(r"^2026-11-(?:26|30)\s+购买链证据更新[：:]", clause) or re.search(
+            r"失效主链已按.*替换", clause
+        ):
             if "原主链已失效/下架" in clause:
                 out_clauses.append("原参考链接已失效或下架，暂未核到稳定的官方或自营渠道")
             continue
@@ -522,15 +529,19 @@ def clean_buy_note(raw_note: Any) -> str:
         if re.match(r"^购买前复核版本与实时价", clause):
             continue
 
-        # Preserve AD-9 2026-12-01 consumer caveats without timestamp boilerplate.
-        clause = re.sub(r"^2026-12-01\s+购买链证据更新[：:]\s*", "", clause)
+        # Preserve dated consumer caveats (AD-9 2026-12-01 and later) without timestamp boilerplate.
+        clause = re.sub(
+            r"^20\d{2}-\d{2}-\d{2}(?:\s+[^：:；;]{0,20}(?:更新|核验)[：:]?|[：:])\s*",
+            "",
+            clause,
+        )
         clause = re.sub(r"^保留原京东品牌聚合链[，,]追加\s*", "另附", clause)
         clause = re.sub(r"^补入", "另附", clause)
         clause = re.sub(r"[，,]?\s*证据见本站方法说明$", "", clause)
         clause = clause.replace("现有参考价区间维持不变，", "参考价区间仅作预算参考，")
 
-        # Strip date & timezone stamps (including internal 2026-11-* checks).
-        clause = re.sub(r"2026-11-\d{2}\s*核到", "", clause)
+        # Strip date & timezone stamps (including internal 20\d{2}-\d{2}-\d{2} checks).
+        clause = re.sub(r"20\d{2}-\d{2}-\d{2}\s*核到", "", clause)
         clause = re.sub(r"[（(]\s*20\d{2}-\d{2}-\d{2}\s+Asia/(?:Shanghai|Hong_Kong)\s*[）)]", "", clause)
         clause = re.sub(r"\s*[·•]\s*20\d{2}-\d{2}-\d{2}(?:\s+Asia/(?:Shanghai|Hong_Kong))?", "", clause)
         clause = re.sub(r"haina\s*[／/]\s*20\d{2}-\d{2}-\d{2}\s+Asia/(?:Shanghai|Hong_Kong)[：:]\s*", "", clause)
@@ -623,6 +634,9 @@ def derive_scenes(rec: dict[str, Any]) -> list[str]:
         ).lower()
         if any(kw in blob for kw in BARRIER_KEYWORDS):
             scenes.append("barrier-repair")
+
+    if rec.get("band") == "b1000":
+        scenes.append("luxury-select")
 
     return scenes
 
