@@ -11,6 +11,11 @@ import re
 import sys
 from pathlib import Path
 
+from guide_builder.formulation import (
+    FormulationError,
+    build_formulation_index,
+    load_formulation_bundle,
+)
 from guide_builder.schema import SchemaError, load_config, load_products
 from guide_builder.viewmodel import (
     FORBIDDEN_PUBLIC_TERMS,
@@ -25,6 +30,7 @@ DATA_PATH = ROOT / "data" / "products.json"
 JSONL_PATH = ROOT / "data" / "products.jsonl"
 CONFIG_PATH = ROOT / "src" / "config.json"
 WEB_DIR = ROOT / "src" / "web"
+FORMULATION_DIR = ROOT / "data" / "formulation"
 DIST = ROOT / "dist"
 
 REQUIRED_WEB_ASSETS = (
@@ -185,6 +191,8 @@ def main() -> int:
         ):
             if token not in index_raw:
                 problems.append(("index", "missing_token", token))
+        if FORMULATION_DIR.is_dir() and 'href="formulation/index.html"' not in index_raw:
+            problems.append(("index", "missing_formulation_link", "formulation/index.html"))
         if "日常流" in index_raw:
             problems.append(("index", "stale_copy", "日常流"))
 
@@ -205,6 +213,8 @@ def main() -> int:
         ):
             if token not in about_raw:
                 problems.append(("about", "missing_token", token))
+        if FORMULATION_DIR.is_dir() and 'href="../formulation/index.html"' not in about_raw:
+            problems.append(("about", "missing_formulation_link", "../formulation/index.html"))
 
     # 2. Verify dist/assets match src/web and include all required ES/CSS modules
     expected_assets = sorted(p for p in WEB_DIR.iterdir() if p.is_file() and p.suffix in {".js", ".css"}) if WEB_DIR.is_dir() else []
@@ -347,6 +357,97 @@ def main() -> int:
                                 )
                             )
 
+    # 4b. Verify the additive formulation page and derived index
+    formulation_index = None
+    formulation_bundle = None
+    formulation_failed = False
+    formulation_json_bytes = b""
+    formulation_json_sha = ""
+    try:
+        formulation_bundle = load_formulation_bundle(FORMULATION_DIR)
+        if formulation_bundle is not None:
+            formulation_index = build_formulation_index(products, formulation_bundle)
+    except FormulationError as exc:
+        formulation_failed = True
+        problems.append(("formulation", "derive_error", str(exc)))
+
+    formulation_page = DIST / "formulation" / "index.html"
+    formulation_json_path = DIST / "data" / "formulation-index.json"
+    if not formulation_failed and formulation_index is None:
+        if formulation_page.exists() or formulation_json_path.exists():
+            problems.append(("formulation", "unexpected_outputs", "没有配方数据层但存在配方产物"))
+        print("formulation page: skipped（没有 data/formulation）")
+    elif formulation_index is not None:
+        if not formulation_json_path.is_file():
+            problems.append(("formulation", "index_missing", str(formulation_json_path)))
+        else:
+            try:
+                formulation_json_bytes = formulation_json_path.read_bytes()
+                formulation_json_sha = hashlib.sha256(formulation_json_bytes).hexdigest()
+                written_index = json.loads(formulation_json_bytes.decode("utf-8"))
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+                problems.append(("formulation", "index_unreadable", str(exc)))
+            else:
+                if written_index != formulation_index:
+                    problems.append(("formulation", "index_mismatch", "派生索引与数据层不一致"))
+
+        if not formulation_page.is_file() or formulation_page.stat().st_size == 0:
+            problems.append(("formulation", "page_missing", str(formulation_page)))
+        else:
+            formulation_raw = formulation_page.read_text(encoding="utf-8")
+            check_no_root_absolute_links(formulation_raw, "formulation", problems)
+            for token in (
+                'href="../assets/style.css"',
+                'href="../index.html"',
+                'href="../about/index.html"',
+                "配方与多标准评价",
+                "六个相互独立的标准",
+                "不是单一总分",
+                "未知",
+                "冲突",
+                formulation_index["schemaVersion"],
+                formulation_index["rubricVersion"],
+            ):
+                if token not in formulation_raw:
+                    problems.append(("formulation", "missing_token", token))
+            for evidence_type in formulation_index["evidenceTypes"]:
+                if evidence_type["label"] not in formulation_raw:
+                    problems.append(("formulation", "missing_evidence_legend", evidence_type["id"]))
+            if any(not dim["evidenceTypes"] for obj in formulation_index["objects"] for dim in obj["dimensions"]):
+                if "无适用证据" not in formulation_raw:
+                    problems.append(("formulation", "missing_empty_evidence_label", "无适用证据"))
+            uncertainty_labels = {
+                dim["uncertaintyLabel"]
+                for obj in formulation_index["objects"]
+                for dim in obj["dimensions"]
+            }
+            for label in uncertainty_labels:
+                if f"不确定性：{label}" not in formulation_raw:
+                    problems.append(("formulation", "missing_uncertainty_label", label))
+            if "knowledge_status" in formulation_raw.lower():
+                problems.append(("formulation", "record_status_present", "knowledge_status"))
+            for obj in formulation_index["objects"]:
+                expected_link = '<a href="../p/{}/index.html">'.format(obj["productId"])
+                if expected_link not in formulation_raw:
+                    problems.append(("formulation", "missing_object_link", obj["productId"]))
+                formula = formulation_bundle["formula_by_product"].get(obj["productId"])
+                evaluation = (
+                    formulation_bundle["evaluation_by_formula"].get(formula["id"])
+                    if formula is not None
+                    else None
+                )
+                provenance_types = ((evaluation or {}).get("provenance") or {}).get("evidence_types") or []
+                if "direct_product" not in provenance_types:
+                    for dim in obj["dimensions"]:
+                        if "direct_product" in dim["evidenceTypes"]:
+                            problems.append(("formulation", "direct_product_overclaim", obj["productId"]))
+                            break
+        print(
+            "formulation index consistent: "
+            f"objects={len(formulation_index['objects'])} "
+            f"sha256={formulation_json_sha[:12]} bytes={len(formulation_json_bytes)}"
+        )
+
     # 5. Verify dist/data/meta.json
     meta_path = DIST / "data" / "meta.json"
     meta_ok = False
@@ -364,6 +465,15 @@ def main() -> int:
                 and meta.get("catalogIndexBytes") == len(catalog_bytes)
                 and meta.get("generatedBy") == "src/build.py"
             )
+            if formulation_index is not None:
+                meta_ok = meta_ok and (
+                    meta.get("formulationSchemaVersion") == formulation_index["schemaVersion"]
+                    and meta.get("formulationRubricVersion") == formulation_index["rubricVersion"]
+                    and meta.get("formulationBatchId") == formulation_index["batch"]["id"]
+                    and meta.get("formulationMemberCount") == formulation_index["counts"]["batchMembers"]
+                    and meta.get("formulationIndexSha256") == formulation_json_sha
+                    and meta.get("formulationIndexBytes") == len(formulation_json_bytes)
+                )
         except (OSError, UnicodeDecodeError, json.JSONDecodeError):
             meta_ok = False
     print("dist meta consistent:", meta_ok)
@@ -384,7 +494,11 @@ def main() -> int:
         rec = by_id[pid]
         raw = (detail_root / pid / "index.html").read_text(encoding="utf-8")
         check_no_root_absolute_links(raw, f"detail:{pid}", problems)
-        if 'href="../../assets/style.css"' not in raw or 'href="../../about/index.html"' not in raw or '../../assets/url_sync.js' not in raw:
+        if (
+            'href="../../assets/style.css"' not in raw
+            or 'href="../../about/index.html"' not in raw
+            or '../../assets/url_sync.js' not in raw
+        ):
             problems.append((pid, "detail_relative_paths", pid))
 
         decision_pos = raw.find('class="decision-zone"')

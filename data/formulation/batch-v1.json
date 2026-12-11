@@ -1,0 +1,1293 @@
+{
+  "schema_version": "formulation.schema.v1",
+  "record_type": "batch",
+  "id": "batch-v29-a2-populated",
+  "batch_version": "formulation.batch.v1",
+  "status": "complete",
+  "size_target": 12,
+  "selection_rule": {
+    "categories": [
+      "cream",
+      "bodylotion",
+      "sunscreen"
+    ],
+    "require_actives": true,
+    "require_any_evidence": true,
+    "deterministic_sort": "id_asc",
+    "notes": "Candidate pool: existing data/products.json objects in cream/bodylotion/sunscreen with non-empty actives and non-empty cites or official evidence. Order: the 7 acceptance priority/example ids first when they qualify, then a deterministic category round-robin in the declared category order taking the lowest remaining id in each category until 12 slots are filled. Final members are sorted by product_id ascending. Complete here means deterministic membership, not knowledge completeness."
+  },
+  "members": [
+    {
+      "product_id": "bl-biaoting-vit-e",
+      "category": "bodylotion",
+      "inclusion_reason": "Deterministic category round-robin fill: first unused bodylotion by id ascending after the priority set; simple humectant/occlusive formula and filing lead.",
+      "source_refs": [
+        "src-library-bl-biaoting-vit-e"
+      ],
+      "status": "included"
+    },
+    {
+      "product_id": "bl-chanel-no5-bodycreme",
+      "category": "bodylotion",
+      "inclusion_reason": "Deterministic category round-robin fill: next unused bodylotion by id ascending after the priority set; official/filing identity plus fragrance caveat.",
+      "source_refs": [
+        "src-library-bl-chanel-no5-bodycreme"
+      ],
+      "status": "included"
+    },
+    {
+      "product_id": "cr-aestura",
+      "category": "cream",
+      "inclusion_reason": "Deterministic category round-robin fill: first unused cream by id ascending after the priority set; brand clinical narrative only.",
+      "source_refs": [
+        "src-library-cr-aestura"
+      ],
+      "status": "included"
+    },
+    {
+      "product_id": "cr-atopalm-mle",
+      "category": "cream",
+      "inclusion_reason": "Deterministic category round-robin fill: next unused cream by id ascending after the priority set; product-specific 60-person study.",
+      "source_refs": [
+        "src-library-cr-atopalm-mle"
+      ],
+      "status": "included"
+    },
+    {
+      "product_id": "cr-cerave-c",
+      "category": "bodylotion",
+      "inclusion_reason": "Priority/example id from the acceptance list; a bodylotion with ceramide barrier-lipid positioning and adjacent human studies.",
+      "source_refs": [
+        "src-library-cr-cerave-c"
+      ],
+      "status": "included"
+    },
+    {
+      "product_id": "cr-cetaphil-ml",
+      "category": "cream",
+      "inclusion_reason": "Priority/example id from the acceptance list; a cream with a registered adapalene split-face trial and limited public results.",
+      "source_refs": [
+        "src-library-cr-cetaphil-ml"
+      ],
+      "status": "included"
+    },
+    {
+      "product_id": "cr-curel",
+      "category": "cream",
+      "inclusion_reason": "Priority/example id from the acceptance list; a cream with non-empty actives and evidence. Included despite an open pseudo-ceramide concentration/version conflict, which is recorded rather than hidden.",
+      "source_refs": [
+        "src-library-cr-curel"
+      ],
+      "status": "included"
+    },
+    {
+      "product_id": "cr-lrp-lipikar-apm",
+      "category": "bodylotion",
+      "inclusion_reason": "Priority/example id from the acceptance list; a bodylotion with product-line RCT/registry clues.",
+      "source_refs": [
+        "src-library-cr-lrp-lipikar-apm"
+      ],
+      "status": "included"
+    },
+    {
+      "product_id": "cr-neutrogena-hbwg",
+      "category": "cream",
+      "inclusion_reason": "Priority/example id from the acceptance list; a cream with a direct-product trial and an official page, both carrying version limitations.",
+      "source_refs": [
+        "src-library-cr-neutrogena-hbwg"
+      ],
+      "status": "included"
+    },
+    {
+      "product_id": "cr-winona2",
+      "category": "cream",
+      "inclusion_reason": "Priority/example id from the acceptance list; a cream with a 35-person second-generation split-face study.",
+      "source_refs": [
+        "src-library-cr-winona2"
+      ],
+      "status": "included"
+    },
+    {
+      "product_id": "ss-allie",
+      "category": "sunscreen",
+      "inclusion_reason": "Deterministic category round-robin fill: first unused sunscreen by id ascending after the priority set; no batch-specific INCI or SPF/PFA disclosure, so the formula record stays unknown.",
+      "source_refs": [
+        "src-library-ss-allie"
+      ],
+      "status": "included"
+    },
+    {
+      "product_id": "ss-mentholatum",
+      "category": "sunscreen",
+      "inclusion_reason": "Priority/example id from the acceptance list; a sunscreen with an NIFDC efficacy disclosure and patch-test summary.",
+      "source_refs": [
+        "src-library-ss-mentholatum"
+      ],
+      "status": "included"
+    }
+  ],
+  "excluded": [
+    {
+      "product_id": "bl-johnson-milk",
+      "category": "bodylotion",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "bl-mustela-hydra",
+      "category": "bodylotion",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "bl-qv-cream",
+      "category": "bodylotion",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-aveeno-eczema",
+      "category": "bodylotion",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-aveeno-oat",
+      "category": "bodylotion",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-avene-cica",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-avene-tol",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-avene-tri",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-binsis",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-bioderma-atoderm",
+      "category": "bodylotion",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-bioderma-atoface",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-bonajher",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-calamine",
+      "category": "bodylotion",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-cerave-baby",
+      "category": "bodylotion",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-cerave-ointment",
+      "category": "bodylotion",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-cetaphil",
+      "category": "bodylotion",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-cetaphil-4d",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-chanel-sub",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-chuangfukang-liq",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-chuangfukang-pad",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-clinique-moisture-surge",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-cpb-la",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-curel-body-milk",
+      "category": "bodylotion",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-dabao",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-decorte-aq",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-dior-prestige",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-drg-red",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-drjart-ceramidin",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-drwu",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-drwu-urea",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-edri-col",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-elt-barrier",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-estee-supreme",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-eucerin-face5",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-eucerin-ph5-bl",
+      "category": "bodylotion",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-eucerin-urea10",
+      "category": "bodylotion",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-firs-ha",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-fulejia-smear",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-fuqing-gel",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-guerlain-orchid",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-guyu-glab",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-handu-urea",
+      "category": "bodylotion",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-hr-black",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-illiyoon-ato",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-jz-cer-body",
+      "category": "bodylotion",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-kefumei-r",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-kexin-skin",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-kiehls-ultra",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-kiehls-ultra-oilfree",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-lamer",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-lancome-absolue",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-laneige-sleep",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-laneige-wb-gel",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-laprairie-caviar",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-loreal-revitalift",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-lrp-cic",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-lrp-effh",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-lrp-lipikar-urea",
+      "category": "bodylotion",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-mayinglong-urea",
+      "category": "bodylotion",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-mibeier-repair",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-naturium-nia5",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-newliann",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-nivea-creme",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-nivea-soft",
+      "category": "bodylotion",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-olay-body-nia",
+      "category": "bodylotion",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-olay-regenerist-red",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-olay-signal",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-pechoin-emerald",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-physiogel-dmt",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-pibao-soothing",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-pola-ba",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-proya-ruby-cream",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-pufuqing",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-qichu-embryo-3",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-qili-urea",
+      "category": "bodylotion",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-roundlab-dokdo",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-sanyi-urea",
+      "category": "bodylotion",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-sebamed-face",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-shiseido-bio-performance",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-sisley-blackrose",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-sisley-ec",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-skii-skinpower",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-skinceuticals-age",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-soonjung-2x",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-sulwhasoo-ginseng",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-tlr242",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-to-nmf",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-torriden-divein",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-urea-hongqi",
+      "category": "bodylotion",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-uriage",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-vanicream-face",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-vaseline",
+      "category": "bodylotion",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-vaseline-jelly50",
+      "category": "bodylotion",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-vaseline-nia-bl",
+      "category": "bodylotion",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-whoo-cheongidan",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-winona",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-winona-barrier-soft",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-winona-medfilm",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-xinlong-urea",
+      "category": "bodylotion",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-yuze-barrier",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-yuze-zhuan-extra",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-yuze-zhuanyan",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-zhanyan-oint",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "cr-zhiben-cream",
+      "category": "cream",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-anessa",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-anessa-pink",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-beneunder",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-biore",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-boj",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-chando-qs",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-clarins-uv-plus",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-cogi",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-cpb-uvcream",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-curel-uv-milk",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-dabao-qt",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-ddg-qt",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-guyu-fg",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-hbn",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-isdin-fusion",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-jdzao",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-kiehls-uv",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-lancome",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-loreal-uv",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-lqx",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-lrp",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-medicube",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-mibeier-qt",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-mibeier-yg",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-mistine",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-naris",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-pechoin",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-pola-ba-uv",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-proya",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-rellet",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-roundlab",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-shiseido",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-simpcare-lbd",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-unny-shake",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-watsons",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-winona-ss",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-xybc-sy",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-yuefuti",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-yuze",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-za",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    },
+    {
+      "product_id": "ss-zhanyan",
+      "category": "sunscreen",
+      "exclusion_reason": "Not selected: satisfies the category/actives/evidence pool but falls outside the 12-slot deterministic selection (7 priority ids plus category round-robin fill, id ascending within each category). No other exclusion fault is asserted.",
+      "source_refs": [
+        "src-library-products-index"
+      ]
+    }
+  ],
+  "as_of": "2026-12-10",
+  "notes": "v29 A2 first batch. Priority ids: cr-curel, cr-lrp-lipikar-apm, cr-neutrogena-hbwg, cr-cetaphil-ml, cr-winona2, ss-mentholatum, cr-cerave-c. Deterministic fill ids: cr-aestura, bl-biaoting-vit-e, ss-allie, cr-atopalm-mle, bl-chanel-no5-bodycreme. The batch covers cream, bodylotion and sunscreen. All 145 other pool candidates are listed in excluded with a reason; the rule was not silently broadened."
+}

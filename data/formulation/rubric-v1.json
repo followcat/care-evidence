@@ -1,0 +1,255 @@
+{
+  "rubric_version": "formulation.rubric.v1",
+  "schema_version": "formulation.schema.v1",
+  "status": "stable",
+  "as_of": "2026-12-10",
+  "title": "Formulation multi-standard evaluation rubric v1",
+  "purpose": "Evaluate one product formula on six independent dimensions without collapsing them into a black-box single score. Every dimension must show a versioned value, rubric reference, evidence references, rationale, and explicit uncertainty; unknown and conflicted states are first-class outcomes.",
+  "scoring_policy": {
+    "dimensions_are_independent": true,
+    "single_scalar_score_forbidden": true,
+    "synthesis_must_show_all_six_weights": true,
+    "unknown_and_conflicted_must_survive_synthesis": true,
+    "no_implicit_default_value": true,
+    "composite_stance_must_be_qualitative": true
+  },
+  "evidence_types": {
+    "direct_product": {
+      "label_zh": "产品直接证据",
+      "definition": "Evidence measured on this product or its exact market version, such as a product-specific trial, label, filing record, or an exact official product page.",
+      "usage_rule": "May support a product-level claim only when the version, market, and tested endpoint match the evaluated object."
+    },
+    "ingredient_level": {
+      "label_zh": "成分级证据",
+      "definition": "Evidence about an ingredient or an ingredient class, not about the finished formula or its version.",
+      "usage_rule": "Can support ingredient-level reasoning; it must not be presented as proof that the finished product delivers the same effect."
+    },
+    "mechanistic_inference": {
+      "label_zh": "机制推断",
+      "definition": "Reasoning from known ingredient properties, formula structure, or general skin biology without a product-specific outcome measurement.",
+      "usage_rule": "Must be labelled as inference and cannot by itself make a claim strength moderate or strong."
+    },
+    "unsupported": {
+      "label_zh": "无支持",
+      "definition": "A claim, value, or inference with no usable source, no applicable endpoint, or explicitly contradicted support.",
+      "usage_rule": "Must remain unsupported; never upgrade it to unknown-only or to a positive value for presentation reasons."
+    }
+  },
+  "evidence_grades": {
+    "strong": "Direct product evidence with a clear endpoint, adequate method, and version match; conflicts resolved or absent.",
+    "moderate": "Direct product evidence with a material limitation, or strong ingredient-level evidence that is explicitly scoped to ingredient level.",
+    "limited": "A single source, small or indirect sample, or incomplete version match; conclusions must stay narrow.",
+    "weak": "Indirect, anecdotal, marketing-only, or otherwise inadequate evidence for the stated value.",
+    "none": "No usable support for the stated value.",
+    "conflicted": "Two or more usable sources disagree on a material point; the conflict is open and must remain visible.",
+    "unknown": "The evidence state has not been assessed or cannot be assessed from available sources."
+  },
+  "status_policy": {
+    "manual_record_status_forbidden": true,
+    "coverage_is_authoritative": false,
+    "coverage_version": "formulation.coverage.v1",
+    "description": "Records expose explicit per-field statuses plus unknown/conflict entries. No author writes a record-level knowledge_status. The validator may compute a non-authoritative coverage summary for reporting only; it is not a verdict and must never replace an explicit unknown or conflict."
+  },
+  "dimensions": {
+    "claim_evidence_strength": {
+      "label_zh": "宣称功效证据强度",
+      "purpose": "Rate how well the product's efficacy or benefit claims are supported, keeping direct product evidence separate from ingredient-level evidence and mechanistic inference.",
+      "values": {
+        "strong": {
+          "label_zh": "强",
+          "criteria": "A product-specific result-level source with a relevant endpoint, adequate method, and matching version supports the claim; no open material conflict."
+        },
+        "moderate": {
+          "label_zh": "中",
+          "criteria": "Product-specific evidence exists but has a material limitation (small sample, proxy endpoint, indirect population, or an incomplete version match), or ingredient-level evidence is strong and explicitly scoped."
+        },
+        "limited": {
+          "label_zh": "有限",
+          "criteria": "Only one narrow source, weak endpoint, or ingredient-level evidence without product confirmation supports the claim."
+        },
+        "weak": {
+          "label_zh": "弱",
+          "criteria": "Support is marketing-only, anecdotal, or indirect in a way that cannot carry the claim; a reasonable reader would not rely on it."
+        },
+        "unsupported": {
+          "label_zh": "无支持",
+          "criteria": "No usable source supports the claim, the cited source does not test the claim, or the claim is contradicted."
+        },
+        "unknown": {
+          "label_zh": "未知",
+          "criteria": "The claim or its evidence was not assessed, is inaccessible, or cannot be matched to this version."
+        },
+        "conflicted": {
+          "label_zh": "冲突",
+          "criteria": "Usable sources disagree on the claim or the evidence scope, and the conflict remains open."
+        }
+      },
+      "evidence_refs_rule": "Known values require at least one resolvable evidence ref. Unknown may have none but must state unknown_reason. Conflicted requires at least two distinct conflict refs from different sources.",
+      "rationale_rule": "State which evidence type carries the value and which limitation prevents a higher value.",
+      "unknown_rule": "Use unknown when the assessment is missing, not when the answer is merely negative.",
+      "conflict_rule": "Do not average conflicting sources into a single value; mark conflicted and preserve both refs."
+    },
+    "irritation_allergy_barrier_risk": {
+      "label_zh": "刺激/致敏/屏障风险",
+      "purpose": "Rate irritation, sensitization, and barrier-disruption risk without equating absence of evidence with low risk.",
+      "values": {
+        "low_risk": {
+          "label_zh": "低风险",
+          "criteria": "Product-specific tolerance, patch-test, or relevant safety evidence supports low risk in the stated population and use context."
+        },
+        "moderate_risk": {
+          "label_zh": "中风险",
+          "criteria": "Some relevant safety evidence exists but is limited, indirect, population-specific, or partially offset by known irritant or sensitizer signals."
+        },
+        "high_risk": {
+          "label_zh": "高风险",
+          "criteria": "Product-specific or well-scoped evidence indicates a meaningful irritant, sensitization, or barrier risk for the relevant use context."
+        },
+        "unknown": {
+          "label_zh": "未知",
+          "criteria": "Safety or tolerance evidence is absent, not assessed, or cannot be matched to this version or use context."
+        },
+        "conflicted": {
+          "label_zh": "冲突",
+          "criteria": "Usable sources disagree on tolerance or safety, and the disagreement is material and open."
+        }
+      },
+      "evidence_refs_rule": "Known values require resolvable evidence refs. Unknown must state unknown_reason; conflicted needs at least two distinct conflict refs from different sources.",
+      "rationale_rule": "Name the population, exposure, and endpoint; explain whether the value is product-specific or ingredient-level.",
+      "unknown_rule": "Absence of a reported reaction is not low risk; without usable tolerance evidence the value is unknown.",
+      "conflict_rule": "Conflicting safety signals stay visible and cannot be netted into a low-risk value."
+    },
+    "skin_type_scenario_fit": {
+      "label_zh": "肤质与使用场景适配",
+      "purpose": "Rate how well the formula fits stated skin types, scenarios, and use contexts, including boundary conditions.",
+      "values": {
+        "good_fit": {
+          "label_zh": "适配良好",
+          "criteria": "Evidence and formula characteristics align with the stated skin type and scenario without material caveats."
+        },
+        "conditional_fit": {
+          "label_zh": "有条件适配",
+          "criteria": "Fit depends on specified skin type, season, frequency, or co-use conditions; those conditions are stated."
+        },
+        "poor_fit": {
+          "label_zh": "适配差",
+          "criteria": "The formula's documented characteristics or evidence contradict the stated skin type or scenario."
+        },
+        "unknown": {
+          "label_zh": "未知",
+          "criteria": "The relevant skin type, scenario, or formula characteristics are not established."
+        },
+        "conflicted": {
+          "label_zh": "冲突",
+          "criteria": "Usable sources disagree about fit for the stated population or context."
+        }
+      },
+      "evidence_refs_rule": "Known values require at least one resolvable ref tied to the skin type or scenario. Unknown must state unknown_reason; conflicted needs at least two distinct conflict refs from different sources.",
+      "rationale_rule": "State the skin type, scenario, and any condition that changes the fit.",
+      "unknown_rule": "Do not infer fit from category alone; if the formula or population is not established, use unknown.",
+      "conflict_rule": "Keep conflicting population or scenario evidence explicit."
+    },
+    "layering_conflict_use_constraints": {
+      "label_zh": "叠加使用/成分冲突/使用约束",
+      "purpose": "Rate layering conflicts, ingredient incompatibilities, frequency limits, and use constraints.",
+      "values": {
+        "no_major_constraint": {
+          "label_zh": "无主要约束",
+          "criteria": "No material layering or co-use conflict is identified for the stated context, and normal use constraints are documented or absent."
+        },
+        "some_constraints": {
+          "label_zh": "有一定约束",
+          "criteria": "One or more material use constraints or potential co-use interactions exist but can be managed with stated conditions."
+        },
+        "high_constraint": {
+          "label_zh": "强约束",
+          "criteria": "A prominent incompatibility, narrow frequency limit, or high-risk layering interaction materially restricts use."
+        },
+        "unknown": {
+          "label_zh": "未知",
+          "criteria": "The formula's co-use or layering behavior is not established, or the relevant constraint data is missing."
+        },
+        "conflicted": {
+          "label_zh": "冲突",
+          "criteria": "Usable sources disagree about a co-use, frequency, or compatibility constraint."
+        }
+      },
+      "evidence_refs_rule": "Known values require resolvable refs for the named constraint. Unknown must state unknown_reason; conflicted needs at least two distinct conflict refs from different sources.",
+      "rationale_rule": "Name the incompatible ingredient, frequency, or scenario and the evidence type behind it.",
+      "unknown_rule": "A missing interaction note is not evidence of no constraint; use unknown.",
+      "conflict_rule": "Do not resolve conflicting use guidance silently."
+    },
+    "label_filing_version_formula_trust": {
+      "label_zh": "标签、备案/版本与配方可信度",
+      "purpose": "Rate whether the label, filing/registration, market version, and formula identity are trustworthy enough for the analysis to apply to the object.",
+      "values": {
+        "verified": {
+          "label_zh": "已核验",
+          "criteria": "Label/filing/version identity is confirmed by an appropriate public or exact official source for the evaluated market version."
+        },
+        "partially_verified": {
+          "label_zh": "部分核验",
+          "criteria": "Some identity or version evidence exists but a material link is missing, such as an unconfirmed exact version, pack, or filing."
+        },
+        "unverified": {
+          "label_zh": "未核验",
+          "criteria": "Identity or version rests on an unverified listing, marketing text, or an indirect source; the analysis cannot be treated as product-specific."
+        },
+        "conflicted": {
+          "label_zh": "冲突",
+          "criteria": "Usable sources disagree about the version, market, filing, or formula identity."
+        },
+        "unknown": {
+          "label_zh": "未知",
+          "criteria": "Identity or version was not assessed, or no usable identity source exists."
+        }
+      },
+      "evidence_refs_rule": "Known values require identity refs. Unknown must state unknown_reason; conflicted needs at least two distinct conflict refs from different sources.",
+      "rationale_rule": "Separate label/filing evidence from formula evidence and state the exact market or version scope.",
+      "unknown_rule": "Do not treat a product listing as a verified label or filing.",
+      "conflict_rule": "Version or filing disagreements remain conflicted, not averaged."
+    },
+    "practicality_cost_burden": {
+      "label_zh": "实用性/成本或使用负担",
+      "purpose": "Rate practical cost, effort, and usage burden when such information is available; allow an explicit not_applicable state.",
+      "values": {
+        "low_burden": {
+          "label_zh": "低负担",
+          "criteria": "Cost, frequency, and routine effort are low or clearly sustainable for the stated scenario."
+        },
+        "moderate_burden": {
+          "label_zh": "中等负担",
+          "criteria": "Cost or routine effort is material but manageable with stated conditions."
+        },
+        "high_burden": {
+          "label_zh": "高负担",
+          "criteria": "Price, frequency, availability, or routine effort is a material barrier for the stated scenario."
+        },
+        "not_applicable": {
+          "label_zh": "不适用",
+          "criteria": "The evaluation explicitly does not cover cost or usage burden; rationale must say why."
+        },
+        "unknown": {
+          "label_zh": "未知",
+          "criteria": "Cost or burden information is absent, unstable, or not assessed."
+        },
+        "conflicted": {
+          "label_zh": "冲突",
+          "criteria": "Usable sources disagree materially about cost or burden."
+        }
+      },
+      "evidence_refs_rule": "Known values require resolvable refs. Not_applicable requires a rationale but may have no refs. Unknown must state unknown_reason; conflicted needs at least two distinct conflict refs from different sources.",
+      "rationale_rule": "State the price band, frequency, or effort that sets the value; do not turn an unpriced product into a default value.",
+      "unknown_rule": "Unstable or missing price is unknown, not low burden.",
+      "conflict_rule": "Do not pick one price or burden estimate while hiding another."
+    }
+  },
+  "synthesis_policy": {
+    "allowed": true,
+    "aggregation": "weighted_qualitative",
+    "score_field_forbidden": true,
+    "weights_rule": "If synthesis is present, it must expose all six dimension weights that sum to 1.0 and a qualitative stance; no scalar score field is allowed.",
+    "stance_rule": "A synthesis stance must not hide an unknown or conflicted dimension. If a material dimension is unknown or conflicted, the rationale must state it and the stance should normally be unknown, mixed, or caution.",
+    "disclosure_rule": "The disclosure field must state that the stance is a transparent weighting of the six dimensions, not a black-box product score."
+  }
+}

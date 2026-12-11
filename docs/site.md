@@ -14,14 +14,16 @@
 
 ```text
 data/products.json                 # 唯一权威商品数据（条数动态读取）
+data/formulation/                  # 版本化配方知识层（schema/rubric/来源/成分/配方/评价/批次）
 src/config.json                    # 站名、副标题、页脚提醒、购买标签与路径配置
 src/build.py                       # 零依赖构建入口：schema -> viewmodel -> templates -> dist
-src/verify.py                      # 全链路校验入口（数据、轻索引、页面分层、相对路径与合规扫描）
+src/verify.py                      # 全链路校验入口（数据、轻索引、配方派生、页面分层、相对路径与合规扫描）
 src/guide_builder/
   __init__.py
   schema.py                        # 读入并校验配置与 products.json 结构（id 唯一、board 合法）
   viewmodel.py                     # 消费向字段派生、内部日志清洗、场景归类与轻量索引构建
-  templates.py                     # 渲染 dist/index.html、dist/about/index.html 与 dist/p/<id>/index.html
+  formulation.py                   # 读取配方数据层、派生公开索引并渲染配方页（不写回商品数据）
+  templates.py                     # 渲染首页、说明页与 p/<id>/ 分层详情页
 src/web/
   app.js                           # ES Module 入口：加载 data/catalog-index.json 并绑定交互
   state.js                         # 选购状态、分区切换、渐进展开与同品类对比篮状态
@@ -33,11 +35,13 @@ src/web/
 dist/                              # 构建产物（每次整体重建，不手改、不提交）
   index.html
   about/index.html
+  formulation/index.html           # 配方与多标准评价公开页（六维分别展示，不做单一总分）
   assets/
   data/
     products.json                  # 权威数据逐字节副本（供核验比对）
     catalog-index.json             # 首页使用的轻量目录索引（剔除冗余历史字段，体积大幅压缩）
-    meta.json                      # 动态条数与哈希摘要
+    formulation-index.json         # 配方页派生索引（仅公开字段；不含内部来源路径）
+    meta.json                      # 动态条数、哈希摘要与配方批次计数
   p/<id>/index.html                # 每款商品一个静态详情页
 ```
 
@@ -64,6 +68,7 @@ python3 -m http.server -d dist 8000
 - **购买决策型卡片**：展示品名、品类、预算带与参考价、适合情况、主打作用、避坑提示、单枚可靠度标签、参考渠道链接与「加入对比」按钮，不在列表页堆砌专业评分缩写。
 - **同品类并排对比**：底部常驻对比栏支持同一品类内挑 2–4 款弹出抽屉并排对照（窄屏下首列维度固定、表格可横向滑动），遇到跨品类点选时给出温和提示，避免防晒与牙膏等不同品类混比。
 - **详情页上下分层**：上半区聚焦选购速览、参考渠道与下单前核对三要素；下半区将活性成分、主要评估指标、研究出处、合规备案线索和证据层级解释收进 `<details>` 折叠区，方便按需核查。
+- **配方与多标准评价**：构建期从 `data/formulation/` 读取版本化 records 与批次，生成 `dist/formulation/index.html` 和 `dist/data/formulation-index.json`；仅在该层存在时向首页与说明页导航注入入口。同一配方在六个相互独立的标准上分别显示取值、证据类型与不确定性等级；未知与开放冲突保持为正式结果，不压成单一总分；页面只输出公开字段，内部来源路径和逐条理由留在数据层。
 - **治疗／创面单独隔离**：医用敷料、药字号洗剂等非日常用品单独放在「治疗／创面」专区，默认日常搜索与场景严格排除；切入该分区及每张相应详情页顶部都会置顶醒目的「非日常日用品 · 请遵医嘱或按说明书使用」提示。
 
 ## 文案与合规边界
@@ -78,4 +83,4 @@ python3 -m http.server -d dist 8000
 python3 src/verify.py
 ```
 
-`src/verify.py` 会检查配置与权威数据完整性、`dist/index.html` 与 `dist/about/index.html`、前端资源模块同步、`dist/data/products.json` 逐字节一致、`dist/data/catalog-index.json` 视图模型一致且体积相对权威数据压缩 ≥55%、全部详情页与产品 ID 一一对应、上下分层与隔离警示完整、跳转链接未丢失，以及全部用户可见产物中禁用内部术语零命中。
+`src/verify.py` 会检查配置与权威数据完整性、`dist/index.html` 与 `dist/about/index.html`、前端资源模块同步、`dist/data/products.json` 逐字节一致、`dist/data/catalog-index.json` 视图模型一致且体积相对权威数据压缩 ≥55%、全部详情页与产品 ID 一一对应、上下分层与隔离警示完整、跳转链接未丢失、配方派生索引与 `dist/data/formulation-index.json` 完全一致、配方页对象链接齐全、首页/说明页入口存在、证据类型图例与不确定性标签可见、无 direct_product 的来源不出现产品直接证据标签，以及全部用户可见产物中禁用内部术语零命中。

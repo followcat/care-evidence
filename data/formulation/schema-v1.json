@@ -1,0 +1,1343 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:skincare-2:formulation-schema:v1",
+  "title": "Skincare formulation knowledge schema v1",
+  "description": "Additive, versioned, machine-readable schema for the v29 formulation data layer. It describes dataset metadata, sources, ingredients, product formulas, six-dimension evaluations, and the deterministic batch skeleton. Records are stored in JSONL files under data/formulation; each JSONL file starts with one dataset_meta record. The schema deliberately separates evidence type, evidence grade, applicability, uncertainty, version differences, unknown, and conflicted state.",
+  "x-schema-version": "formulation.schema.v1",
+  "x-dataset-version": "v1",
+  "x-status": "stable",
+  "x-rubric-file": "data/formulation/rubric-v1.json",
+  "x-record-files": {
+    "ingredients": "data/formulation/ingredients-v1.jsonl",
+    "product_formulas": "data/formulation/product-formulas-v1.jsonl",
+    "evaluations": "data/formulation/evaluations-v1.jsonl",
+    "sources": "data/formulation/sources-v1.jsonl"
+  },
+  "x-coverage": {
+    "version": "formulation.coverage.v1",
+    "authoritative": false,
+    "description": "Reporting aid only. The validator walks records generically, classifies explicit status values, and reports counts. No record author writes a record-level knowledge status; coverage is never a truth verdict and may be mostly partial.",
+    "status_keys": ["status", "concentration_status", "url_status", "value"],
+    "closed_values": [
+      "complete",
+      "described",
+      "not_applicable",
+      "none_known",
+      "documented",
+      "known",
+      "supported",
+      "partially_supported",
+      "unsupported",
+      "declared_percent",
+      "declared_range",
+      "order_only",
+      "not_disclosed",
+      "included",
+      "reachable",
+      "blocked",
+      "dead",
+      "not_a_url",
+      "resolved"
+    ],
+    "open_values": ["partial", "absent", "pending", "not_checked", "open", "skeleton"],
+    "unknown_values": ["unknown"],
+    "conflicted_values": ["conflicted"]
+  },
+  "$defs": {
+    "version_const": {
+      "const": "formulation.schema.v1"
+    },
+    "non_empty_string": {
+      "type": "string",
+      "minLength": 1
+    },
+    "id_string": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{2,63}$"
+    },
+    "date_string": {
+      "type": "string",
+      "format": "date"
+    },
+    "ref_string": {
+      "type": "string",
+      "pattern": "^(src-[a-z0-9-]+|pf-[a-z0-9-]+|ing-[a-z0-9-]+|eval-[a-z0-9-]+|claim-[a-z0-9-]+|product:[a-z0-9-]+|artifact:[A-Za-z0-9._/#-]+|rubric:formulation\\.rubric\\.v1#[a-z0-9_]+)$"
+    },
+    "evidence_type": {
+      "type": "string",
+      "enum": [
+        "direct_product",
+        "ingredient_level",
+        "mechanistic_inference",
+        "unsupported"
+      ]
+    },
+    "evidence_grade": {
+      "type": "string",
+      "enum": [
+        "strong",
+        "moderate",
+        "limited",
+        "weak",
+        "none",
+        "conflicted",
+        "unknown"
+      ]
+    },
+    "uncertainty": {
+      "type": "object",
+      "required": ["level", "notes"],
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": ["low", "medium", "high", "unknown"]
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "applicability": {
+      "type": "object",
+      "required": ["scope", "limits"],
+      "additionalProperties": false,
+      "properties": {
+        "scope": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "product_specific",
+              "line_specific",
+              "formulation_category",
+              "ingredient_specific",
+              "mechanistic_general"
+            ]
+          }
+        },
+        "markets": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^(global|unknown|[A-Z]{2})$"
+          }
+        },
+        "skin_types": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "all",
+              "dry",
+              "oily",
+              "combination",
+              "sensitive",
+              "acne_prone",
+              "unknown"
+            ]
+          }
+        },
+        "use_contexts": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "daily",
+              "seasonal",
+              "procedure_adjacent",
+              "medical_adjacent",
+              "unknown"
+            ]
+          }
+        },
+        "limits": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "unknown_entry": {
+      "type": "object",
+      "required": ["field", "reason", "impact"],
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "impact": {
+          "type": "string",
+          "enum": ["minor", "material", "blocking", "unknown"]
+        },
+        "next_step": {
+          "type": "string"
+        }
+      }
+    },
+    "conflict_entry": {
+      "type": "object",
+      "required": ["field", "competing_refs", "description", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "type": "string",
+          "minLength": 1
+        },
+        "competing_refs": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/ref_string"
+          }
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "resolved"]
+        },
+        "resolution": {
+          "type": "string"
+        }
+      }
+    },
+    "version_context": {
+      "type": "object",
+      "required": ["product_version", "market", "notes"],
+      "additionalProperties": false,
+      "properties": {
+        "product_version": {
+          "type": ["string", "null"]
+        },
+        "formulation_revision": {
+          "type": ["string", "null"]
+        },
+        "market": {
+          "type": "string",
+          "pattern": "^(global|unknown|[A-Z]{2})$"
+        },
+        "as_of": {
+          "$ref": "#/$defs/date_string"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "version_difference": {
+      "type": "object",
+      "required": ["aspect", "description", "status", "source_refs"],
+      "additionalProperties": false,
+      "properties": {
+        "aspect": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": ["known", "unknown", "conflicted"]
+        },
+        "source_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^src-[a-z0-9-]+$"
+          }
+        }
+      },
+      "if": {
+        "required": ["status"],
+        "properties": {"status": {"const": "conflicted"}}
+      },
+      "then": {
+        "properties": {"source_refs": {"minItems": 2, "uniqueItems": true}}
+      },
+      "else": {
+        "if": {
+          "required": ["status"],
+          "properties": {"status": {"const": "known"}}
+        },
+        "then": {
+          "properties": {"source_refs": {"minItems": 1, "uniqueItems": true}}
+        },
+        "else": {
+          "properties": {"source_refs": {"uniqueItems": true}}
+        }
+      }
+    },
+    "version_differences": {
+      "type": "object",
+      "required": ["status", "items", "notes"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["none_known", "documented", "unknown", "conflicted"]
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/version_difference"
+          }
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "source_refs",
+        "evidence_types",
+        "evidence_grade",
+        "applicability",
+        "uncertainty"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^src-[a-z0-9-]+$"
+          }
+        },
+        "evidence_types": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/evidence_type"
+          }
+        },
+        "evidence_grade": {
+          "$ref": "#/$defs/evidence_grade"
+        },
+        "applicability": {
+          "$ref": "#/$defs/applicability"
+        },
+        "uncertainty": {
+          "$ref": "#/$defs/uncertainty"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "dataset_meta": {
+      "type": "object",
+      "required": [
+        "record_type",
+        "schema_version",
+        "dataset",
+        "dataset_version",
+        "population_status",
+        "updated_at",
+        "notes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "record_type": {
+          "const": "dataset_meta"
+        },
+        "schema_version": {
+          "$ref": "#/$defs/version_const"
+        },
+        "dataset": {
+          "type": "string",
+          "enum": ["ingredients", "product_formulas", "evaluations", "sources"]
+        },
+        "dataset_version": {
+          "const": "v1"
+        },
+        "population_status": {
+          "type": "string",
+          "enum": ["empty", "partial", "complete", "blocked"]
+        },
+        "updated_at": {
+          "$ref": "#/$defs/date_string"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "source_record": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "record_type",
+        "id",
+        "title",
+        "source_type",
+        "publisher",
+        "locator",
+        "language",
+        "access",
+        "evidence_grade_hint",
+        "captured_at",
+        "url_status",
+        "uncertainty",
+        "notes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/version_const"
+        },
+        "record_type": {
+          "const": "source"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^src-[a-z0-9-]{2,63}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_type": {
+          "type": "string",
+          "enum": [
+            "brand_official",
+            "regulator_filing",
+            "peer_reviewed",
+            "public_review",
+            "reference_database",
+            "retailer_page",
+            "internal_research_pack",
+            "library_record",
+            "other"
+          ]
+        },
+        "publisher": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "language": {
+          "type": "string",
+          "enum": ["zh", "en", "other", "unknown"]
+        },
+        "access": {
+          "type": "string",
+          "enum": ["public", "internal", "unknown"]
+        },
+        "evidence_grade_hint": {
+          "$ref": "#/$defs/evidence_grade"
+        },
+        "captured_at": {
+          "type": ["string", "null"],
+          "format": "date"
+        },
+        "url_status": {
+          "type": "string",
+          "enum": [
+            "not_checked",
+            "reachable",
+            "blocked",
+            "dead",
+            "unknown",
+            "not_a_url"
+          ]
+        },
+        "uncertainty": {
+          "$ref": "#/$defs/uncertainty"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "ingredient_record": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "record_type",
+        "id",
+        "inci_name",
+        "name_zh",
+        "aliases",
+        "functions",
+        "provenance",
+        "unknowns",
+        "conflicts"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/version_const"
+        },
+        "record_type": {
+          "const": "ingredient"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^ing-[a-z0-9-]{2,63}$"
+        },
+        "inci_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name_zh": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aliases": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "functions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "active",
+              "antioxidant",
+              "barrier_support",
+              "chelator",
+              "emollient",
+              "emulsifier",
+              "exfoliant",
+              "fragrance",
+              "humectant",
+              "occlusive",
+              "other",
+              "ph_adjuster",
+              "preservative",
+              "solvent",
+              "soothing",
+              "surfactant",
+              "thickener",
+              "unknown",
+              "uv_filter"
+            ]
+          }
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "unknowns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unknown_entry"
+          }
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/conflict_entry"
+          }
+        },
+        "version_context": {
+          "$ref": "#/$defs/version_context"
+        }
+      }
+    },
+    "concentration_clue": {
+      "type": "object",
+      "required": ["status", "value_text", "source_refs"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "declared_percent",
+            "declared_range",
+            "order_only",
+            "not_disclosed",
+            "unknown"
+          ]
+        },
+        "value_text": {
+          "type": ["string", "null"]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^src-[a-z0-9-]+$"
+          }
+        }
+      }
+    },
+    "ingredient_list_item": {
+      "type": "object",
+      "required": [
+        "order",
+        "name",
+        "role",
+        "concentration",
+        "evidence_types",
+        "source_refs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inci_name": {
+          "type": ["string", "null"]
+        },
+        "ingredient_id": {
+          "type": ["string", "null"],
+          "pattern": "^ing-[a-z0-9-]{2,63}$"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "active",
+            "antioxidant",
+            "barrier_support",
+            "chelator",
+            "emollient",
+            "emulsifier",
+            "exfoliant",
+            "fragrance",
+            "humectant",
+            "occlusive",
+            "other",
+            "ph_adjuster",
+            "preservative",
+            "solvent",
+            "soothing",
+            "surfactant",
+            "thickener",
+            "unknown",
+            "uv_filter"
+          ]
+        },
+        "concentration": {
+          "$ref": "#/$defs/concentration_clue"
+        },
+        "evidence_types": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_type"
+          }
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^src-[a-z0-9-]+$"
+          }
+        }
+      }
+    },
+    "ingredient_list": {
+      "type": "object",
+      "required": ["status", "ordered", "items", "source_refs", "notes"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["complete", "partial", "absent", "unknown"]
+        },
+        "ordered": {
+          "type": "boolean"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ingredient_list_item"
+          }
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^src-[a-z0-9-]+$"
+          }
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "core_active": {
+      "type": "object",
+      "required": [
+        "name",
+        "ingredient_id",
+        "order_position",
+        "concentration_status",
+        "concentration_value_text",
+        "evidence_types",
+        "evidence_grade",
+        "source_refs",
+        "claim_refs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ingredient_id": {
+          "type": ["string", "null"],
+          "pattern": "^ing-[a-z0-9-]{2,63}$"
+        },
+        "order_position": {
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "concentration_status": {
+          "type": "string",
+          "enum": [
+            "declared_percent",
+            "declared_range",
+            "order_only",
+            "not_disclosed",
+            "unknown"
+          ]
+        },
+        "concentration_value_text": {
+          "type": ["string", "null"]
+        },
+        "evidence_types": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_type"
+          }
+        },
+        "evidence_grade": {
+          "$ref": "#/$defs/evidence_grade"
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^src-[a-z0-9-]+$"
+          }
+        },
+        "claim_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^claim-[a-z0-9-]{2,63}$"
+          }
+        }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "required": [
+        "id",
+        "text",
+        "claim_type",
+        "evidence_types",
+        "evidence_grade",
+        "source_refs",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^claim-[a-z0-9-]{2,63}$"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "claim_type": {
+          "type": "string",
+          "enum": [
+            "efficacy",
+            "label",
+            "marketing",
+            "safety",
+            "sensory",
+            "usage",
+            "version",
+            "other"
+          ]
+        },
+        "evidence_types": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_type"
+          }
+        },
+        "evidence_grade": {
+          "$ref": "#/$defs/evidence_grade"
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^src-[a-z0-9-]+$"
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "supported",
+            "partially_supported",
+            "unsupported",
+            "unknown",
+            "conflicted"
+          ]
+        }
+      }
+    },
+    "formula_structure": {
+      "type": "object",
+      "required": ["status", "description", "source_refs", "notes"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["described", "partial", "unknown", "not_applicable"]
+        },
+        "description": {
+          "type": "string"
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^src-[a-z0-9-]+$"
+          }
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "product_formula_record": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "record_type",
+        "id",
+        "product_id",
+        "product_name",
+        "category",
+        "market",
+        "version_label",
+        "ingredient_list",
+        "core_actives",
+        "formula_structure",
+        "claims",
+        "version_context",
+        "version_differences",
+        "provenance",
+        "unknowns",
+        "conflicts"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/version_const"
+        },
+        "record_type": {
+          "const": "product_formula"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^pf-[a-z0-9-]{2,63}$"
+        },
+        "product_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "product_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "market": {
+          "type": "string",
+          "pattern": "^(global|unknown|[A-Z]{2})$"
+        },
+        "version_label": {
+          "type": ["string", "null"]
+        },
+        "ingredient_list": {
+          "$ref": "#/$defs/ingredient_list"
+        },
+        "core_actives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/core_active"
+          }
+        },
+        "formula_structure": {
+          "$ref": "#/$defs/formula_structure"
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claim"
+          }
+        },
+        "version_context": {
+          "$ref": "#/$defs/version_context"
+        },
+        "version_differences": {
+          "$ref": "#/$defs/version_differences"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "unknowns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unknown_entry"
+          }
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/conflict_entry"
+          }
+        }
+      }
+    },
+    "dimension_evaluation": {
+      "type": "object",
+      "required": [
+        "value",
+        "rubric_ref",
+        "evidence_refs",
+        "evidence_types",
+        "rationale",
+        "uncertainty",
+        "unknown_reason",
+        "conflict_refs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rubric_ref": {
+          "type": "string",
+          "pattern": "^formulation\\.rubric\\.v1#[a-z0-9_]+$"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ref_string"
+          }
+        },
+        "evidence_types": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_type"
+          }
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uncertainty": {
+          "$ref": "#/$defs/uncertainty"
+        },
+        "unknown_reason": {
+          "type": ["string", "null"]
+        },
+        "conflict_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^src-[a-z0-9-]+$"
+          }
+        }
+      },
+      "if": {
+        "required": ["value"],
+        "properties": {"value": {"const": "conflicted"}}
+      },
+      "then": {
+        "properties": {"conflict_refs": {"minItems": 2, "uniqueItems": true}}
+      },
+      "else": {
+        "properties": {"conflict_refs": {"maxItems": 0}}
+      }
+    },
+    "evaluation_dimensions": {
+      "type": "object",
+      "required": [
+        "claim_evidence_strength",
+        "irritation_allergy_barrier_risk",
+        "skin_type_scenario_fit",
+        "layering_conflict_use_constraints",
+        "label_filing_version_formula_trust",
+        "practicality_cost_burden"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "claim_evidence_strength": {
+          "$ref": "#/$defs/dimension_evaluation"
+        },
+        "irritation_allergy_barrier_risk": {
+          "$ref": "#/$defs/dimension_evaluation"
+        },
+        "skin_type_scenario_fit": {
+          "$ref": "#/$defs/dimension_evaluation"
+        },
+        "layering_conflict_use_constraints": {
+          "$ref": "#/$defs/dimension_evaluation"
+        },
+        "label_filing_version_formula_trust": {
+          "$ref": "#/$defs/dimension_evaluation"
+        },
+        "practicality_cost_burden": {
+          "$ref": "#/$defs/dimension_evaluation"
+        }
+      }
+    },
+    "synthesis": {
+      "type": "object",
+      "required": [
+        "stance",
+        "aggregation",
+        "dimension_weights",
+        "rationale",
+        "disclosure"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "stance": {
+          "type": "string",
+          "enum": [
+            "favorable",
+            "mixed",
+            "caution",
+            "unfavorable",
+            "unknown"
+          ]
+        },
+        "aggregation": {
+          "const": "weighted_qualitative"
+        },
+        "dimension_weights": {
+          "type": "object",
+          "required": [
+            "claim_evidence_strength",
+            "irritation_allergy_barrier_risk",
+            "skin_type_scenario_fit",
+            "layering_conflict_use_constraints",
+            "label_filing_version_formula_trust",
+            "practicality_cost_burden"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "claim_evidence_strength": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "irritation_allergy_barrier_risk": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "skin_type_scenario_fit": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "layering_conflict_use_constraints": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "label_filing_version_formula_trust": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "practicality_cost_burden": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "disclosure": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "evaluation_record": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "record_type",
+        "id",
+        "product_formula_id",
+        "rubric_version",
+        "provenance",
+        "dimensions",
+        "synthesis",
+        "unknowns",
+        "conflicts"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/version_const"
+        },
+        "record_type": {
+          "const": "evaluation"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^eval-[a-z0-9-]{2,63}$"
+        },
+        "product_formula_id": {
+          "type": "string",
+          "pattern": "^pf-[a-z0-9-]{2,63}$"
+        },
+        "rubric_version": {
+          "const": "formulation.rubric.v1"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "dimensions": {
+          "$ref": "#/$defs/evaluation_dimensions"
+        },
+        "synthesis": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/synthesis"
+            }
+          ]
+        },
+        "unknowns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unknown_entry"
+          }
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/conflict_entry"
+          }
+        }
+      }
+    },
+    "batch_member": {
+      "type": "object",
+      "required": [
+        "product_id",
+        "category",
+        "inclusion_reason",
+        "source_refs",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "product_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inclusion_reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^src-[a-z0-9-]+$"
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": ["included", "pending", "unknown"]
+        }
+      }
+    },
+    "batch_excluded": {
+      "type": "object",
+      "required": [
+        "product_id",
+        "category",
+        "exclusion_reason",
+        "source_refs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "product_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "category": {
+          "type": ["string", "null"]
+        },
+        "exclusion_reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^src-[a-z0-9-]+$"
+          }
+        }
+      }
+    },
+    "selection_rule": {
+      "type": "object",
+      "required": [
+        "categories",
+        "require_actives",
+        "require_any_evidence",
+        "deterministic_sort",
+        "notes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "categories": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "require_actives": {
+          "type": "boolean"
+        },
+        "require_any_evidence": {
+          "type": "boolean"
+        },
+        "deterministic_sort": {
+          "const": "id_asc"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "batch_record": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "record_type",
+        "id",
+        "batch_version",
+        "status",
+        "size_target",
+        "selection_rule",
+        "members",
+        "excluded",
+        "as_of",
+        "notes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/version_const"
+        },
+        "record_type": {
+          "const": "batch"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^batch-[a-z0-9-]{2,63}$"
+        },
+        "batch_version": {
+          "const": "formulation.batch.v1"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["skeleton", "complete", "blocked"]
+        },
+        "size_target": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "selection_rule": {
+          "$ref": "#/$defs/selection_rule"
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/batch_member"
+          }
+        },
+        "excluded": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/batch_excluded"
+          }
+        },
+        "as_of": {
+          "$ref": "#/$defs/date_string"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

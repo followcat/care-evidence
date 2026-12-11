@@ -13,12 +13,23 @@ import shutil
 import sys
 from pathlib import Path
 
+from guide_builder.formulation import (
+    FormulationError,
+    build_formulation_index,
+    load_formulation_bundle,
+    render_formulation_html,
+)
 from guide_builder.schema import SchemaError, load_config, load_products
-from guide_builder.templates import render_about_html, render_detail_html, render_index_html
+from guide_builder.templates import (
+    render_about_html,
+    render_detail_html,
+    render_index_html,
+)
 from guide_builder.viewmodel import build_catalog_index, build_detail_viewmodel
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "products.json"
+FORMULATION = ROOT / "data" / "formulation"
 DIST = ROOT / "dist"
 SRC = ROOT / "src"
 WEB = SRC / "web"
@@ -52,11 +63,25 @@ def copy_web_assets(web_dir: Path, assets_dir: Path) -> list[str]:
     return copied
 
 
+def inject_formulation_link(html_text: str, needle: str, href: str) -> str:
+    """Add the additive formulation nav link without touching the frozen template module."""
+    if needle not in html_text:
+        raise FormulationError(f"页面缺少配方页导航锚点：{needle}")
+    link = f'<a class="nav-link" href="{href}">配方与多标准评价</a>'
+    return html_text.replace(needle, needle + "\n      " + link, 1)
+
+
 def main() -> int:
     try:
         config = load_config(SRC / "config.json")
         products, data_bytes, data_sha256 = load_products(DATA)
-    except SchemaError as exc:
+        formulation_bundle = load_formulation_bundle(FORMULATION)
+        formulation_index = (
+            build_formulation_index(products, formulation_bundle)
+            if formulation_bundle is not None
+            else None
+        )
+    except (SchemaError, FormulationError) as exc:
         print(f"构建失败：{exc}", file=sys.stderr)
         return 1
 
@@ -71,6 +96,16 @@ def main() -> int:
     (DIST / "assets").mkdir(parents=True)
     (DIST / "data").mkdir(parents=True)
     (DIST / "about").mkdir(parents=True)
+
+    formulation_bytes = b""
+    formulation_sha256 = ""
+    if formulation_index is not None:
+        (DIST / "formulation").mkdir(parents=True)
+        formulation_bytes = json.dumps(
+            formulation_index, ensure_ascii=False, separators=(",", ":")
+        ).encode("utf-8")
+        formulation_sha256 = hashlib.sha256(formulation_bytes).hexdigest()
+        (DIST / "data" / "formulation-index.json").write_bytes(formulation_bytes)
 
     # Keep authoritative data copy for external consistency verification.
     shutil.copyfile(DATA, DIST / "data" / "products.json")
@@ -89,6 +124,13 @@ def main() -> int:
         "catalogCompressionPct": compression_pct,
         "generatedBy": "src/build.py",
     }
+    if formulation_index is not None:
+        meta["formulationSchemaVersion"] = formulation_index["schemaVersion"]
+        meta["formulationRubricVersion"] = formulation_index["rubricVersion"]
+        meta["formulationBatchId"] = formulation_index["batch"]["id"]
+        meta["formulationMemberCount"] = formulation_index["counts"]["batchMembers"]
+        meta["formulationIndexSha256"] = formulation_sha256
+        meta["formulationIndexBytes"] = len(formulation_bytes)
     (DIST / "data" / "meta.json").write_text(
         json.dumps(meta, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
@@ -97,13 +139,35 @@ def main() -> int:
     copy_web_assets(WEB, DIST / "assets")
 
     (DIST / "index.html").write_text(
-        render_index_html(catalog_index, config),
-        encoding="utf-8",
+        render_index_html(catalog_index, config), encoding="utf-8"
     )
     (DIST / "about" / "index.html").write_text(
         render_about_html(catalog_index, config),
         encoding="utf-8",
     )
+    if formulation_index is not None:
+        index_html = (DIST / "index.html").read_text(encoding="utf-8")
+        about_html = (DIST / "about" / "index.html").read_text(encoding="utf-8")
+        try:
+            index_html = inject_formulation_link(
+                index_html,
+                '<a class="nav-link" href="about/index.html">方法与核对说明</a>',
+                "formulation/index.html",
+            )
+            about_html = inject_formulation_link(
+                about_html,
+                '<a class="nav-link" href="../index.html">返回日常选购</a>',
+                "../formulation/index.html",
+            )
+        except FormulationError as exc:
+            print(f"构建失败：{exc}", file=sys.stderr)
+            return 1
+        (DIST / "index.html").write_text(index_html, encoding="utf-8")
+        (DIST / "about" / "index.html").write_text(about_html, encoding="utf-8")
+        (DIST / "formulation" / "index.html").write_text(
+            render_formulation_html(formulation_index, config),
+            encoding="utf-8",
+        )
 
     for rec in products:
         vm = build_detail_viewmodel(rec)
@@ -111,8 +175,15 @@ def main() -> int:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(render_detail_html(vm, config), encoding="utf-8")
 
+    formulation_text = ""
+    if formulation_index is not None:
+        formulation_text = (
+            f"；配方页 {formulation_index['counts']['batchMembers']} 个对象"
+            f"（未知对象 {formulation_index['counts']['unknownObjects']}，"
+            f"冲突对象 {formulation_index['counts']['conflictedObjects']}）"
+        )
     print(
-        f"已生成 {DIST}：{len(products)} 个条目页 + 首页 + 说明页；"
+        f"已生成 {DIST}：{len(products)} 个条目页 + 首页 + 说明页{formulation_text}；"
         f"轻量索引 {len(catalog_bytes)} B（压缩 {compression_pct:.2f}%）"
     )
     return 0

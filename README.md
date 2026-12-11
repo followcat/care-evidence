@@ -16,15 +16,17 @@
 data/
   products.json                # 唯一权威商品数据（条数随文件内容动态计算）
   products.jsonl               # 可选逐行副本，由脚本生成；已 gitignore，不提交、不手改
+  formulation/                 # 版本化配方知识层（schema、rubric、来源/成分/配方/评价与批次）
 
 src/
   build.py                     # 静态站构建入口：schema -> viewmodel -> templates -> dist
-  verify.py                    # 数据一致性、轻量索引、分层页面与合规校验入口
+  verify.py                    # 数据一致性、轻量索引、分层页面、配方派生与合规校验入口
   config.json                  # 站名、repoName、basePath 与全局展示文案配置
   guide_builder/               # Python 3 标准库构建模块（避免与标准库 site 重名）
     __init__.py
     schema.py                  # 权威数据与配置结构校验
     viewmodel.py               # 消费向字段派生、文本清洗、场景映射与轻量索引构建
+    formulation.py             # 配方/评价数据读取、公开派生索引与配方页渲染（不写回商品数据）
     templates.py               # 静态 HTML 模板（首页、说明页、分层详情页）
   web/                         # 浏览器端原生 ES Modules 与分层样式（零打包依赖）
     app.js                     # 模块入口：加载 data/catalog-index.json 与事件绑定
@@ -41,6 +43,8 @@ src/
 
 dist/                          # 构建生成的静态站；已 gitignore，不提交
   index.html                   # 首页（默认展示日常个护选购列表）
+  formulation/index.html       # 配方与多标准评价公开页（同一配方六维分别展示）
+  data/formulation-index.json  # 配方页使用的派生索引（不含内部来源路径）
   about/index.html             # 选购与核验说明页（可靠度三档、下单核对与隔离边界）
   assets/                      # 前端 JS/CSS 模块副本
   data/
@@ -65,17 +69,18 @@ python3 src/verify.py
 python3 -m http.server -d dist 8000
 ```
 
-在浏览器打开 `http://localhost:8000/` 就能看。每次执行 `python3 src/build.py` 都会整体重建 `dist/`，不要手动修改里面的 HTML、JS、CSS 或 JSON 文件。
+在浏览器打开 `http://localhost:8000/` 就能看。每次执行 `python3 src/build.py` 都会整体重建 `dist/`，不要手动修改里面的 HTML、JS、CSS 或 JSON 文件。存在 `data/formulation/` 时，构建会同时生成「配方与多标准评价」页和派生索引；配方数据缺失时旧站点仍可正常构建。
 
 ## 页面怎么帮人挑日用品
 
 - **首屏直接逛日常个护**：打开首页默认展示日常洗护和护肤用品，支持按常见日用场景（含日常功效场景与「高端／专柜精选」）、品类、关键词、预算区间、参考渠道和三档证据可靠度筛选，并可通过 URL 分享或从详情页返回原来的筛选位置。
 - **卡片聚焦购买决策**：列表卡片直接呈现参考价、适合情况、主打作用、避坑提示、一档人话可靠度标签和带渠道名的「参考渠道」入口。
 - **同品类并排对比**：同一品类下可选 2–4 款加入底部对比栏，在对比抽屉里并排核对价位、适用情景、优缺点、成分线索和参考渠道，不做跨品类混比或总分排名。
+- **配方与多标准评价**：首页与说明页导航提供入口；独立配方页按对象展示成分表记录、核心活性、配方结构、六个维度的分别结果、逐维证据类型与不确定性等级，并附证据类型图例。未知、冲突和开放来源保持可见，不压成单一分数。
 - **详情页上下分层**：上半区摆出选购速览、参考渠道与下单前核对三要素（核对规格与批号、确认官方旗舰或平台自营、以实时页价格与库存为准）；下半区把活性成分、评估指标、研究出处与备案线索收进可展开区块，方便进一步查证。
 - **治疗／创面单独隔离**：医用敷料、药字号洗剂等非日常用品归入独立的「治疗／创面」分区，不混入日常搜索和场景入口，列表和详情页顶部均置顶「请遵医嘱或按说明书使用」提示。
 
-更多结构与展示口径见 [docs/site.md](docs/site.md)。
+更多结构与展示口径见 [docs/site.md](docs/site.md)；配方知识层的字段、版本与迁移约定见 [docs/formulation-data-v1.md](docs/formulation-data-v1.md)；v29 A3 结果与验证见 [docs/formulation-v29-final-report.md](docs/formulation-v29-final-report.md)。
 
 ## 数据怎么更新
 
