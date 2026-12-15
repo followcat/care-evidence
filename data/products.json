@@ -43296,5 +43296,115 @@
     },
     "suit": "油性头皮、预算充足的沙龙线洗护人群（购买链已核验，功效证据待补，不作为推荐）",
     "v5": {}
+  },
+  {
+    "board": "daily",
+    "brand": "珀莱雅（PROYA）",
+    "cat": "serum",
+    "category": "serum",
+    "category_label": "精华",
+    "id": "br-proya-source-serum",
+    "in_catalog_before_batch": false,
+    "listing": {
+      "auto_promoted_to_qualified": false,
+      "badge_subtext": "不作为功效推荐",
+      "badge_text": "购买链已验·结果待补",
+      "evidence_id": "V34E-0005",
+      "network_request_count": 0,
+      "public_notice": "购买链已核验，功效证据待补，不作为推荐",
+      "purchase_gates": {
+        "g1": {
+          "closed": true,
+          "evidence_id": "V34E-0005",
+          "reason": null
+        },
+        "g2": {
+          "closed": true,
+          "evidence_id": "V34E-0005",
+          "reason": "filing_verbatim_match"
+        },
+        "g3": {
+          "closed": true,
+          "evidence_id": "V34E-0005",
+          "reason": "pack_list_single_target"
+        },
+        "g4": {
+          "closed": true,
+          "evidence_id": "V34E-0005",
+          "reason": null
+        }
+      },
+      "result_anchor": {
+        "checked_utc": "2026-12-15T20:47:10Z",
+        "reason": "anchor_not_attempted",
+        "status": "pending"
+      },
+      "schema_version": "v32-listing-record/1.0",
+      "tier": "purchase_verified_pending_results"
+    },
+    "name": "珀莱雅源力修护精华30ml舒缓抗皱修红胶原精华液护肤品礼物官方旗舰店",
+    "object_id": "br-proya-source-serum",
+    "provenance": {
+      "auto_promoted_to_qualified": false,
+      "batch": "v34-batch1",
+      "evidence_id": "V34E-0005",
+      "raw_results_sha256": "4d04ad23d2d17f87c75f0b448d99c3ff250b863ade03fe8a01eb4eedead0ff49",
+      "acceptance_path": "verification/v35-custody/acceptance.json",
+      "acceptance_sha256": "70016dc11ada44c880c3d32975e57b4e6625059ddbc36fe2d7f750d5f79deccf",
+      "acceptance_event_seq": "17135",
+      "binding_authorization_seq": "16532",
+      "v35_candidate_path": "verification/v35-custody/br-proya-source-serum.candidate.json",
+      "v35_candidate_sha256": "6bad727852ec22dda4966c23711ab3d4fef4a666d08f59b96ec57cb9e47b77aa",
+      "v35_provenance_path": "verification/v35-custody/br-proya-source-serum.provenance.json",
+      "v35_provenance_sha256": "d874526e42046205efd9734b0d2f92192f7ef2d16c9c50365816b747cf29d42d",
+      "raw_path": "verification/v34-custody/v34-raw.jsonl",
+      "raw_sha256": "4d04ad23d2d17f87c75f0b448d99c3ff250b863ade03fe8a01eb4eedead0ff49",
+      "raw_line_number": 5,
+      "raw_evidence_id": "V34E-0005",
+      "spec_path": "verification/v34-custody/v34-objects.json",
+      "spec_sha256": "42032d05b0ced96bc07b6aa2d4482d741b5b5170ba4bbacb6b3f690aa9617d66",
+      "spec_inputs": {
+        "freeze": {
+          "path": "verification/v34-custody/v34-freeze.json",
+          "sha256": "24e83508db201d736d284ec4684f61c93b926be7c64b487d3d30f1ed9bace6ad"
+        },
+        "gate_matrix": {
+          "path": "verification/v34-custody/v34-gate-matrix.json",
+          "sha256": "d53f62826fdd71a7e8d3bab9b3da33eb349380848d7e84b785b68ca0040212ac"
+        },
+        "objects": {
+          "path": "verification/v34-custody/v34-objects.json",
+          "sha256": "42032d05b0ced96bc07b6aa2d4482d741b5b5170ba4bbacb6b3f690aa9617d66"
+        },
+        "per_object_matrix": {
+          "path": "verification/v34-custody/matrices/br-proya-source-serum.json",
+          "sha256": "616d4f07a1c80e2ec069eabb851c080acb5fadeb73c61fc86a69c0e0879d6a4c"
+        },
+        "preregistration": {
+          "path": "verification/v34-custody/v34-preregistration.json",
+          "sha256": "21e2f61e9fc8f52725272fb21d8d1369ea71b14523c9e8a6ae16216896e80c9e"
+        }
+      },
+      "v35_derivation_script_path": "verification/derive_v35_candidate.py",
+      "v35_derivation_script_sha256": "f7a65effc7298ce7fe08a557596836942eb3c491d3b4c03ab3fb4151793cadbc",
+      "derived_utc": "2026-12-15T20:47:10Z",
+      "binding_ref": "Binding: #16532",
+      "materialized_fields": [
+        "product<-sealed_spec.expected_registered_name+target_spec",
+        "cat_label<-candidate.category_label/sealed_spec.cat_label",
+        "board_label<-board_label_map",
+        "band<-sealed_spec.expected_price_cny",
+        "band_label<-sealed_spec.expected_price_cny"
+      ]
+    },
+    "source": "v34_batch1_l1_listing",
+    "spec": "30ml",
+    "legacy": {},
+    "v5": {},
+    "product": "珀莱雅肌源修护精华液 30ml",
+    "cat_label": "精华",
+    "board_label": "日常洁肤护肤",
+    "band": "b300",
+    "band_label": "≈¥300"
   }
 ]
