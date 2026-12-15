@@ -10,6 +10,8 @@ import re
 from typing import Any
 from urllib.parse import urlparse
 
+from guide_builder.schema import LISTING_TIER_PURCHASE_VERIFIED
+
 CAT_ORDER = (
     "sunscreen",
     "serum",
@@ -135,6 +137,44 @@ BARRIER_KEYWORDS = (
     "积雪草",
     "依克多因",
 )
+
+# ---------------------------------------------------------------------------
+# v32 two-tier admission (plan 3.1/3.2, AD-62/AD-63)
+#
+# L0 qualified records keep the historical seven-gate evaluation untouched.
+# L1 ``purchase_verified_pending_results`` records carry the independent
+# ``listing`` namespace assembled by the offline policy layer: the four
+# purchase-chain gates are closed while result-level evidence stays
+# pending/not_retrievable.  The site surfaces L1 with its own badge, filter,
+# sort position and copy, never as a recommendation or an efficacy claim.
+# ---------------------------------------------------------------------------
+
+#: Machine-readable catalog value for the L1 filter and sort keys.
+LISTING_TIER_ID = "listing_pending"
+
+#: AD-63 9-4: the exact consumer-facing badge wording (mirrors v32_policy.py).
+LISTING_BADGE_TEXT = "购买链已验·结果待补"
+LISTING_BADGE_SUBTEXT = "不作为功效推荐"
+
+#: Full sentence used on L1 detail pages and explanatory surfaces.
+LISTING_PUBLIC_NOTICE = "购买链已核验，功效证据待补，不作为推荐"
+
+#: AD-62 C / plan 3.2: sunscreen regulator-endpoint anchor public label.
+REGULATOR_ANCHOR_PUBLIC_LABEL = "监管终点、非独立人体试验"
+
+#: Special-cosmetic registration certificate prefixes (imported or domestic).
+_SPECIAL_FILING_RE = re.compile(r"国妆特(?:进)?字")
+
+#: On-label SPF / PFA (PA) values accepted only from structured offer text.
+_LABEL_SPF_RE = re.compile(r"SPF\s*(\d{1,3})\+?", re.IGNORECASE)
+_LABEL_PFA_RE = re.compile(r"PA\s*(\+{1,4})", re.IGNORECASE)
+
+#: Sort ranks used inside every board/cat group: qualified first, L1 after
+#: every qualified item but before records without any purchase link.
+TIER_RANK_QUALIFIED = 0
+TIER_RANK_LISTING_PENDING = 1
+TIER_RANK_NO_LINK = 2
+
 
 # Terms that must never appear in user-visible HTML, JS, CSS, catalog-index.json, or meta.json.
 FORBIDDEN_PUBLIC_TERMS = (
@@ -603,6 +643,85 @@ def derive_practical_badge(rec: dict[str, Any]) -> tuple[str | None, int]:
     return None, 0
 
 
+def is_listing_pending(rec: dict[str, Any]) -> bool:
+    """Return True for an admitted L1 record carrying the listing namespace."""
+    listing = rec.get("listing")
+    return bool(
+        isinstance(listing, dict)
+        and listing.get("tier") == LISTING_TIER_PURCHASE_VERIFIED
+    )
+
+
+def derive_listing_tier(rec: dict[str, Any]) -> str | None:
+    """Machine-readable listing tier for catalog items (None == L0 qualified)."""
+    return LISTING_TIER_ID if is_listing_pending(rec) else None
+
+
+def derive_listing_notice(rec: dict[str, Any]) -> dict[str, str] | None:
+    """Consumer-facing L1 badge/notice copy; absent for qualified records."""
+    if not is_listing_pending(rec):
+        return None
+    listing = rec.get("listing") or {}
+    badge_text = str(listing.get("badge_text") or LISTING_BADGE_TEXT)
+    badge_subtext = str(listing.get("badge_subtext") or LISTING_BADGE_SUBTEXT)
+    public_notice = str(listing.get("public_notice") or LISTING_PUBLIC_NOTICE)
+    return {
+        "tier": LISTING_TIER_ID,
+        "badgeText": badge_text,
+        "badgeSubtext": badge_subtext,
+        "publicNotice": public_notice,
+    }
+
+
+def derive_tier_rank(rec: dict[str, Any], channels: list[dict[str, str]] | None = None) -> int:
+    """Group sort rank: qualified records first, L1 next, no-link records last."""
+    if is_listing_pending(rec):
+        return TIER_RANK_LISTING_PENDING
+    if channels is None:
+        channels = extract_buy_channels(rec)
+    if not channels:
+        return TIER_RANK_NO_LINK
+    return TIER_RANK_QUALIFIED
+
+
+def derive_regulator_anchor_note(rec: dict[str, Any]) -> str | None:
+    """Sunscreen-only regulator-endpoint label note (AD-62 C, fail-closed).
+
+    The note is shown only for cat=sunscreen records that carry both a special
+    cosmetic registration certificate (国妆特字/国妆特进字) and structured
+    on-label SPF/PFA evidence.  Title-only values never qualify, and the note
+    is never emitted for any other category.
+    """
+    if rec.get("cat") != "sunscreen":
+        return None
+    blob = " ".join(
+        str(rec.get(key) or "")
+        for key in (
+            "price",
+            "channel",
+            "official",
+            "actives",
+            "endpoint",
+            "cites",
+            "role",
+            "drawback",
+            "caution",
+        )
+    )
+    buy_note = ""
+    buy = rec.get("buy")
+    if isinstance(buy, dict):
+        buy_note = str(buy.get("buyNote") or "")
+    label_text = f"{blob} {buy_note}"
+    has_special_cert = bool(_SPECIAL_FILING_RE.search(label_text))
+    has_structured_label = bool(
+        _LABEL_SPF_RE.search(label_text) or _LABEL_PFA_RE.search(label_text)
+    )
+    if not (has_special_cert and has_structured_label):
+        return None
+    return REGULATOR_ANCHOR_PUBLIC_LABEL
+
+
 def derive_scenes(rec: dict[str, Any]) -> list[str]:
     """Assign high-frequency daily shopping scenes; rx items always get []."""
     if rec.get("board") != "daily":
@@ -697,6 +816,24 @@ def build_catalog_item(rec: dict[str, Any]) -> dict[str, Any]:
     }
     if practical_badge:
         item["practicalBadge"] = practical_badge
+
+    # v32 two-tier admission: L1 listing-pending records carry an independent
+    # machine tier, a non-recommendation badge and a group sort rank that keeps
+    # them after every qualified item but before no-link records (AD-63 9-5).
+    listing_notice = derive_listing_notice(rec)
+    if listing_notice is not None:
+        item["listingTier"] = LISTING_TIER_ID
+        item["listingBadgeText"] = listing_notice["badgeText"]
+        item["listingBadgeSubtext"] = listing_notice["badgeSubtext"]
+        item["listingNotice"] = listing_notice["publicNotice"]
+        item["tierRank"] = TIER_RANK_LISTING_PENDING
+    elif not channels:
+        item["tierRank"] = TIER_RANK_NO_LINK
+    else:
+        item["tierRank"] = TIER_RANK_QUALIFIED
+    regulator_note = derive_regulator_anchor_note(rec)
+    if regulator_note is not None:
+        item["regulatorAnchorLabel"] = regulator_note
     return item
 
 
@@ -712,6 +849,8 @@ def build_catalog_index(products: list[dict[str, Any]]) -> dict[str, Any]:
     scene_counts: dict[str, int] = {scene["id"]: 0 for scene in SCENES}
     band_counts: dict[str, int] = {band_id: 0 for band_id, _ in BAND_ORDER}
     band_labels: dict[str, str] = dict(BAND_ORDER)
+    listing_pending_count = 0
+    regulator_anchor_count = 0
 
     for item in items:
         cat = item["cat"]
@@ -725,6 +864,10 @@ def build_catalog_index(products: list[dict[str, Any]]) -> dict[str, Any]:
         b = item["band"]
         band_counts[b] = band_counts.get(b, 0) + 1
         band_labels.setdefault(b, item["bandLabel"])
+        if item.get("listingTier") == LISTING_TIER_ID:
+            listing_pending_count += 1
+        if item.get("regulatorAnchorLabel"):
+            regulator_anchor_count += 1
 
     ordered_cats = list(CAT_ORDER) + sorted(set(cat_labels) - set(CAT_ORDER))
     cat_facets = [
@@ -767,6 +910,8 @@ def build_catalog_index(products: list[dict[str, Any]]) -> dict[str, Any]:
             "daily": daily_count,
             "rx": rx_count,
             "withLinks": sum(1 for item in items if item["hasLink"]),
+            "listingPending": listing_pending_count,
+            "regulatorAnchor": regulator_anchor_count,
         },
         "facets": {
             "boards": [
@@ -786,6 +931,14 @@ def build_catalog_index(products: list[dict[str, Any]]) -> dict[str, Any]:
                     "desc": RELIABILITY_META[rid]["desc"],
                 }
                 for rid in ("high", "mid", "basic")
+            ],
+            "listingTiers": [
+                {
+                    "id": LISTING_TIER_ID,
+                    "label": LISTING_BADGE_TEXT,
+                    "subtext": LISTING_BADGE_SUBTEXT,
+                    "count": listing_pending_count,
+                }
             ],
         },
         "items": items,
@@ -849,6 +1002,15 @@ def build_detail_viewmodel(rec: dict[str, Any]) -> dict[str, Any]:
     else:
         d_explain = "暂无额外的差异化研究案例记录"
 
+    listing_notice = derive_listing_notice(rec)
+    regulator_note = derive_regulator_anchor_note(rec)
+    listing_anchor_status = None
+    listing_anchor_reason = None
+    if listing_notice is not None:
+        anchor = (rec.get("listing") or {}).get("result_anchor") or {}
+        listing_anchor_status = anchor.get("status")
+        listing_anchor_reason = anchor.get("reason")
+
     return {
         "id": rec["id"],
         "product": rec["product"],
@@ -891,4 +1053,8 @@ def build_detail_viewmodel(rec: dict[str, Any]) -> dict[str, Any]:
             "pExplain": p_explain,
             "dExplain": d_explain,
         },
+        "listingNotice": listing_notice,
+        "listingAnchorStatus": listing_anchor_status,
+        "listingAnchorReason": listing_anchor_reason,
+        "regulatorAnchorLabel": regulator_note,
     }

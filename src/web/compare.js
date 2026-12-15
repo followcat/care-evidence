@@ -26,6 +26,20 @@ function renderCompareNotice(notice) {
       `</div>`
     );
   }
+  if (notice.type === "listing-excluded") {
+    return (
+      `<div class="compare-toast" role="status" aria-live="polite">` +
+      `<div class="compare-toast-text">` +
+      `「${esc(
+        notice.targetProduct
+      )}」属于「购买链已验·结果待补」收录层级，功效证据待补、不作为推荐，暂不参与同品类并排对比。` +
+      `</div>` +
+      `<div class="compare-toast-actions">` +
+      `<button type="button" class="btn-chip-ghost" data-compare-dismiss>知道了</button>` +
+      `</div>` +
+      `</div>`
+    );
+  }
   if (notice.type === "max-limit") {
     return (
       `<div class="compare-toast" role="status" aria-live="polite">` +

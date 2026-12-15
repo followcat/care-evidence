@@ -16,6 +16,8 @@ export function createInitialState() {
     band: "",
     channel: "",
     rel: "",
+    // v32 independent listing-tier filter: "" (all) or "listing_pending" (L1 only).
+    listingTier: "",
     sort: "default",
     q: "",
     compareIds: [],
@@ -33,6 +35,7 @@ export function hasActiveFilter(state) {
       state.band ||
       state.channel ||
       state.rel ||
+      state.listingTier ||
       state.q ||
       state.sort !== "default"
   );
@@ -44,6 +47,7 @@ export function clearFilters(state) {
   state.band = "";
   state.channel = "";
   state.rel = "";
+  state.listingTier = "";
   state.sort = "default";
   state.q = "";
   state.expandedCats = {};
@@ -59,6 +63,11 @@ export function validateCompareAgainstCatalog(state, itemMap) {
     if (seen.has(id)) continue;
     const item = itemMap.get(id);
     if (!item || item.board !== state.board) continue;
+    // AD-63 9-7: L1 listing-pending records never enter the comparison
+    // drawer, including through crafted ?compare= deep links. The card-level
+    // toggle guard alone is not enough because readStateFromUrl() feeds URL
+    // ids straight into this validator, so the tier check is structural here.
+    if (item.listingTier) continue;
     if (!lockedCat) {
       lockedCat = item.cat;
     }
@@ -77,6 +86,17 @@ export function validateCompareAgainstCatalog(state, itemMap) {
 
 export function toggleCompareItem(state, item, catLabels) {
   if (!item || item.board !== state.board) {
+    return;
+  }
+
+  // AD-63 9-7: L1 listing-pending records never enter the comparison drawer,
+  // whose side-by-side layout carries an implicit recommendation framing.
+  if (item.listingTier) {
+    state.compareNotice = {
+      type: "listing-excluded",
+      targetId: item.id,
+      targetProduct: item.product,
+    };
     return;
   }
 
@@ -119,6 +139,8 @@ export function toggleCompareItem(state, item, catLabels) {
 
 export function replaceCompareWithItem(state, item) {
   if (!item || item.board !== state.board) return;
+  // AD-63 9-7: keep the L1 compare exclusion structural on every entry path.
+  if (item.listingTier) return;
   state.compareIds = [item.id];
   state.compareCat = item.cat;
   state.compareOpen = false;

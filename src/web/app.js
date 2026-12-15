@@ -147,6 +147,7 @@ function bindEvents() {
       else if (key === "band") state.band = "";
       else if (key === "channel") state.channel = "";
       else if (key === "rel") state.rel = "";
+      else if (key === "tier") state.listingTier = "";
       else if (key === "q") state.q = "";
       else if (key === "sort") state.sort = "default";
       state.showAll = false;
@@ -207,6 +208,7 @@ function bindEvents() {
     if (id === "band") state.band = ev.target.value;
     else if (id === "channel") state.channel = ev.target.value;
     else if (id === "rel") state.rel = ev.target.value;
+    else if (id === "listing-tier") state.listingTier = ev.target.value;
     else if (id === "sort") state.sort = ev.target.value;
     else return;
     state.showAll = false;

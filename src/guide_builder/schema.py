@@ -29,6 +29,11 @@ REQUIRED_PRODUCT_KEYS = (
 
 VALID_BOARDS = {"daily", "rx"}
 
+# Independent v32 listing namespace (AD-63 section 1 / plan 3.1).  The value is
+# shared verbatim with the offline policy layer verification/v32_policy.py so
+# the schema and the admission harness cannot drift on the tier contract.
+LISTING_TIER_PURCHASE_VERIFIED = "purchase_verified_pending_results"
+
 
 class SchemaError(ValueError):
     """Raised when authoritative data or site config fails validation."""
@@ -94,9 +99,46 @@ def load_products(data_path: Path) -> tuple[list[dict[str, Any]], bytes, str]:
         if row["board"] not in VALID_BOARDS:
             raise SchemaError(f"产品 {pid} 含未知 board：{row['board']}")
 
-        for subkey in ("legacy", "v5", "buy"):
+        for subkey in ("legacy", "v5", "buy", "listing"):
             if subkey in row and row[subkey] is not None and not isinstance(row[subkey], dict):
                 raise SchemaError(f"产品 {pid} 字段 {subkey} 必须为对象")
+
+        # The independent v32 listing namespace is a sibling of legacy/v5
+        # (AD-63 section 1).  When present it must stay structurally consistent
+        # with the offline policy layer; the four purchase gates are required
+        # and every gate must be closed for an admitted record.
+        listing = row.get("listing")
+        if listing is not None:
+            tier = listing.get("tier")
+            if tier != LISTING_TIER_PURCHASE_VERIFIED:
+                raise SchemaError(
+                    f"产品 {pid} listing.tier 不被支持：{tier!r}"
+                )
+            anchor = listing.get("result_anchor")
+            if not isinstance(anchor, dict) or anchor.get("status") not in (
+                "pending",
+                "not_retrievable",
+            ):
+                raise SchemaError(
+                    f"产品 {pid} listing.result_anchor.status 仅允许 pending/not_retrievable"
+                )
+            gates = listing.get("purchase_gates")
+            if not isinstance(gates, dict):
+                raise SchemaError(f"产品 {pid} 缺少 listing.purchase_gates 四门结构")
+            for gate_name in ("g1", "g2", "g3", "g4"):
+                gate = gates.get(gate_name)
+                if not isinstance(gate, dict) or gate.get("closed") is not True:
+                    raise SchemaError(
+                        f"产品 {pid} 购买链门 {gate_name} 未闭合，L1 记录不得收录"
+                    )
+            if listing.get("auto_promoted_to_qualified") is not False:
+                raise SchemaError(
+                    f"产品 {pid} listing.auto_promoted_to_qualified 必须为 false"
+                )
+            if row.get("board") != "daily":
+                raise SchemaError(
+                    f"产品 {pid} L1 listing 记录只允许日常个护板块（board=daily）"
+                )
 
     sha256_hex = hashlib.sha256(raw_bytes).hexdigest()
     return products, raw_bytes, sha256_hex

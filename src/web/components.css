@@ -579,6 +579,80 @@ main {
   border-color: var(--practical-line);
 }
 
+/* v32 L1 listing-pending badge: two-line pill, visually distinct from every
+   qualified/reliability badge so the non-recommendation tier reads at a glance. */
+.badge-listing-tier {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.05rem;
+  padding: 0.16rem 0.55rem;
+  background: var(--listing-bg);
+  color: var(--listing-ink);
+  border: 1px solid var(--listing-line);
+  border-radius: 10px;
+}
+
+.listing-badge-main {
+  font-weight: 700;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.listing-badge-sub {
+  font-size: 0.68rem;
+  line-height: 1.3;
+  color: var(--listing-strong);
+}
+
+.listing-notice,
+.regulator-note {
+  margin: 0.55rem 0;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--listing-line);
+  background: var(--listing-surface);
+  color: var(--listing-strong);
+}
+
+.listing-notice p,
+.regulator-note p {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.regulator-note {
+  border-color: var(--brand-line);
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+}
+
+.compare-excluded {
+  font-size: 0.78rem;
+  color: var(--listing-ink);
+  background: var(--listing-bg);
+  border: 1px solid var(--listing-line);
+  border-radius: 999px;
+  padding: 0.32rem 0.7rem;
+  white-space: nowrap;
+}
+
+.card-listing-pending {
+  border-left: 3px solid var(--listing-line);
+}
+
+@media (max-width: 640px) {
+  .compare-excluded {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .badge-listing-tier {
+    width: 100%;
+  }
+}
+
 .rel-high {
   background: var(--rel-high-bg);
   color: var(--rel-high-ink);

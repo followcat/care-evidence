@@ -39,6 +39,14 @@
   --practical-ink: #644292;
   --practical-line: #dfd3f2;
 
+  /* v32 L1 listing-pending tier: distinct bronze, separate from warn amber,
+     reliability greens/blues and practical purple. */
+  --listing-bg: #f6efe2;
+  --listing-ink: #6b4d1d;
+  --listing-line: #ddc79a;
+  --listing-strong: #543b12;
+  --listing-surface: #fbf6ec;
+
   /* Radii, spacing, shadows */
   --radius-sm: 8px;
   --radius-md: 12px;

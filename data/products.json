@@ -43223,5 +43223,78 @@
       "r44_new": false,
       "r44_upgrade": false
     }
+  },
+  {
+    "actives": "清洁表活复配调理保湿体系（具体全成分与占比以包装标签为准）",
+    "band": "b300",
+    "band_label": "≈¥300",
+    "board": "daily",
+    "board_label": "日常洁肤护肤",
+    "buy": {
+      "buyHref": "https://union-click.jd.com/jdc?e=&p=JF8BATwJK1olXwYDU19UDksWBV8IGloUXwcLU1dVCUwnRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoWAW4BHFIdXAEdDRsBVUVTXDdWRCdBCF5SMQ4LBEh5AgEIKx5mNnpKBB8IbT5fA2hAHiJqBGBCAy5RBHsTBWwOH1oUXAUyVF9cCUoeC2YAGWsRW2gDOl5UDSUXAGdYHVNBDgULVQkNXxtDM28JKwh7B0RsVV9dOEonA2kAHVkWXAMHXFhaCnsXC2s4zPK7i4qkgOf33_mVM184GGslbQYyV24DZkoQB2sLTw9AM1pLCgpaTBVCbW0NHloVWQYFZFxcCUkVM184ZyJ1Jl98UCkOAUNxfTJTZwdpKlhkKgMeWjReQBNodVl2OGBCPQsUYAtTfS9oUzxTBzYCZF5aDk8WM244",
+      "buyLabel": "京东自营",
+      "buyNote": "主渠道为京东自营 250ml 正装单瓶；购买链四门已核验，功效证据待补，不作为推荐；外链只作参考线索，不保证落点、库存或实时价",
+      "channels": [
+        {
+          "href": "https://union-click.jd.com/jdc?e=&p=JF8BATwJK1olXwYDU19UDksWBV8IGloUXwcLU1dVCUwnRzBQRQQlBENHFRxWFlVPRjtUBABAQlRcCEBdCUoWAW4BHFIdXAEdDRsBVUVTXDdWRCdBCF5SMQ4LBEh5AgEIKx5mNnpKBB8IbT5fA2hAHiJqBGBCAy5RBHsTBWwOH1oUXAUyVF9cCUoeC2YAGWsRW2gDOl5UDSUXAGdYHVNBDgULVQkNXxtDM28JKwh7B0RsVV9dOEonA2kAHVkWXAMHXFhaCnsXC2s4zPK7i4qkgOf33_mVM184GGslbQYyV24DZkoQB2sLTw9AM1pLCgpaTBVCbW0NHloVWQYFZFxcCUkVM184ZyJ1Jl98UCkOAUNxfTJTZwdpKlhkKgMeWjReQBNodVl2OGBCPQsUYAtTfS9oUzxTBzYCZF5aDk8WM244",
+          "label": "京东自营"
+        }
+      ]
+    },
+    "cat": "shampoo",
+    "cat_label": "洗发水",
+    "caution": "仅对应 250ml 正装单瓶规格，同分片白金赋活/黑钻钥源洗发水及其它规格均不属本对象；外链只作参考线索，不保证落点、库存或实时价",
+    "channel": "京东自营",
+    "cites": "卡诗官方及授权电商单品资料（250ml）；公开备案 国妆网备进字（沪）2019004792",
+    "drawback": "控油力较强，干性发尾单用易涩；溢价较高；本记录为 L1 待补层级，不构成功效推荐",
+    "endpoint": "头皮去油洁净与发根清透感（品牌公开资料为主；独立功效证据待补）",
+    "id": "sh-kerastase-specifique",
+    "legacy": {},
+    "listing": {
+      "auto_promoted_to_qualified": false,
+      "badge_subtext": "不作为功效推荐",
+      "badge_text": "购买链已验·结果待补",
+      "evidence_id": "V32E-0002",
+      "network_request_count": 0,
+      "public_notice": "购买链已核验，功效证据待补，不作为推荐",
+      "purchase_gates": {
+        "g1": {
+          "closed": true,
+          "evidence_id": "V32E-0002",
+          "reason": null
+        },
+        "g2": {
+          "closed": true,
+          "evidence_id": "V32E-0002",
+          "reason": "filing_verbatim_match"
+        },
+        "g3": {
+          "closed": true,
+          "evidence_id": "V32E-0002",
+          "reason": "pack_list_single_target"
+        },
+        "g4": {
+          "closed": true,
+          "evidence_id": "V32E-0002",
+          "reason": null
+        }
+      },
+      "result_anchor": {
+        "checked_utc": "2026-12-15T07:41:39Z",
+        "reason": "anchor_not_attempted",
+        "status": "pending"
+      },
+      "schema_version": "v32-listing-record/1.0",
+      "tier": "purchase_verified_pending_results"
+    },
+    "official": "普通化妆品；已核对公开备案线索：国妆网备进字（沪）2019004792",
+    "price": "京东自营快照 ¥223.25（250ml 单瓶，以页面实时价为准）",
+    "product": "卡诗 Kérastase 双重功能控油洗发水（油头清透 250ml）",
+    "role": "油性头皮日常控油清洁洗发（购买链已核验，功效证据待补，不作为推荐）",
+    "source": {
+      "v32_canary": "A"
+    },
+    "suit": "油性头皮、预算充足的沙龙线洗护人群（购买链已核验，功效证据待补，不作为推荐）",
+    "v5": {}
   }
 ]

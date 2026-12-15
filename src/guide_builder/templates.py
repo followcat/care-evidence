@@ -184,6 +184,52 @@ def render_detail_html(vm: dict[str, Any], config: dict[str, Any]) -> str:
     )
     board_badge_cls = "badge badge-rx" if vm["isRx"] else "badge badge-board"
 
+    # v32 L1 listing-pending: an independent, visually distinct badge so the
+    # record can never be mistaken for a qualified recommendation (AD-63).
+    listing_badge_html = ""
+    listing_notice_html = ""
+    if vm.get("listingNotice"):
+        ln = vm["listingNotice"]
+        listing_badge_html = (
+            f'<span class="badge badge-listing-tier">'
+            f'<span class="listing-badge-main">{h(ln["badgeText"])}</span>'
+            f'<span class="listing-badge-sub">{h(ln["badgeSubtext"])}</span>'
+            f"</span>"
+        )
+        listing_notice_html = (
+            '<div class="listing-notice" role="note">'
+            f'<strong>{h(ln["badgeText"])}</strong>'
+            f'<p>{h(ln["publicNotice"])}</p>'
+            '<p class="listing-notice-sub">购买链四门（合规渠道、逐字备案、正装单件、价格锚点）已逐门核验闭合；'
+            "功效层面的公开结果证据仍在补齐中，本条信息不构成功效推荐。</p>"
+            "</div>"
+        )
+
+    # v32 C: sunscreen regulator-endpoint anchor label, fail-closed to
+    # cat=sunscreen with a special certificate and structured SPF/PFA label.
+    regulator_html = ""
+    regulator_evidence_field = ""
+    if vm.get("regulatorAnchorLabel"):
+        regulator_html = (
+            '<div class="regulator-note" role="note">'
+            f'<strong>{h(vm["regulatorAnchorLabel"])}</strong>'
+            "<p>该防晒品以特殊化妆品注册证及包装标签标注的 SPF/PFA 值作为结果证据终点，"
+            "属于监管终点证据，并非独立人体临床试验结论。</p>"
+            "</div>"
+        )
+        regulator_evidence_field = (
+            '<div class="field"><dt>结果证据终点</dt><dd>'
+            f'{h(vm["regulatorAnchorLabel"])}（特殊化妆品注册证 + 标签 SPF/PFA，非独立人体试验）</dd></div>'
+        )
+
+    listing_anchor_field = ""
+    if vm.get("listingNotice"):
+        status_text = "待补" if vm.get("listingAnchorStatus") == "pending" else "暂不可得"
+        listing_anchor_field = (
+            '<div class="field"><dt>结果证据状态</dt><dd>'
+            f'功效证据{h(status_text)}（购买链四门已闭合，结果级公开证据待补，不作为推荐）</dd></div>'
+        )
+
     if vm["channels"]:
         links_html = "".join(
             f'<li>'
@@ -242,8 +288,11 @@ def render_detail_html(vm: dict[str, Any], config: dict[str, Any]) -> str:
       <span class="badge badge-band">{h(vm['bandLabel'])}</span>
       <span class="badge badge-rel rel-{h(vm['reliability'])}">{h(vm['reliabilityLabel'])}</span>
       {practical_html}
+      {listing_badge_html}
     </div>
     <p class="reliability-note">{h(vm['reliabilityDesc'])}</p>
+    {listing_notice_html}
+    {regulator_html}
 
     <section class="panel decision-panel">
       <h2>选购速览</h2>
@@ -280,6 +329,8 @@ def render_detail_html(vm: dict[str, Any], config: dict[str, Any]) -> str:
         <dl class="fields">
           <div class="field"><dt>活性／配方线索</dt><dd>{h(vm['actives'])}</dd></div>
           <div class="field"><dt>主要评估指标与测法</dt><dd>{h(vm['endpoint'])}</dd></div>
+          {regulator_evidence_field}
+          {listing_anchor_field}
           <div class="field"><dt>公开研究与出处</dt><dd>{h(vm['cites'])}</dd></div>
           <div class="field"><dt>合规／备案线索</dt><dd>{h(vm['official'])}</dd></div>
           <div class="field"><dt>渠道与来源说明</dt><dd>{h(vm['channelNote'])}</dd></div>

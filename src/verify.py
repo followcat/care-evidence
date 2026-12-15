@@ -167,6 +167,29 @@ def main() -> int:
     daily_count = sum(1 for r in products if r["board"] == "daily")
     rx_count = sum(1 for r in products if r["board"] == "rx")
 
+    # v32 two-tier admission: every L1 listing record must carry the closed
+    # four-gate listing namespace and the mandated non-recommendation copy.
+    listing_records = [r for r in products if isinstance(r.get("listing"), dict)]
+    for rec in listing_records:
+        listing = rec["listing"]
+        if listing.get("tier") != "purchase_verified_pending_results":
+            problems.append(("v32_listing", "tier_mismatch", rec["id"]))
+        gates = listing.get("purchase_gates") or {}
+        for gate_name in ("g1", "g2", "g3", "g4"):
+            gate = gates.get(gate_name) or {}
+            if gate.get("closed") is not True:
+                problems.append(("v32_listing", f"gate_not_closed:{gate_name}", rec["id"]))
+        anchor = listing.get("result_anchor") or {}
+        if anchor.get("status") not in ("pending", "not_retrievable"):
+            problems.append(("v32_listing", "anchor_status_invalid", rec["id"]))
+        if listing.get("auto_promoted_to_qualified") is not False:
+            problems.append(("v32_listing", "auto_promote_flag", rec["id"]))
+        if "不作为推荐" not in str(listing.get("public_notice") or ""):
+            problems.append(("v32_listing", "missing_non_recommendation_notice", rec["id"]))
+        if rec["board"] != "daily":
+            problems.append(("v32_listing", "l1_not_on_daily_board", rec["id"]))
+    print(f"v32 listing records: {len(listing_records)}")
+
     # 1. Verify dist/index.html & dist/about/index.html
     index_path = DIST / "index.html"
     about_path = DIST / "about" / "index.html"
@@ -245,6 +268,35 @@ def main() -> int:
                         problems.append(("assets_copy", fname, token))
                 if fname == "filters.js" and "可买且证据扎实" in ftext:
                     problems.append(("assets_copy", fname, "stale_live_stock_claim"))
+
+        # v32 hygiene: frontend identifiers must never contain forbidden
+        # internal substrings (including negated forms and the dle- prefix).
+        render_js = (dist_assets_dir / "render.js").read_text(encoding="utf-8") if (dist_assets_dir / "render.js").is_file() else ""
+        for token in ("badge-listing-tier", "listing_pending", "listing-tier"):
+            if token not in render_js + (
+                (dist_assets_dir / "state.js").read_text(encoding="utf-8")
+                if (dist_assets_dir / "state.js").is_file()
+                else ""
+            ):
+                problems.append(("assets_copy", "v32_listing_tier_wiring_missing", token))
+        for asset_path in sorted(dist_assets_dir.glob("*.js")) + sorted(dist_assets_dir.glob("*.css")):
+            asset_text = asset_path.read_text(encoding="utf-8").lower()
+            for banned in ("dle-", "compare_price", "haina", "dead-link"):
+                if banned in asset_text:
+                    problems.append(("assets_copy", f"forbidden_identifier:{asset_path.name}", banned))
+        # L1 records must stay out of the comparison drawer (AD-63 9-7),
+        # including via crafted ?compare= deep links: the URL-driven catalog
+        # validator and every other compare entry path must filter listingTier.
+        compare_js = (dist_assets_dir / "compare.js").read_text(encoding="utf-8") if (dist_assets_dir / "compare.js").is_file() else ""
+        state_js = (dist_assets_dir / "state.js").read_text(encoding="utf-8") if (dist_assets_dir / "state.js").is_file() else ""
+        if "listing-excluded" not in compare_js or "listingTier" not in state_js:
+            problems.append(("assets_copy", "v32_l1_compare_guard_missing", "listing-excluded"))
+        validate_fn = state_js.split("export function validateCompareAgainstCatalog", 1)
+        if len(validate_fn) < 2 or "listingTier" not in validate_fn[1].split("export function", 1)[0]:
+            problems.append(("assets_copy", "v32_l1_compare_url_guard_missing", "validateCompareAgainstCatalog:listingTier"))
+        replace_fn = state_js.split("export function replaceCompareWithItem", 1)
+        if len(replace_fn) < 2 or "listingTier" not in replace_fn[1].split("export function", 1)[0]:
+            problems.append(("assets_copy", "v32_l1_compare_replace_guard_missing", "replaceCompareWithItem:listingTier"))
 
     # 3. Verify dist/data/products.json identical to authoritative source
     dist_data_path = DIST / "data" / "products.json"
@@ -356,6 +408,31 @@ def main() -> int:
                                     (sc.get("id"), sc.get("count"), scene_actual_counts.get(sc.get("id"), 0)),
                                 )
                             )
+
+                # v32 two-tier admission: catalog tier fields and dynamic
+                # listing counts must match the authoritative records.
+                expected_l1 = sum(1 for r in products if isinstance(r.get("listing"), dict))
+                actual_l1 = sum(1 for item in cat_items if isinstance(item, dict) and item.get("listingTier") == "listing_pending")
+                if actual_l1 != expected_l1:
+                    problems.append(("v32_listing", "catalog_l1_count_mismatch", (actual_l1, expected_l1)))
+                if counts.get("listingPending") != expected_l1:
+                    problems.append(("v32_listing", "listing_pending_count_mismatch", counts.get("listingPending")))
+                l1_tier_facets = (facets.get("listingTiers") or [])
+                if not l1_tier_facets or l1_tier_facets[0].get("count") != expected_l1:
+                    problems.append(("v32_listing", "listing_tier_facet_mismatch", l1_tier_facets))
+                l1_items = [item for item in cat_items if isinstance(item, dict) and item.get("listingTier")]
+                if any(item.get("tierRank") != 1 for item in l1_items):
+                    problems.append(("v32_listing", "l1_tier_rank_mismatch", [item.get("id") for item in l1_items]))
+                if any(
+                    item.get("listingBadgeText") != "购买链已验·结果待补"
+                    or item.get("listingBadgeSubtext") != "不作为功效推荐"
+                    for item in l1_items
+                ):
+                    problems.append(("v32_listing", "l1_badge_copy_mismatch", [item.get("id") for item in l1_items]))
+                # The regulator endpoint label must stay fail-closed to sunscreen.
+                for item in cat_items:
+                    if isinstance(item, dict) and item.get("regulatorAnchorLabel") and item.get("cat") != "sunscreen":
+                        problems.append(("v32_listing", "regulator_label_outside_sunscreen", item.get("id")))
 
     # 4b. Verify the additive formulation page and derived index
     formulation_index = None
@@ -509,6 +586,24 @@ def main() -> int:
         if rec["board"] == "rx":
             if 'class="rx-alert"' not in raw[:evidence_pos] or "请遵医嘱" not in raw[:evidence_pos]:
                 problems.append((pid, "rx_missing_top_alert", pid))
+
+        # v32: L1 detail pages must carry the independent badge/notice, and
+        # qualified pages must never show one.
+        if isinstance(rec.get("listing"), dict):
+            for token in (
+                "badge-listing-tier",
+                "购买链已验·结果待补",
+                "不作为功效推荐",
+                "购买链已核验，功效证据待补，不作为推荐",
+                "listing-notice",
+            ):
+                if token not in raw:
+                    problems.append((pid, "v32_l1_detail_missing_token", token))
+        else:
+            if "badge-listing-tier" in raw or "listing-notice" in raw:
+                problems.append((pid, "v32_l1_marker_on_qualified_page", pid))
+        if rec.get("cat") != "sunscreen" and "regulator-note" in raw:
+            problems.append((pid, "v32_regulator_label_outside_sunscreen", pid))
 
         unescaped_raw = html.unescape(raw)
         for ch in extract_buy_channels(rec):

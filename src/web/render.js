@@ -165,9 +165,28 @@ function renderToolbar(catalog, state) {
       state.rel,
       "全部可靠度"
     )}</select></label>` +
+    renderTierFilter(facets, state) +
     `<label>排序方式<select id="sort">${sortOpts}</select></label>` +
     `<button class="reset" type="button" id="reset">清空条件</button>` +
     `</div>`
+  );
+}
+
+function renderTierFilter(facets, state) {
+  // The independent L1 filter stays on the daily board only: L1 records never
+  // enter the rx partition.  When the catalog has no L1 record the control is
+  // still rendered (empty option) so the toolbar layout stays stable.
+  if (state.board !== "daily") return "";
+  const tierFacets = (facets.listingTiers || [])[0];
+  const count = tierFacets && tierFacets.count ? tierFacets.count : 0;
+  const label = tierFacets ? tierFacets.label : "购买链已验·结果待补";
+  return (
+    `<label>收录层级<select id="listing-tier" aria-label="按收录层级筛选">` +
+    `<option value="">全部收录层级</option>` +
+    `<option value="listing_pending"${
+      state.listingTier === "listing_pending" ? " selected" : ""
+    }>${esc(label)}（${count} 款）</option>` +
+    `</select></label>`
   );
 }
 
@@ -209,6 +228,15 @@ function renderActiveFilterChips(catalog, state) {
       text: `可靠度：${labelLookup(facets.reliabilities, state.rel)}`,
     });
   }
+  if (state.listingTier) {
+    const tierFacet = (facets.listingTiers || []).find(
+      (t) => t.id === state.listingTier
+    );
+    chips.push({
+      key: "tier",
+      text: `收录层级：${tierFacet ? tierFacet.label : state.listingTier}`,
+    });
+  }
   if (state.q) {
     chips.push({
       key: "q",
@@ -242,6 +270,13 @@ export function renderCardHtml(rec, state) {
   const practical = rec.practicalBadge
     ? `<span class="badge badge-practical">${esc(rec.practicalBadge)}</span>`
     : "";
+  const listingBadge = rec.listingTier
+    ? `<span class="badge badge-listing-tier"><span class="listing-badge-main">${esc(
+        rec.listingBadgeText || "购买链已验·结果待补"
+      )}</span><span class="listing-badge-sub">${esc(
+        rec.listingBadgeSubtext || "不作为功效推荐"
+      )}</span></span>`
+    : "";
   const rxBadge =
     rec.board === "rx"
       ? `<span class="badge badge-rx">治疗／创面</span>`
@@ -263,10 +298,19 @@ export function renderCardHtml(rec, state) {
     : `<div class="buys"><span class="unknown">暂未收录稳定的官方或自营参考链接</span></div>`;
 
   const isSelected = state.compareIds.includes(rec.id);
-  const compareBtnText = isSelected ? "✓ 已选对比" : "+ 加入对比";
+  // L1 listing-pending records are excluded from the comparison drawer
+  // (AD-63 9-7): the card shows the non-recommendation hint instead.
+  const compareActionHtml = rec.listingTier
+    ? `<span class="compare-excluded" title="结果证据待补，暂不参与同品类对比">结果证据待补 · 暂不参与对比</span>`
+    : `<button type="button" class="compare-toggle" data-compare-toggle="${esc(
+        rec.id
+      )}" aria-pressed="${isSelected}">${
+        isSelected ? "✓ 已选对比" : "+ 加入对比"
+      }</button>`;
 
+  const cardTierClass = rec.listingTier ? ` card-listing-pending` : "";
   return (
-    `<li class="card${isSelected ? " is-compared" : ""}" data-id="${esc(rec.id)}">` +
+    `<li class="card${isSelected ? " is-compared" : ""}${cardTierClass}" data-id="${esc(rec.id)}">` +
     `<div class="card-head">` +
     `<a class="pname" href="${esc(detailHref)}">${esc(rec.product)}</a>` +
     `<div class="card-badges">` +
@@ -275,6 +319,7 @@ export function renderCardHtml(rec, state) {
     `<span class="badge badge-band">${esc(rec.bandLabel)}</span>` +
     `<span class="${relCls}">${esc(rec.reliabilityLabel)}</span>` +
     practical +
+    listingBadge +
     `</div>` +
     `</div>` +
     `<p class="card-price">参考价：${esc(rec.price || rec.bandLabel)}</p>` +
@@ -290,9 +335,7 @@ export function renderCardHtml(rec, state) {
     `<div class="card-foot">` +
     buyHtml +
     `<div class="card-actions">` +
-    `<button type="button" class="compare-toggle" data-compare-toggle="${esc(
-      rec.id
-    )}" aria-pressed="${isSelected}">${compareBtnText}</button>` +
+    compareActionHtml +
     `<a class="detail-link" href="${esc(detailHref)}">查看详情与依据 →</a>` +
     `</div>` +
     `</div>` +

@@ -51,6 +51,9 @@ export function matchesNonCatFilters(rec, state) {
 
   if (state.rel && rec.reliability !== state.rel) return false;
 
+  // v32 independent listing-tier filter (default "" keeps every tier).
+  if (state.listingTier === "listing_pending" && !rec.listingTier) return false;
+
   if (state.q) {
     const tokens = state.q.toLowerCase().split(/\s+/).filter(Boolean);
     if (tokens.length) {
@@ -73,6 +76,13 @@ export function matchesItem(rec, state) {
 }
 
 export function compareItems(a, b, sortMode) {
+  // Admission-tier isolation applies to every explicit sort mode too, so L1
+  // listing-pending records never interleave with qualified records.
+  const tierA = a.tierRank ?? 0;
+  const tierB = b.tierRank ?? 0;
+  if (tierA !== tierB) {
+    return tierA - tierB;
+  }
   if (sortMode === "reliability") {
     if (a.reliabilityRank !== b.reliabilityRank) {
       return b.reliabilityRank - a.reliabilityRank;
@@ -92,6 +102,15 @@ export function compareItems(a, b, sortMode) {
     const cmp = String(a.product).localeCompare(String(b.product), "zh-Hans-CN");
     if (cmp !== 0) return cmp;
   } else {
+    // Default ordering keeps the admission tiers visually isolated inside
+    // every board/cat group: qualified records first, L1 listing-pending
+    // records after all qualified ones, records without a purchase link last
+    // (AD-63 9-5). Ties fall back to the existing reliability/evidence order.
+    const tierA = a.tierRank ?? 0;
+    const tierB = b.tierRank ?? 0;
+    if (tierA !== tierB) {
+      return tierA - tierB;
+    }
     if (a.hasLink !== b.hasLink) return a.hasLink ? -1 : 1;
     if (a.reliabilityRank !== b.reliabilityRank) {
       return b.reliabilityRank - a.reliabilityRank;

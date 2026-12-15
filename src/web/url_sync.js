@@ -8,7 +8,7 @@ import { validateCompareAgainstCatalog } from "./state.js";
 
 const STORAGE_CTX_KEY = "care_evidence_last_query";
 const STORAGE_VISITED_KEY = "care_evidence_visited_index";
-const ALLOWED_KEYS = ["board", "cat", "scene", "band", "channel", "rel", "sort", "q", "compare"];
+const ALLOWED_KEYS = ["board", "cat", "scene", "band", "channel", "rel", "tier", "sort", "q", "compare"];
 const VALID_SORT_IDS = new Set(SORT_OPTIONS.map((opt) => opt.id));
 
 function safeStorageGet(key) {
@@ -54,6 +54,9 @@ export function readStateFromUrl(state, catalog, itemMap) {
   const rawRel = params.get("rel") || "";
   state.rel = relIds.has(rawRel) ? rawRel : "";
 
+  const rawTier = params.get("tier") || "";
+  state.listingTier = rawTier === "listing_pending" ? "listing_pending" : "";
+
   const rawSort = params.get("sort") || "default";
   state.sort = VALID_SORT_IDS.has(rawSort) ? rawSort : "default";
 
@@ -77,6 +80,7 @@ export function buildQueryString(state) {
   if (state.band) params.set("band", state.band);
   if (state.channel) params.set("channel", state.channel);
   if (state.rel) params.set("rel", state.rel);
+  if (state.listingTier) params.set("tier", state.listingTier);
   if (state.sort && state.sort !== "default") params.set("sort", state.sort);
   if (state.q) params.set("q", state.q);
   if (Array.isArray(state.compareIds) && state.compareIds.length) {
@@ -118,6 +122,7 @@ function hasExtraContext(qs) {
       params.get("band") ||
       params.get("channel") ||
       params.get("rel") ||
+      params.get("tier") ||
       params.get("sort") ||
       params.get("q") ||
       params.get("compare")
